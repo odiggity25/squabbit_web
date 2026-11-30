@@ -15,17 +15,56 @@ import { REGIONS, regionName, regionCountryName } from '/advertise/regions.js';
 import { LANGUAGES, languageName } from '/advertise/languages.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-functions.js';
 
+// Pricing mirrors squabbit_cloud functions/src/adMoney.js. Launch offer: each
+// advertiser's first PROMO_IMPRESSION_ALLOWANCE impressions, across all their ads,
+// bill at $10 per 1,000; everything after is $15. The server counts them on the
+// advertiser doc (promoImpressionsUsed), which watchBalance() streams into
+// state.promoImpressionsUsed. Older ads stamped with a fixed cpmCents (or funded
+// with no pricing at all, meaning standard) keep that fixed price.
 const CPM_CENTS = 1500; // $15 per 1,000 impressions (standard/list price)
-const PROMO_CPM_CENTS = 1000; // $10 per 1,000 — an advertiser's first ad
-// The CPM applied to THIS ad: a funded ad keeps the price it was stamped with; a
-// new ad gets the $10 first-ad promo unless the advertiser has already funded one.
-// Resolved on load by resolveAdCpm(); defaults to the standard price.
-let adCpmCents = CPM_CENTS;
-const cpmDollars = () => Math.round(adCpmCents / 100);
-const isPromoCpm = () => adCpmCents === PROMO_CPM_CENTS;
+const PROMO_CPM_CENTS = 1000; // $10 per 1,000, the launch price
+const PROMO_IMPRESSION_ALLOWANCE = 50000;
+const PRICING_PROMO_ALLOWANCE = 'promoAllowance';
 const formatMoney = (cents) => `$${((Number(cents) || 0) / 100).toFixed(2)}`;
-const impressionsForDollars = (dollars) => Math.floor((dollars * 100 * 1000) / adCpmCents);
-const impressionsForCents = (cents) => Math.floor((cents * 1000) / adCpmCents);
+const floorImpressions = (cents, cpmCents) => Math.max(0, Math.floor(((Number(cents) || 0) * 1000) / cpmCents));
+// The fixed CPM this ad bills at, or null when it bills against the launch
+// allowance (an allowance-priced ad, or a draft that hasn't been funded yet).
+function fixedCpmCents() {
+    const ad = state.adDoc || {};
+    if (Number(ad.cpmCents) > 0) return Number(ad.cpmCents);
+    if (ad.pricing === PRICING_PROMO_ALLOWANCE) return null;
+    return Number(ad.budgetCents) > 0 ? CPM_CENTS : null;
+}
+const promoImpressionsLeft = () => Math.max(0, PROMO_IMPRESSION_ALLOWANCE - (Number(state.promoImpressionsUsed) || 0));
+// Launch-price impressions a spend of `cents` would use (0 for a fixed-price ad).
+function promoImpressionsForCents(cents) {
+    if (fixedCpmCents() !== null) return 0;
+    return Math.min(promoImpressionsLeft(), floorImpressions(cents, PROMO_CPM_CENTS));
+}
+// Impressions `cents` buys for this ad: launch price first while the allowance
+// lasts, then standard. An estimate (another ad may use some allowance first).
+function impressionsForCents(cents) {
+    const fixed = fixedCpmCents();
+    if (fixed !== null) return floorImpressions(cents, fixed);
+    const promo = promoImpressionsForCents(cents);
+    const rest = (Number(cents) || 0) - Math.round((promo * PROMO_CPM_CENTS) / 1000);
+    return promo + floorImpressions(rest, CPM_CENTS);
+}
+// Impressions `cents` more buys on top of `aheadCents` already budgeted but not
+// yet spent (which uses any launch-price views first).
+const addedImpressionsForCents = (cents, aheadCents = 0) => impressionsForCents(aheadCents + cents) - impressionsForCents(aheadCents);
+// One line describing the price a spend of `cents` gets (after `aheadCents`), e.g.
+// "at the $10 launch price (normally $15)" or "the first 20,000 at the $10 launch
+// price, then $15".
+function priceNote(cents, aheadCents = 0) {
+    const fixed = fixedCpmCents();
+    if (fixed !== null) return `at $${Math.round(fixed / 100)} per 1,000`;
+    const total = addedImpressionsForCents(cents, aheadCents);
+    const promo = promoImpressionsForCents(aheadCents + cents) - promoImpressionsForCents(aheadCents);
+    if (promo <= 0) return `at $${CPM_CENTS / 100} per 1,000`;
+    if (promo >= total) return `at the $${PROMO_CPM_CENTS / 100} launch price per 1,000 (normally $${CPM_CENTS / 100})`;
+    return `: the first ${promo.toLocaleString()} at the $${PROMO_CPM_CENTS / 100} launch price, then $${CPM_CENTS / 100} per 1,000`;
+}
 import {
     doc,
     getDoc,
@@ -72,6 +111,7 @@ const state = {
     mode: 'wizard', // 'wizard' (create/edit draft) | 'detail' (funded ad)
     step: 1, // wizard step 1-3
     balanceCents: 0,
+    promoImpressionsUsed: 0, // advertiser's launch-price impressions used so far (server-written)
     targetCountries: [], // ISO alpha-2 codes; empty = worldwide
     targetStates: [], // country-region keys like 'US-CA'; empty = none
     targetLocations: [], // [{ label, lat, lng, radiusKm }] point-radius areas; empty = none
@@ -195,6 +235,7 @@ requireSignedIn(async (user, advertiser) => {
                 }
                 state.user = { uid: state.viewAsUid };
                 state.advertiser = targetAdvertiser;
+                state.promoImpressionsUsed = Number(targetAdvertiser.promoImpressionsUsed) || 0;
                 state.adDoc = snap.data();
                 state.isAdminPreview = true;
                 editorEl.style.display = 'block';
@@ -779,10 +820,13 @@ function watchBalance(uid) {
     if (balanceUnsub) return;
     balanceUnsub = onSnapshot(doc(db, 'advertisers', uid), (snap) => {
         state.balanceCents = snap.exists() ? (Number(snap.data().balanceCents) || 0) : 0;
+        state.promoImpressionsUsed = snap.exists() ? (Number(snap.data().promoImpressionsUsed) || 0) : 0;
         if (state.mode === 'tabs') {
-            if (state.activeTab === 'budget') updateBudgetIncrease();
+            fillBudgetFigures();
+            if (state.activeTab === 'budget') { updateBudgetIncreaseSub(); updateBudgetIncrease(); }
             return;
         }
+        if (document.getElementById('fund-budget')) updateFundImpressions();
         if (state.mode !== 'wizard') return;
         if (state.step === 3) updatePaySummary();
         else if (state.step === 4) updateSchedulePaynote();
@@ -816,7 +860,8 @@ function fillBudgetFigures() {
     const budget = Number(state.adDoc.budgetCents) || 0;
     const spent = Math.min(budget, Number(state.adDoc.spentCents) || 0);
     const views = Number(state.adDoc.impressions) || 0;
-    const cap = impressionsForCents(budget);
+    // Views so far plus what the unspent budget still buys at today's prices.
+    const cap = views + impressionsForCents(budget - spent);
     const pct = budget > 0 ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
     const viewsNote = `${views.toLocaleString()} / ${cap.toLocaleString()} views`;
     const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
@@ -1673,7 +1718,8 @@ function updateBudgetIncrease() {
         btn.textContent = 'Increase budget';
         return;
     }
-    const views = `Buys ≈ ${impressionsForCents(q.addCents).toLocaleString()} additional views`;
+    const unspent = Math.max(0, (Number(state.adDoc?.budgetCents) || 0) - (Number(state.adDoc?.spentCents) || 0));
+    const views = `Buys ≈ ${addedImpressionsForCents(q.addCents, unspent).toLocaleString()} additional views ${priceNote(q.addCents, unspent)}`;
     const creditUsed = Math.min(Number(q.available) || 0, q.addCents);
     // When available credit covers all or part of it, say so — otherwise a $0.00
     // charge reads like something's broken.
@@ -1705,6 +1751,21 @@ async function refreshCommitted() {
     if (state.mode === 'wizard' && state.step === 3) updatePaySummary();
 }
 
+// The line under "Increase budget": the price it delivers at, or (when the end
+// date has passed) a pointer to the Schedule tab, since budget alone can't
+// restart an ad whose end date already passed.
+function updateBudgetIncreaseSub() {
+    const end = state.adDoc?.endDate?.toDate ? state.adDoc.endDate.toDate() : null;
+    const endedByDate = end && new Date() > end;
+    let price;
+    if (fixedCpmCents() !== null) price = `It delivers at $${Math.round(fixedCpmCents() / 100)} per 1,000 views.`;
+    else if (promoImpressionsLeft() > 0) price = `You have ${promoImpressionsLeft().toLocaleString()} views left at the $${PROMO_CPM_CENTS / 100} launch price, then it's $${CPM_CENTS / 100} per 1,000.`;
+    else price = `It delivers at $${CPM_CENTS / 100} per 1,000 views.`;
+    document.getElementById('budget-increase-sub').textContent = endedByDate
+        ? "This ad's end date has passed — update it in the Schedule tab so it can run again, then add budget here."
+        : `Add to the budget to keep this ad running longer. ${price}`;
+}
+
 function renderBudgetTab() {
     fillBudgetFigures();
     // The budget can only be increased on a running or finished ad (the server's
@@ -1715,13 +1776,7 @@ function renderBudgetTab() {
     const note = document.getElementById('budget-note');
     if (canIncrease) {
         note.style.display = 'none';
-        // Budget alone can't restart an ad whose end date already passed — send
-        // them to the Schedule tab first.
-        const end = state.adDoc?.endDate?.toDate ? state.adDoc.endDate.toDate() : null;
-        const endedByDate = end && new Date() > end;
-        document.getElementById('budget-increase-sub').textContent = endedByDate
-            ? "This ad's end date has passed — update it in the Schedule tab so it can run again, then add budget here."
-            : `Add to the budget to keep this ad running longer. It delivers at $${cpmDollars()} per 1,000 views.`;
+        updateBudgetIncreaseSub();
         updateBudgetIncrease();
         refreshCommitted();
     } else if (!state.isAdminPreview) {
@@ -1786,7 +1841,7 @@ function fundingError(msg) {
 function updateFundImpressions() {
     const dollars = Math.floor(Number(document.getElementById('fund-budget').value)) || 0;
     document.getElementById('fund-impressions').textContent = dollars >= 10
-        ? `≈ ${impressionsForDollars(dollars).toLocaleString()} impressions at $${cpmDollars()} per 1,000${isPromoCpm() ? ' — 33% off your first ad (normally $15)' : ''}`
+        ? `≈ ${impressionsForCents(dollars * 100).toLocaleString()} impressions ${priceNote(dollars * 100)}`
         : '$10 minimum';
 }
 
@@ -2223,19 +2278,9 @@ function syncLanguageScope() {
 document.querySelectorAll('input[name="language-scope"]').forEach((r) =>
     r.addEventListener('change', () => { if (r.checked && state.editable) setLanguageScope(r.value); }));
 
-// Resolve the CPM that applies to this ad (a funded ad keeps its stamped price; a
-// new ad gets the $10 first-ad promo unless the advertiser has already funded one),
-// then refresh the budget/views displays that depend on it. Best-effort.
-async function resolveAdCpm() {
-    if (Number(state.adDoc?.cpmCents) > 0) {
-        adCpmCents = Number(state.adDoc.cpmCents);
-    } else if (state.user?.uid) {
-        try {
-            const snap = await getDocs(query(collection(db, 'ads'), where('ownerId', '==', state.user.uid)));
-            const priorFunded = snap.docs.some((d) => d.id !== state.adId && d.data().fundedAt);
-            adCpmCents = priorFunded ? CPM_CENTS : PROMO_CPM_CENTS;
-        } catch (_) { adCpmCents = CPM_CENTS; }
-    }
+// Refresh the budget/views displays that depend on this ad's pricing once the ad
+// doc has loaded. The launch allowance itself streams in via watchBalance().
+function resolveAdCpm() {
     try { fillBudgetFigures(); } catch (_) { /* not on a funded tab */ }
     if (document.getElementById('fund-budget')) updateFundImpressions();
 }
