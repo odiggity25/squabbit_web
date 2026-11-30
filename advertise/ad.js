@@ -13,6 +13,7 @@ import { renderAdChart } from '/advertise/ad-chart.js';
 import { COUNTRIES, countryName } from '/advertise/countries.js';
 import { REGIONS, regionName, regionCountryName } from '/advertise/regions.js';
 import { LANGUAGES, languageName } from '/advertise/languages.js';
+import { estimateAudience, roundEstimate, seasonNote } from '/advertise/audience-estimate.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-functions.js';
 
 // Pricing mirrors squabbit_cloud functions/src/adMoney.js. Launch offer: each
@@ -90,6 +91,8 @@ const MAX_VIDEO_SECONDS = 30;
 const AD_MIN_ASPECT = 4 / 5;
 const AD_MAX_ASPECT = 16 / 9;
 const clampAspect = (r) => Math.min(AD_MAX_ASPECT, Math.max(AD_MIN_ASPECT, r));
+
+let audienceStats = null; // configs/adAudienceStats, loaded by loadAudienceStats()
 
 const state = {
     user: null,
@@ -1840,9 +1843,22 @@ function fundingError(msg) {
 
 function updateFundImpressions() {
     const dollars = Math.floor(Number(document.getElementById('fund-budget').value)) || 0;
-    document.getElementById('fund-impressions').textContent = dollars >= 10
-        ? `≈ ${impressionsForCents(dollars * 100).toLocaleString()} impressions ${priceNote(dollars * 100)}`
-        : '$10 minimum';
+    if (dollars < 10) {
+        document.getElementById('fund-impressions').textContent = '$10 minimum';
+        return;
+    }
+    const impressions = impressionsForCents(dollars * 100);
+    let text = `≈ ${impressions.toLocaleString()} impressions ${priceNote(dollars * 100)}.`;
+    // How long that takes to deliver to the chosen audience, from the audience
+    // estimate's monthly views for one ad. Omitted when the audience can't be sized.
+    const estimate = currentAudienceEstimate();
+    if (estimate && !estimate.onlyAreas && estimate.monthlyViews > 0) {
+        const days = Math.max(1, Math.ceil(impressions / (estimate.monthlyViews / 30)));
+        text += days > 90
+            ? ' Your audience is too small to deliver that within 3 months, so consider widening it.'
+            : ` That takes roughly ${days} day${days === 1 ? '' : 's'} to deliver to your audience.`;
+    }
+    document.getElementById('fund-impressions').textContent = text;
 }
 
 // Budget step CTA. If the wallet doesn't cover the budget, the button loads the
@@ -2199,6 +2215,7 @@ function locationRuleCount() {
 }
 
 function renderLocationSummary() {
+    renderAudienceEstimate();
     const el = document.getElementById('location-summary');
     if (!el) return;
     const scope = document.querySelector('input[name="audience-scope"]:checked');
@@ -2247,6 +2264,7 @@ function renderLangGrid() {
     }).join('');
     langGridEl.querySelectorAll('.lang-pill[data-code]').forEach((btn) =>
         btn.addEventListener('click', () => toggleLanguage(btn.dataset.code)));
+    renderAudienceEstimate();
 }
 
 function toggleLanguage(code) {
@@ -2304,10 +2322,81 @@ function syncAudienceType() {
     const value = ['all', 'organizers', 'players'].includes(state.targetAudience) ? state.targetAudience : 'all';
     const radio = document.querySelector(`input[name="audience-type"][value="${value}"]`);
     if (radio) radio.checked = true;
+    renderAudienceEstimate();
 }
 
 document.querySelectorAll('input[name="audience-type"]').forEach((r) =>
-    r.addEventListener('change', () => { if (r.checked && state.editable) state.targetAudience = r.value; }));
+    r.addEventListener('change', () => {
+        if (r.checked && state.editable) state.targetAudience = r.value;
+        renderAudienceEstimate();
+    }));
+
+// ── Audience estimate ─────────────────────────────────────────
+// Weekly golfer counts by country/region/language (configs/adAudienceStats),
+// summed against the current targeting. Loaded once; the panel stays hidden if
+// the stats aren't there. (audienceStats is declared up top beside `state`.)
+async function loadAudienceStats() {
+    try {
+        const snap = await getDoc(doc(db, 'configs', 'adAudienceStats'));
+        audienceStats = snap.exists() ? snap.data() : null;
+    } catch (_) { audienceStats = null; }
+    renderAudienceEstimate();
+    if (document.getElementById('fund-budget')) updateFundImpressions();
+}
+loadAudienceStats();
+
+function currentAudienceEstimate() {
+    return estimateAudience(audienceStats, {
+        countries: state.targetCountries,
+        states: state.targetStates,
+        areas: state.targetLocations,
+        languages: state.targetLanguages,
+        audience: state.targetAudience,
+    });
+}
+
+function renderAudienceEstimate() {
+    const panel = document.getElementById('audience-estimate');
+    if (!panel) return;
+    const estimate = currentAudienceEstimate();
+    if (!estimate) { panel.hidden = true; return; }
+    panel.hidden = false;
+
+    const notes = [];
+    const sized = document.getElementById('ae-sized');
+    if (estimate.onlyAreas) {
+        sized.hidden = true;
+        document.getElementById('ae-share').textContent = '';
+        notes.push("We can't size areas yet. Add a country or state to see an estimate.");
+    } else {
+        sized.hidden = false;
+        const share = estimate.totalUsers > 0 ? estimate.users / estimate.totalUsers : 0;
+        const percent = Math.round(share * 100);
+        document.getElementById('ae-users').textContent = estimate.users < 10 ? 'Fewer than 10' : roundEstimate(estimate.users);
+        document.getElementById('ae-share').textContent = share >= 0.995 ? 'All Squabbit golfers'
+            : percent < 1 ? 'Under 1% of Squabbit golfers' : `${percent}% of Squabbit golfers`;
+        // Keep a sliver visible for tiny audiences so the bar never reads as empty.
+        document.getElementById('ae-fill').style.width = `${Math.max(share > 0 ? 1.5 : 0, Math.min(100, share * 100))}%`;
+        document.getElementById('ae-views').textContent = estimate.users >= 10
+            ? `About ${roundEstimate(estimate.monthlyViews)} views of your ad a month.`
+            : 'Too few golfers here right now for steady delivery.';
+        if (estimate.areasExcluded) notes.push("Your areas aren't counted, so your real audience is a little larger.");
+    }
+    if (state.targetLanguages.length > 0) {
+        notes.push(state.targetStates.length > 0
+            ? 'Language is based on each golfer’s phone language, and states use their country’s language mix, so this is approximate.'
+            : 'Language is based on each golfer’s phone language, so this is approximate.');
+    }
+    if (estimate.audienceSplitApplied) {
+        notes.push(`${state.targetAudience === 'organizers' ? 'Organizers' : 'Players'} are estimated from the share of golfers who've recently run an event.`);
+    } else if (state.targetAudience === 'organizers' || state.targetAudience === 'players') {
+        notes.push(`${state.targetAudience === 'organizers' ? 'Organizers only' : 'Players only'} shows your ad to a subset of these golfers.`);
+    }
+    const takenAt = audienceStats?.updatedAt?.toDate ? audienceStats.updatedAt.toDate() : null;
+    const season = seasonNote(takenAt ? takenAt.getMonth() : null);
+    if (season) notes.push(season);
+    document.getElementById('ae-note').textContent = notes.join(' ');
+}
 
 // Schedule step: start/end each default to automatic (as-soon-as-approved /
 // until-budget-spent). "On a date" reveals a date picker; switching back to the

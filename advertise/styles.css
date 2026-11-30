@@ -1609,6 +1609,24 @@ gmp-place-autocomplete { width: 100%; display: block; color-scheme: light; }
 
 /* Reassurance note: the per-user daily frequency cap (surfaced so advertisers know
    their ad won't repeat to the same viewer all day). */
+/* Live audience estimate (Audience step). The figure is the one loud element; the
+   bar shows how much of Squabbit's whole audience the targeting covers. */
+.audience-estimate { margin: 4px 0 12px; padding: 16px 18px 14px; background: #fff; border: 1px solid var(--sq-200); border-radius: var(--sq-radius); }
+.audience-estimate[hidden] { display: none; }
+.ae-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ae-label { font-size: 0.85rem; font-weight: 600; color: var(--sq-700); }
+.ae-share { font-size: 0.8rem; color: var(--sq-muted); }
+.ae-figure { margin-top: 2px; font-family: 'Bitter', Georgia, serif; font-weight: 800; font-size: 2rem; line-height: 1.15; color: var(--sq-900); font-variant-numeric: tabular-nums; }
+.ae-unit { font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 1rem; color: var(--sq-700); }
+.ae-sized[hidden] { display: none; }
+.ae-basis { font-size: 0.8rem; color: var(--sq-muted); }
+.ae-track { margin: 10px 0 10px; height: 6px; border-radius: 999px; background: var(--sq-100); overflow: hidden; }
+.ae-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--sq-500); transition: width 0.35s ease; }
+.ae-views { margin: 0; font-size: 0.9rem; color: var(--sq-text); }
+.ae-note { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--sq-muted); }
+.ae-note:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ae-fill { transition: none; } }
+
 .freq-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; margin-bottom: 1rem; background: var(--sq-50); border: 1px solid var(--sq-100); border-radius: var(--sq-radius-sm); font-size: 0.85rem; line-height: 1.45; color: var(--sq-700); }
 .freq-note svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--sq-500); margin-top: 1px; }
 .freq-note strong { font-weight: 600; }
