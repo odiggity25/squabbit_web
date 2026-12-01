@@ -40,15 +40,17 @@ To create a new tournament, tap the **+** button and select **Tournament**. If y
 The wizard collects the fundamental details in this order:
 
 1. **Name your tournament**: The name players will see everywhere in the app.
-2. **How many rounds?**: **Single round** or **Multi-round**. If you pick Multi-round, a follow-up asks for the **Number of rounds** (up to 20). Once a tournament is multi-round, you cannot change it back to single round — only the other way around (single can grow into multi by adding more rounds later).
-3. **Choose a course**: You search for the course and pick the tees. For multi-round tournaments, you are first asked whether you are playing a **Single course**, **Multiple courses**, or **Not sure**. Choosing Multiple courses (or Not sure) shows an info note explaining that each round needs its own course assigned individually. Choosing Single course (or any single-round tournament) opens the course search.
+2. **Choose a cover photo**: Pick a photo from the gallery or upload your own.
+3. **Add scoring formats**: The scoring format(s) that determine how the winner is decided. You can add or remove formats now or later.
+4. **How many rounds?**: **Single round** or **Multi-round**. If you pick Multi-round, a follow-up asks for the **Number of rounds** (up to 20). Once a tournament is multi-round, you cannot change it back to single round, only the other way around (single can grow into multi by adding more rounds later). This step is skipped for league events (always one round) and for elimination formats (the bracket decides the rounds).
+5. **Choose a course**: You search for the course and pick the tees. For multi-round tournaments, you are first asked whether you are playing a **Single course**, **Multiple courses**, or **Not sure**. Choosing Multiple courses (or Not sure) shows an info note explaining that each round needs its own course assigned individually. Choosing Single course (or any single-round tournament) opens the course search.
    - **What each search result shows**: Each course in the results lists its location (city and state, with a GPS badge when Squabbit has hole GPS for it), its holes, par, and total yardage, its star rating and review count, a **price tier** (**$** to **$$$$**), and, once your location is known, the distance to it. A thumbnail photo appears when the course has one. Distances and the distance unit (miles or kilometres) follow **where you actually are** (from your real location), not just your account region, and a course's **country** is shown on the location line when it's in a different country than you, so foreign courses are easy to spot.
    - **Duplicate courses are hidden**: When the same course exists more than once in the database, only the kept copy shows in search (the flagged duplicates are filtered out) so you don't accidentally pick a stray version. A course you've already played still shows up under **Recents** even if it was flagged. You can set or clear a course's price tier from the course page (tap the price tier and pick **$** through **$$$$**, or tap the current selection again to clear it).
    - **9-hole course handling**: When the chosen course only has 9 holes, a follow-up dialog asks how you want to play it: **Play 9 holes**, **Play it twice as an 18-hole loop**, or **Combine with another front/back nine** to build an 18-hole layout from two different 9-hole courses.
    - **Multi-nine courses**: When the chosen course has more than 18 holes (27, 36, 45, or 54 holes organized into named nines), a picker asks which nines you are playing and in what order. You can even pick the same nine twice.
-   - **Tees**: Each round has an optional **default tee** per course, set on the **Schedule** tab under the round's **Course(s) and tees** section. The default tee is what new players start on; if you leave it unset it falls back to the course's longest tee, so there is no true "no default" / off setting (every scorecard needs a tee). Players can still play any other tee: a player picks their own tee when they open their scorecard, and an admin can hand-pick a player's tee from the **Players** tab. **A hand-picked tee always takes priority over the default and is never overwritten by it** — so to keep players on the tees they chose, hand-pick them (or let them pick on their scorecard) rather than trying to remove the default. You can also add **default tee rules** that assign a different default tee by **gender, age, or handicap range** (e.g. forward tees for seniors); these are conditional defaults, not a switch you clear to stop auto-assignment.
-4. **Add scoring formats**: The scoring format(s) that determine how the winner is decided. You can add or remove formats now or later.
-5. **Add players**: Add players yourself, open the tournament up for players to register, or both. You can also skip this and do it later.
+   - **Tees**: Each round has an optional **default tee** per course, set on the **Schedule** tab under the round's **Course(s) and tees** section. The default tee is what new players start on; if you leave it unset it falls back to the course's longest tee, so there is no true "no default" / off setting (every scorecard needs a tee). Players can still play any other tee: a player picks their own tee when they open their scorecard, and an admin can hand-pick a player's tee from the **People** tab. **A hand-picked tee always takes priority over the default and is never overwritten by it**, so to keep players on the tees they chose, hand-pick them (or let them pick on their scorecard) rather than trying to remove the default. You can also add **default tee rules** that assign a different default tee by **gender, age, or handicap range** (e.g. forward tees for seniors); these are conditional defaults, not a switch you clear to stop auto-assignment.
+6. **Who can see this?** (club events only): everyone in the club, or just certain member groups (see "Club Event Visibility").
+7. **Add players**: Add players yourself, open the tournament up for players to register, or both. You can also skip this and do it later. For a league event or a club tournament or league, this step also has an **Allow guests** card: leave it off to let only league or club members register, or turn it on to let anyone with the link register.
 
 After the wizard you land on the full tournament settings page, where every detail can be adjusted before (and after) the tournament starts.
 
@@ -100,30 +102,33 @@ When creating a tournament inside a club that is flagged as a **simulator** club
 
 ## The Tournament Edit Page (Admin Settings)
 
-The tournament edit page is where admins control every aspect of how the tournament behaves. It is organized into tabs: **General**, **Formats**, **Players**, **Register**, **Schedule**, **Finance**, **Actions**, **Display**, **Notifications**, and **Help** (plus **Tournament Pro** when unlocked):
+The tournament edit page is where admins control every aspect of how the tournament behaves. It is organized into tabs: **General**, **Formats**, **People**, **Schedule**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help** (plus **Tournament Pro** when Pro is available). On a wide screen (tablet or web) the tabs show as a left-hand menu with an icon and a short description for each.
 
-- **General**: Name, start date, start time, **time zone** (see "Group Time Zone" below), the tournament-completed toggle, and an **Advanced** section holding the general settings (photo/location/description, simulator flag, currency, sponsors, pace of play indicator and per-par target minutes, scorecard markers (attesters), official event mode)
-- **Players**: a chip row of **Field / Check in / Balances / Settings**:
+- **General**: Name, start date, start time, **time zone** (see "Group Time Zone" below), the tournament-completed toggle, location, public and simulator settings, and official event mode. For admins of a tournament that isn't finished, the top of this tab also shows the **Game day checklist** (see below).
+- **Formats**: The **+ Add format** chip (pinned at the **start** of the chip row so it's always in reach) followed by the format chips; the selected format is edited inline under its own chips: **Settings**, **Money** (purse, plus the Calcutta and pari-mutuel side pools), **Teams & flights**, and **Participants**. To reorder the format chips (and, likewise, round, flight, and team chips), select one and drag it by its handle.
+- **People** (was "Players"): a chip row of **Field / Register / Check in / Settings**:
   - **Field**: The participant list (add, remove, and manage players)
+  - **Register**: The **Players can register** master toggle (self-registration), registration tiers, registration date windows, self-unregistration, application review, waitlist / auto-promote, and max players
   - **Check in**: Arrival/check-in tracking for the field (tournaments with check-in enabled)
-  - **Balances**: Per-player balances (who owes and who has paid)
-  - **Settings**: Player permissions, i.e. who can do what (tee time selection, course selection, match substitution by players, scorecard entry permissions, photo uploads, expenses, side game purses, required stats, mulligans, player messaging, scorecard markers)
-- **Register**: a chip row of **Settings / Fields / Fees**:
-  - **Settings**: The **Players can register** master toggle (self-registration), registration date windows, self-unregistration, group and team registration, waitlist / auto-promote, and max players
-  - **Fields**: The registration form fields (built-in and custom)
-  - **Fees**: The registration fee setup
-- **Finance**: a chip row of **Settings / Fees / Expenses / Charities / Auction**:
-  - **Settings**: Currency, payout mode, and the accepted payment methods (Stripe plus peer-to-peer handles)
-  - **Fees**: The catalog of fees and purses the event can charge (works whether or not self-registration is on)
-  - **Expenses**: Shared expenses and the add-expenses permission
-  - **Charities**: Charity donation setup (tournaments, leagues, and clubs)
-  - **Auction**: The fundraiser auction (tournaments)
-- **Formats**: The **+ Add format** chip (pinned at the **start** of the chip row so it's always in reach) followed by the format chips (add, remove, and configure scoring formats, flights, teams, and matches); the selected format is edited inline. To reorder the format chips (and, likewise, round, flight, and team lists), **long-press one and drag** it into place.
+  - **Settings**: Player permissions, i.e. who can do what (tee time selection, course selection, match substitution by players, scorecard entry permissions, photo uploads, adding expenses, side game purses, required stats, mulligans, player messaging, scorecard markers, players customizing their team), plus **Refresh tournament handicaps on event day**
 - **Schedule**: The tournament rounds chips and **+ Add round**, plus a chip row of **Settings / Matches / Bracket / Tee times** for the selected round (course override flow and per-round configuration)
-- **Display**: Which tabs and elements are visible to players (leaderboard tab, schedule tab, players on home page, balances, activity tab, activity for spectators). The **Leaderboard** display settings (show handicaps, show avatars, hide results, hide-results-after-hole, show-for-admins-when-hidden, show-when-my-rounds-complete) are nested under the "Leaderboard tab visible" toggle
-- **Notifications**: Per-format match results, closest-to-the-pin and longest drive, hole-out, birdies, registration and unregistration notifications for admins
-- **Actions**: sections for **Print** (print scorecards, export as CSV, import rounds), **Web Browser** (public website and sharing settings, auto-scrolling leaderboard, leaderboard embed), **API** (the **Available via API** toggle that opens the leaderboard to the read-only Developer API), and **Manage** (copy tournament, convert to league, transfer ownership (owner only), scorecard recovery (recently deleted items), delete tournament)
+- **Finance**: a chip row of **Settings / Reporting / Balances / Fees**:
+  - **Settings**: Currency, payout mode, and the accepted payment methods (card payments through Stripe and/or any number of manual methods)
+  - **Reporting**: Earnings and transactions
+  - **Balances**: Per-player balances (who owes and who has paid), including payment claims waiting for you to confirm
+  - **Fees**: The catalog of fees and purses the event can charge (works whether or not self-registration is on), with **Expenses** (shared expenses) as its last tab
+- **Fundraise**: a chip row of **Sponsors / Charities / Auction** (leagues and clubs have Sponsors and Charities; auctions are tournament-only)
+- **Utility** (was "Actions"): a chip row of **Tools / Notifications**:
+  - **Tools**: sections for **Print** (print scorecards, export as CSV, import rounds), **Web Browser** (public website and sharing settings, auto-scrolling leaderboard, leaderboard embed), **Manage** (copy tournament, convert to league, transfer ownership (owner only), scorecard recovery (recently deleted items), delete tournament), and **API** (the **Available via API** toggle that opens the leaderboard to the read-only Developer API)
+  - **Notifications**: Per-format match results, closest-to-the-pin and longest drive, hole-out, birdies, registration and unregistration notifications for admins
+- **Display**: Branding, and which tabs and elements are visible to players (leaderboard tab, schedule tab, players on home page, balances, activity tab, activity for spectators). The **Leaderboard** display settings (show handicaps, show avatars, hide results, hide-results-after-hole, show-for-admins-when-hidden, show-when-my-rounds-complete) are nested under the "Leaderboard tab visible" toggle
 - **Help**: support, help, and the AI chat
+
+Leagues use the same layout with an **Events** tab and no Schedule tab; clubs have **General**, **People** (chips **Members / Register**), **Events**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help**. A staff member with a limited role only sees the tabs their role's permissions cover.
+
+### Game Day Checklist
+
+Admins of a tournament that isn't finished see a **Game day checklist** at the top of the settings **General** tab. It shows how many items are ready (for example "4 of 6 ready") and lists what's still missing: a course for each round, a scoring format, players, teams in team formats, tee times for every player, matches for match formats, and scorecard markers when markers are on. Each missing item has a **Fix** button that jumps straight to the setting that fixes it. When everything is set up, the card reads **Ready to play**.
 
 **Where is the max hole score setting?** Max hole score is a **per-format** setting, not a tournament-wide one: go to the tournament edit page's **Formats tab, tap the format name, then tap "Max hole score"**. Because it lives on each format, different formats in the same tournament can score with different caps (for example, stroke play capped at net double bogey while skins counts every stroke). In app versions before 6.6.0 this was a single tournament-wide setting on the edit page; if you set it there in the past, re-set it on each format.
 
@@ -227,6 +232,12 @@ Leagues and clubs have an admin **Events** tab (in the group settings) for manag
 
 **Sort and search.** A search box filters the list by event name, and a sort toggle switches between **Newest first** and **Oldest first** (this sort choice is shared with the public events page). Filter chips (**All / Drafts / Upcoming / Completed**) each show a count.
 
+### Calendar View of Events
+
+Both the members' **Events** tab and the admin **Events** tab (leagues and clubs) have a **List / Calendar** toggle. The calendar scrolls through months (opening on the current month) and previews each day's events right in the grid (event chips on wide screens, dots on phones). Tap a day to open a sheet of that day's event cards.
+
+In the admin Events tab, the day sheet also has **+ Create event on this date**: it starts the usual create flow with the tapped date already filled in as the new event's date (keeping the default 9:00 AM start time).
+
 ### Removing or Moving a Tournament Out of a League
 
 You can take an event back out of a league. Open the event's card menu and choose **Remove from league**. This removes the tournament from the league and pulls its scores out of the league leaderboard, and the event stops showing in the league's events tab. The tournament itself is **not** deleted: all its scores stay intact and you can still find it in the **Tournaments** section of the Competitions tab on the home screen. League standings and stats are recalculated so they no longer reflect that event.
@@ -237,7 +248,7 @@ Clubs work differently from leagues here. You can **add** a tournament to a club
 
 ### New-Event Cards and Declining
 
-When an organizer creates a new league event, Squabbit asks whether to notify the league (a **"Notify players?"** prompt with **Send** / **Don't send**). Tapping **Send** posts a **"New event added"** card to the league so members see the event with **View** and **Decline** buttons. An admin can also post (or re-post) that card at any time from the event's **Actions** tab: open the event's **Edit tournament** page, go to the **Actions** tab, and tap **Notify league of event**. This posts an event card to the league chat so players can register for or decline the event. The action only appears on tournaments that are linked to a league. Tapping **View** opens the event; tapping **Decline** (after a confirmation) flips the card to a **"Declined"** state to tell the organizer you won't be playing this one. The decline is recorded immediately, the event's admins are notified, and it's logged in that event's admin feed under Roster. Declining is just a heads-up to the organizer; it doesn't remove you from the league.
+When an organizer creates a new league event, Squabbit asks whether to notify the league (a **"Notify players?"** prompt with **Send** / **Don't send**). Tapping **Send** posts a **"New event added"** card to the league so members see the event with **View** and **Decline** buttons. An admin can also post (or re-post) that card at any time from the event's **Utility** tab: open the event's **Edit tournament** page, go to the **Utility** tab's **Tools** chip, and tap **Notify league of event** (in the **Manage** section). This posts an event card to the league chat so players can register for or decline the event. The action only appears on tournaments that are linked to a league. Tapping **View** opens the event; tapping **Decline** (after a confirmation) flips the card to a **"Declined"** state to tell the organizer you won't be playing this one. The decline is recorded immediately, the event's admins are notified, and it's logged in that event's admin feed under Roster. Declining is just a heads-up to the organizer; it doesn't remove you from the league.
 
 ### League Handicap Types
 
@@ -271,6 +282,7 @@ Each league represents one season. When a season ends, you start a new season us
 
 - **Copy players**: Bring the player roster from the current season into the new one; their private data (email, phone) copies over too
 - **Copy events**: Create new tournament shells based on the current season's events, shifted forward by one year
+- **Copy event format participants**: Carry over which players are in or out of each event format (like skins) instead of resetting to everyone
 
 The new season is a completely independent league with its own standings. The previous season's results stay in the original league and are never modified. When using the League Events handicap type, the new season can optionally include rounds from selected previous seasons when calculating players' starting handicaps.
 
@@ -289,55 +301,72 @@ Key things clubs provide:
 - **Home course**: A club can store its home course, available as a default when creating new events
 - **Activity feed**: A shared chat/activity stream for club announcements and event updates
 
-### Notify Members for New Events
-
-Both leagues and clubs have a **Notify players for new events** switch (leagues) or **Notify members for new events** switch (clubs) in their settings. When on, every member of the league or club receives a push notification the moment an admin adds a new tournament under that league or club. Turn it off if your group runs frequent events and you do not want to spam members with every announcement.
-
 ### Creating Events from a Club
 
-Inside the club's events tab, tap **+** and choose whether to create a new tournament or a new league. Both inherit the club's simulator setting. Creating an event automatically posts a message to the club's activity feed so members see the announcement.
+Inside the club's events tab, tap **+** and choose **New tournament**, **New league**, or **New club event**. Tournaments and leagues inherit the club's simulator setting. Creating an event automatically posts a message to the club's activity feed so members see the announcement. (There is no standing "notify members for new events" switch on leagues or clubs; a new-event announcement goes out from the **Notify players?** prompt or the publish options.)
+
+### Non-Scored Club Events (Sign-Up Events)
+
+A **New club event** is for something members sign up for (and optionally pay for) that isn't scored golf: a **clinic or training**, a **social**, a **dinner**, a **fundraiser**, or **Other**. Its wizard asks for a name, the **event type** (which sets its label and icon), a cover photo, who in the club can see it, and members to add or let sign up.
+
+A sign-up event has no rounds, formats, leaderboard, or schedule, so those tabs and settings are hidden, and the app calls its people **attendees** instead of players (for example **Attendees can register**). Registration tiers, fees, and payments work just like a tournament's, so you can charge for a dinner or cap a clinic with a limit and waitlist.
 
 ### Club Membership and Self-Join
 
 Club membership works the same way as tournaments and leagues:
 
 - Admins can add members directly, searching by name, importing from a CSV, or pulling from previous events
-- The admin can enable **allow self-join** so players can add themselves using the invite code or app link
-- Players can be given **admin rights** to help manage the club
+- The admin can turn on **Members can join** (People tab, **Register** chip) so people can join themselves by picking a membership tier
+- Members can be given the **Admin** role or a limited staff role to help manage the club (see "Roles and Permissions")
 
 ### Membership Tiers and Dues
 
 A club can run **paid (or free) membership tiers**, so members join at a named level (for example **Full**, **Social**, or **Junior**) and the club can collect **dues**. This is **free for every club**: there is no Club Pro requirement to set up tiers, charge dues, or collect them automatically through Stripe.
 
-**Building tiers (admin).** Set tiers up in the club setup wizard, or any time from **Club settings → Members → Tiers**. Tap **Add tier** and configure:
+**Building tiers (admin).** Set tiers up from **Club settings → People → Register → Membership tiers**. Tap **Add tier** and configure (the tier editor has **Setup**, **Questions**, and **Documents** tabs):
 
 - **Name** (required) and an optional **Description**.
 - **Dues amount**: leave it at $0 for a **free** tier, or set a price. When the price is more than $0, a **billing period** appears: **Annual** (yearly) or **Monthly**. Dues recur automatically each period.
 - **Joining fee** (optional): a one-time fee charged when a member first joins the tier. A tier can have a joining fee with no recurring dues (an initiation-only tier).
 - **Benefits**: a list of perks shown to members on the tier.
-- **How members join**: an **Open** tier lets members join on their own; an **Application** tier means an admin reviews and approves each join.
+- **Questions**: registration questions asked of people joining this tier (questions can differ per tier).
+- **Documents**: waivers, rules, or terms people on this tier must read (and optionally agree to) when joining (see "Registration Documents and Consent").
 - **Status**: a tier is a **Draft** (hidden, still being set up) until you make it **Active** (visible to members for joining).
 
-Tiers can be **dragged to reorder**. Each tier card shows its status (Draft / Active), its join setting (Open / Application), its price, and its benefit count.
+Tiers can be **dragged to reorder**, and the list groups **Drafts** separately from **Published** tiers. Each tier card shows its status, its price, and its benefit count.
+
+**Club-wide join settings** live on the same **Register** chip:
+
+- **Members can join**: lets people join the club themselves by picking a tier. When off, only admins can add members.
+- **Review applications**: people who join land in a review queue instead of being added right away; an admin approves or declines each one (see "Reviewing Applications" under Waitlists). An approved applicant on a paid tier then pays to finish joining.
+- **Members can leave**: lets a free member leave the club themselves (paid members can always cancel their own subscription).
+- **Members can edit their info**: lets members change their registration answers after joining.
+- **Member limit**: an optional cap, with the waitlist settings below it.
 
 ### Collecting Club Dues
 
-Each paid tier has a **Collection** setting that decides how dues are gathered:
+How a paid tier's dues are collected follows the **club's payment methods** (set on the club's **Finance** tab); there is no per-tier collection setting:
 
-- **Automatic (Stripe)**: Squabbit charges members' cards automatically and renews each period. This needs a connected Stripe account (set one up on the club's **Finance** tab). Automatic collection runs through Stripe's card processing fee plus a **2% Squabbit service fee**. A **Members pay the fees** toggle decides who covers those fees: when **on**, the fees are added on top of what the member pays and the club receives the full dues; when **off**, the club absorbs the fees. A paid Stripe tier automatically reverts to Draft if the club has no Stripe account connected.
-- **Manual (offline)**: members **owe a balance** that the admin collects offline (cash, e-transfer, a club account, etc.) and marks paid. There is no Squabbit fee on manual collection. You can list offline payment methods (Venmo, Zelle, and so on) on the club's Finance tab so members know how to pay you.
+- **Card payments (Stripe) connected**: Squabbit charges members' cards when they join and renews each period automatically. Automatic collection runs through Stripe's card processing fee plus a **2% Squabbit service fee**. Each tier's **Members pay the fees** toggle decides who covers those fees: when **on**, the fees are added on top of what the member pays and the club receives the full dues; when **off**, the club absorbs the fees.
+- **No card payments**: members join right away and **owe a balance** that the admin collects offline (cash, e-transfer, a club account, etc.) and marks paid. There is no Squabbit fee on offline collection. Add manual payment methods (Venmo, Zelle, and so on) on the club's Finance tab so members know how to pay you. The **Register** chip shows a warning while no payment method is set up, and you can still publish paid tiers.
+
+If you remove Stripe later, members already subscribed keep their subscription, and new members on paid tiers join and owe their dues instead.
 
 ### Members Paying Their Own Dues
 
-Members see their membership on the club's **Membership** tab:
+**Joining.** On the club's **Home** tab, the Registration card shows **Membership is open** with a **Join** button. Joining opens the **Join {club}** wizard: **Choose tier**, **Details** (the tier's questions), **Documents** (when the tier has any), and **Review**, which shows the dues, joining fee, and what's **Due today**. The final button reads **Join**, **Pay dues**, or **Apply** (when the club reviews applications). An applicant sees **Application in review** until an admin decides; once approved on a paid tier, they pay to activate the membership.
+
+**Viewing your membership.** A member taps the Registration card on the club Home tab (**You're a member**) to open their membership, which has **Membership** and **Info** tabs. **Membership** shows:
 
 - Their current tier, status (for example **Renews on {date}**, **Next due {date}**, or **Payment past due**), and anything they owe (**You owe $X**).
 - A **Pay dues** button when they owe. On a **Stripe** tier it opens Stripe checkout and the balance clears the moment the charge succeeds. On a **manual** tier it opens a **How to pay** sheet showing the club's offline payment handles and an **I've paid** button. Tapping **I've paid** tells the admin the member says they've paid; the admin confirms it to clear the balance.
-- To **join** a tier (when they have no membership) or **change tier**, members pick from the Active tiers and tap **Join tier**. Application-only tiers show that an admin reviews the request.
+- **Manage subscription** on a recurring paid tier, which opens the Stripe payment portal where members update their card or cancel. A cancelled membership shows **Won't renew** and stays active until the period ends. Free members can tap **Leave club** when the club allows it.
+
+The **Info** tab shows the join date, tier, and the member's registration answers, which they can edit when the club has **Members can edit their info** on.
 
 ### Managing Members and Dues (Admin)
 
-Open the club **Members** tab and tap a member to manage their membership:
+Open the club settings' **People** tab (**Members** chip) and tap a member to manage their membership:
 
 - **Set membership / change tier**: assign the member to a tier. When you pick a paid tier, you're asked whether dues were **Already paid** or **Not yet** (so you can enroll someone who already handed you cash without billing them). Moving a member with a live Stripe subscription keeps their existing billing.
 - **Mark dues paid**: clears what a manual-tier member owes (including confirming an "I've paid" claim).
@@ -410,6 +439,9 @@ Open the existing tournament you want to copy, open the tournament settings page
 - **Copy players** checkbox: See "With or without players" below
 - **Copy matches** checkbox: Brings across the match pairings from the original. Only available when you're also copying players (a match with no players is meaningless), so it's disabled if you turn players off.
 - **Copy tee times** checkbox (on by default): Brings across the tee-time groups (which players are grouped together and their starting holes). Only available when you're copying players **and** haven't overridden the course, because tee-time groups reference the players and their starting holes belong to the original course.
+- **Copy format participants** checkbox: Carries over which players are in or out of each format (like a season-long skins opt-out) instead of resetting everyone to in. Money-pot opt-outs still reset.
+
+The copy always uses the **latest version of each course**, so a corrected course (for example fixed stroke indexes) flows into copies of an older template event. If the latest course no longer has the selected tee or holes, the copy keeps the saved course.
 
 ### What the Clone Copies
 
@@ -444,28 +476,36 @@ These are always reset in the copy:
 
 ### The Difference Between Owner and Admin
 
-Every group (tournament, league, or club) has exactly one **owner** plus zero or more **admins**.
+Every group (tournament, league, or club) has exactly one **owner** plus zero or more admins and staff.
 
-- The **owner** is the user who created the group. They have all admin privileges plus the ability to transfer ownership and delete the group.
-- **Admins** can do almost everything the owner can: edit settings, add and remove players, manage formats, see private data, send notifications, mark winners. Admins cannot transfer ownership.
-- A normal **participant** sees the player-facing parts of the group but cannot change any admin settings.
+- The **owner** is the user who created the group. They have full access to everything, including deleting the group and transferring ownership. The owner can't be given a role.
+- An **Admin** has full access to everything in the group except ownership: edit settings, add and remove players, manage formats, see private data, send notifications, mark winners.
+- A **staff role** (for example **Event Staff** or **Finance Manager**) gives someone limited access: only the permissions that role includes.
+- A normal **participant** has no role. They see the player-facing parts of the group but cannot change any admin settings.
 
-### Adding Another Admin
+### Roles and Permissions
 
-Only an existing admin can promote a participant to admin:
+Tournaments, leagues, and clubs use **roles** to decide who can manage what. Each group starts with a set of default roles you can rename, edit, or delete, and you can add your own. **Admin** is itself a role (full access), and each group type also starts with staff presets: clubs get **Membership Manager**, **Finance Manager**, **Event Manager**, and **Event Staff**, leagues get **Finance Manager**, **Event Manager**, and **Event Staff**, and tournaments get **Event Staff** and **Finance Manager**.
 
-1. Open the **Players** tab.
-2. Tap the player you want to promote.
-3. Tap **Make admin**.
-4. Confirm.
+Each role is a list of **permissions**, grouped by area: **Members** (view members, manage members, edit member details, manage member groups), **Memberships & dues** (clubs only), **Events** (manage events, enter scores, view live locations), **Finance** (view finance, manage payouts), **Communications** (send in-app communications, send emails and texts, view the admin feed), and **Admin** (manage sponsors, manage settings, manage roles). A member's access always comes live from their role, so editing a role changes access for everyone who has it. Someone with a limited role only sees the settings tabs and actions their permissions cover.
 
-To remove someone's admin rights, tap that admin in the player list and tap **Remove admin rights**. The owner's admin rights cannot be removed (they always have them).
+**Assigning a role:**
 
-When you make someone an admin of a league, they are automatically also added as an admin to every existing tournament that belongs to that league. Removing league admin rights also removes them from every league event.
+1. Open the group settings' **People** tab (**Field**, or **Members** in a club).
+2. In the roster table, tap the person's **Role** cell (it's in the **Overview** column view; a pencil shows when they have no role).
+3. In the role sheet, tap a role to assign it, or **No role** to remove their access. Expand a role card to see its permissions, or tap **Add role** to create a new one.
+
+You can only hand out roles whose permissions you hold yourself, and you need the **Manage roles** permission to assign them.
+
+**Pro.** Viewing roles is free. Assigning a role (including making someone an **Admin**), and creating or editing roles, needs the group's Pro tier: **Tournament Pro** for a tournament, **League Pro** for a league, and **Club Pro** for a club. If the person you're promoting already holds that Pro tier, the paywall is skipped. Admins who already have access keep it.
+
+### Admin Access Cascades to Events
+
+An admin of a league or club automatically administers every event inside it (and a club admin administers the club's leagues), including events created before they became admin and events another admin created. This access is free; it doesn't need League Pro. A limited club or league role applies to its events too: for example, a club **Event Staff** member can enter scores at every club event. In an event's roster, a person whose access comes from the parent group shows that role, and tapping it opens the parent group's role sheet.
 
 ### Transferring Ownership
 
-Only the current owner can transfer ownership. From the group settings, find **Transfer ownership**, choose the new owner from your contacts or by searching, and confirm. After the transfer, you become a regular admin (still on the admin list) and the new person becomes the owner.
+Only the current owner can transfer ownership. From the group settings (**Utility → Tools → Manage**) or the group card's menu, choose **Transfer ownership**, pick the new owner, and confirm. The new person becomes the owner and you're moved to the **Admin** role (or to no role, if the club deleted its Admin role).
 
 ## Registration, Invite Codes, and Sharing
 
@@ -473,11 +513,11 @@ Only the current owner can transfer ownership. From the group settings, find **T
 
 By default only admins can add players. To open registration to players themselves:
 
-1. Open the tournament or league settings and go to the **Register** tab.
+1. Open the tournament or league settings, go to the **People** tab, and tap the **Register** chip.
 2. Turn on **Players can register** (the master self-registration toggle).
-3. A **Register** button becomes visible to all users who open the event.
+3. The **Registration** card on the event's Home tab shows **Registration is open** with a **Register** button to everyone who opens the event (see the group home page guide for how the card changes with each person's status).
 
-The first time you turn registration on, Squabbit seeds a default registration tier so players have something to register into. The rest of the registration rows (Registration tiers, start/end dates, require payment, and so on) only appear once registration is on.
+The first time you turn registration on, Squabbit seeds a default registration tier so players have something to register into. The **Registration tiers** row is always shown: with registration off, its tiers set the questions and fees for players you add yourself (they answer the questions when they open the event). The other registration rows (start/end dates, require payment, and so on) only appear once registration is on.
 
 Once self-registration is on, you can optionally configure:
 
@@ -486,9 +526,13 @@ Once self-registration is on, you can optionally configure:
 - **Allow self-unregistration**: Players can remove themselves; pair with an **unregistration end date** to lock it after a certain point
 - **Allow registration edits after submitting**: Whether players can go back and change their form answers, fee selections, or game opt-ins after initially registering
 
-For league tournaments specifically, you can also toggle **Allow guest registration**. When off, only players who are already in the parent league can register for the event.
+For league events and club events (a club's tournaments and leagues), you can also toggle **Allow guest registration**. When off, only players who are already in the parent league or club can register; anyone else sees a **Club members only** message. New club events start members-only (existing ones keep accepting anyone), and the create wizard's players step has the same **Allow guests** switch.
 
-**Clubs do not use this toggle.** A club has no *Players can register* setting. To let people join a club on their own, give the club an **Open** membership tier (it can be a free tier): **Club settings → Members → Tiers → Add tier**, set its join setting to **Open** and its status to **Active**. An **Application** tier instead makes an admin approve each join. See *Membership Tiers and Dues* above.
+### Priority Registration (Club Events)
+
+A club event can let members on chosen **membership tiers** register before the general start date. On the event's **People → Register** chip, tap **+ Add priority registration**, pick the tiers, and set when registration **Opens** for them (on or before the start date). Each tier then shows indented under the start date with its own open time; tap one to edit or remove it. Members with no tier register at the general start date. Adding priority registration is a **Club Pro** feature (editing or removing an existing one stays free).
+
+**Clubs do not use this toggle.** A club has no *Players can register* setting. To let people join a club on their own, turn on **Members can join** in **Club settings → People → Register** and make sure at least one membership tier (it can be a free tier) is **Active**. Turn on **Review applications** there to make an admin approve each join. See *Membership Tiers and Dues* above.
 
 ### Group Registration
 
@@ -537,11 +581,11 @@ When players self-register, they fill out a form. The form always includes **nam
 
 Each field can be marked required or optional. Fields can be reordered and removed (except name). Custom fields also appear in the registration form once added.
 
-Registration questions are managed inside the **registration tier** editor's **Player info** tab (**Register → Registration tiers**, tap a tier, then **Player info**). A question applies to every tier by default, but you can turn it off for a specific tier (for example, ask a jersey-size question on the Foursome tier but not the Dinner-only tier) using the tier's **Remove from this tier** option.
+Registration questions are managed inside the **registration tier** editor's **Player info** tab (**People → Register → Registration tiers**, tap a tier, then **Player info**). A question applies to every tier by default, but you can turn it off for a specific tier (for example, ask a jersey-size question on the Foursome tier but not the Dinner-only tier) using the tier's **Remove from this tier** option.
 
 ### Registration Tiers
 
-Registration is organized around **tiers**: the different ways someone can sign up, each with its own price, seats, questions, and extras. Examples are a plain "Player," a "Foursome," a "Dinner only" guest, a "Volunteer," or a sponsor package. Build them from **Register → Registration tiers**; tap **Add tier** (pick a preset or Custom), and tiers show to players in the order you list them.
+Registration is organized around **tiers**: the different ways someone can sign up, each with its own price, seats, questions, and extras. Examples are a plain "Player," a "Foursome," a "Dinner only" guest, a "Volunteer," or a sponsor package. Build them from **People → Register → Registration tiers**; tap **Add tier** (pick a preset or Custom), and tiers show to players in the order you list them.
 
 Each tier opens as its own page with two tabs:
 
@@ -561,6 +605,26 @@ Each tier opens as its own page with two tabs:
 
 **What a player sees.** When registration opens with more than one tier, the player first picks a tier. Each tier card shows its name, what's included, the all-in price (with any discount applied), and "spots left" or "Sold out" if it has a limit. After choosing a tier, the player answers that tier's questions, adds any co-players for a group tier, picks any add-ons, and pays. If there's only one simple tier, the chooser is skipped and they go straight into the form.
 
+**Draft tiers.** Each tier has an **Active** or **Draft** status. A draft is hidden from registrants until you set it to Active, so you can build a tier before publishing it.
+
+**Contact details are remembered.** The email and phone a player enters on a registration form are saved privately to their account and filled in for them on later registration forms.
+
+**Registered and Waitlist pills.** On tournament cards in event lists, a small green **Registered** or orange **Waitlist** pill shows which events you've signed up for.
+
+### Registration Documents and Consent
+
+Attach waivers, rules, or terms for people to read when they sign up. In the registration tier editor, open the **Documents** tab and tap **Add document**: give it a **Name**, then upload a **PDF** or paste a **Link**. Turn on **Require consent** to make people tick an "I have read and agree" box before they can continue. Documents form one library for the group: each tier picks which ones it shows, and you can switch a document off for tiers that shouldn't see it (**Remove from this tier**). Club membership tiers have the same **Documents** tab.
+
+Registrants see a **Documents** step in the registration (or club join) flow and must agree to every required document to continue. Each person's consent is recorded with its date and shows on their registration (**Agreed {date}** or **Not yet agreed**). Attaching a new document is a Pro feature (**Tournament Pro**, **League Pro**, or **Club Pro** for the group); re-adding an existing document to a tier is free.
+
+### Players Added by an Admin Go on a Tier
+
+When an admin adds players (from the roster, the add-players screen, a spreadsheet import, a team import, or adding league teams), the new players are put on a registration tier. With one tier it happens automatically; with several, a **Which tier?** picker asks once for the whole batch. If a single-spot tier doesn't have enough spots left, you're asked whether to **Add anyway**. A single-spot tier charges its price to the added player; a group tier (several spots) charges only its per-person fees and pots.
+
+### Missing Registration Details
+
+If a registered player (or club member) hasn't answered a question their tier now requires, their **Registration** card on the Home tab shows **Add your details** with the fields still needed. Tapping **Add** opens a short sheet with just those questions. Players with no tier are only asked questions that every tier asks.
+
 ## Group Privacy: Who Sees Player Data on the Home Page
 
 Every tournament, league, and club has two privacy controls that decide how much of the player roster is visible to people viewing the group:
@@ -569,28 +633,17 @@ Every tournament, league, and club has two privacy controls that decide how much
 
 A top-level switch labeled **Players visible** (in a club it reads **Members visible**) is on the group settings page. When on, the home page exposes the participant list to anyone who can see the group, including the public spectator website. When off, the player list is hidden from non-admins entirely.
 
-### Field-Level Visibility Dialog
+### Home Page Fields
 
-Even when the player list is visible, admins control **which columns** appear publicly. From the players list, tap the overflow menu and choose the visibility dialog. A checklist appears with every column that can be hidden or shown:
+Even when the player list is visible, admins control **which columns** everyone sees on the Home tab. On the group's **Home** tab, tap the **pencil** next to the members search bar to open **Home page fields**, and choose which member details appear (for example Handicap, Tee, Gender, Transport, or a custom field).
 
-- Handicap
-- WHS ID
-- Email
-- Phone number
-- Date of birth
-- Gender
-- Transport
-- Tee
-- Fee
-- Total fees
-- Paid
-- Won
-- Paid out
-- Owes
+**Name** is always shown. Private fields (**email**, **phone**, and **date of birth**) are never shown on the home page. Admins always see the full roster in settings.
 
-**Name** is always shown and is not toggleable. Check the columns you want public; uncheck the ones you want kept private. The choice is saved on the group and applied to everyone except admins (who always see the full roster).
+This is the right tool when you want, say, handicaps and tees visible to the field but contact info kept private, a common request from organizers worried about sharing contact info publicly.
 
-This is the right tool when you want, say, handicaps and tees visible to the field but email and phone kept private — a common request from organizers worried about sharing contact info publicly.
+### Column Views in the Admin Roster
+
+The roster table on the settings **People** tab has a row of column-view chips: **Overview**, **Membership** (clubs) or **Registration**, **Golf**, **Financial**, **Contact**, **Fields**, and **Custom**. Each swaps in a preset set of columns (for example **Financial** shows fees, paid, owes, and winnings). Select **Custom** and tap its pencil to pick and reorder your own columns. The chips can be dragged to reorder. This only changes your admin view, not what members see.
 
 ## Custom Registration Fields
 
@@ -606,7 +659,7 @@ Admins can define custom data fields on any tournament, league, or club to colle
 
 ### Setting Up Custom Fields
 
-Go to **Register → Registration tiers**, open a tier, and use its **Player info** tab in the tournament or league settings (clubs have their registration questions in the club settings). Tap to add a field, select the type, give it a label, and for Choice fields enter the available options. Mark each field required or optional as needed. A question added here is asked on every tier unless you remove it from specific tiers.
+Go to **People → Register → Registration tiers**, open a tier, and use its **Player info** tab in the tournament or league settings (clubs have their registration questions in the club settings). Tap to add a field, select the type, give it a label, and for Choice fields enter the available options. Mark each field required or optional as needed. A question added here is asked on every tier unless you remove it from specific tiers.
 
 When a tournament is created inside a league, it automatically inherits the league's custom fields. When linked to a club, the tournament also inherits the club's custom fields.
 
@@ -620,28 +673,29 @@ Once defined, custom fields show up:
 
 ## Payments, Fees, Expenses, and Balances
 
-Squabbit has a full money-management system for tournaments, leagues, and clubs: collect registration fees, accept payments by credit card or a manual handle, split shared expenses, track who owes what, and settle everyone up at the end. Fees and purses live under the **Finance** tab's **Fees** chip (a single catalog you can use whether or not self-registration is on); the **Finance** tab also holds the payment method, currency, payout mode, expenses, charities, and the auction; and per-player balances live under the **Players** tab's **Balances** chip.
+Squabbit has a full money-management system for tournaments, leagues, and clubs: collect registration fees, accept payments by credit card or a manual handle, split shared expenses, track who owes what, and settle everyone up at the end. Fees and purses live under the **Finance** tab's **Fees** chip (a single catalog you can use whether or not self-registration is on); the **Finance** tab also holds the payment methods, currency, payout mode, reporting, expenses (the last tab of **Fees**), and per-player balances (the **Balances** chip); charities and the auction live on the **Fundraise** tab.
 
 ### Fees Setup, Payment Methods, and Balances
 
 The money tools are spread across these places in the group settings:
 
 - **Finance → Fees**: The catalog of every fee and purse an event can charge (regular fees, advantages, hole-competition and format purses). Available whether or not self-registration is on.
-- **Register → Registration tiers**: Where admins build the registration tiers and set each tier's price. When self-registration is on, a tier's **What's included** and **Add-ons** sections pull from the Fees catalog to assemble its price.
-- **Finance → Settings**: Currency, the payout mode, and the single group payment method.
-- **Finance → Expenses**: Shared expenses and the add-expenses permission.
-- **Players → Balances**: A searchable, sortable list of every participant with their current balance. Tap a player to open their full registration receipt and settle up. The admin-facing **Summary** financial dashboard card (the whole group's money picture at a glance, see "The Balances Summary Card") shows here too.
+- **People → Register → Registration tiers**: Where admins build the registration tiers and set each tier's price. When self-registration is on, a tier's **What's included** and **Add-ons** sections pull from the Fees catalog to assemble its price.
+- **Finance → Settings**: Currency, the payout mode, and the group's payment methods.
+- **Finance → Fees → Expenses**: Shared expenses (the last tab of the Fees catalog). The permission letting players add expenses is under **People → Settings**.
+- **Finance → Reporting**: Earnings and recent transactions.
+- **Finance → Balances**: A searchable, sortable list of every participant with their current balance. Tap a player to open their full registration receipt and settle up. The admin-facing **Summary** financial dashboard card (the whole group's money picture at a glance, see "The Balances Summary Card") shows here too.
 
 ### Payment Methods
 
-A group collects through exactly **one** payment method, chosen from the **Finance** tab's **Settings** chip. The two choices show as selectable cards, and picking one replaces whatever was set before:
+A group can offer **card payments and manual methods together**, set up on the **Finance** tab's **Settings** chip under **Payment methods**. It shows two cards, **Card payments** (Automatic) and **Manual methods** (You verify), and players choose how to pay at checkout:
 
 - **Automatic (Stripe / credit card)**: The app charges players by card through **Stripe** and records every payment automatically, so balances update instantly with no manual confirmation. Set it up by tapping the Stripe card and completing Stripe's account onboarding in your browser; Squabbit returns with the account linked. **Collecting card payments is a Pro feature** (Tournament Pro, League Pro, or Club Pro for dues) — the Stripe card shows a Pro badge until the group is unlocked, and tapping it opens the paywall. You can also choose whether players cover the card processing fee or you absorb it.
-- **Manual (a single peer-to-peer handle)**: One handle for paying outside Squabbit, such as **Venmo**, **Zelle**, **PayPal**, **Interac**, **PayID**, cash, or a custom provider. Players see the handle and pay you directly; because Squabbit can't see the money move, whoever gets paid confirms they received it before a balance updates (the claim/confirm flow described below). The manual method is free (no Pro required).
+- **Manual methods (peer-to-peer handles)**: Any number of handles for paying outside Squabbit, such as **Venmo**, **Zelle**, **PayPal**, **Interac**, **PayID**, cash, or a custom one. Tap **Add Venmo, Zelle, cash, or other** to add one (pick from your saved methods or add a new one). Each method's menu offers **Edit details** or **Remove payment method**. Players see the handle and pay you directly; because Squabbit can't see the money move, whoever gets paid confirms they received it before a balance updates (the claim/confirm flow described below). The manual method is free (no Pro required).
 
 Players also save their own personal payment methods on their profile (**Profile settings → Payment methods**) so that when settlement happens, others know how to pay them. If a group settles up directly between players, Squabbit prompts a player to add a payment method to their profile so they can be paid.
 
-If no payment method has been set up on the group but a tier or fee charges money, Squabbit warns admins on the Register tab, and fees are shown to players but are informational only until a method is connected.
+If no payment method has been set up on the group but a tier or fee charges money, Squabbit warns admins on the **People → Register** chip, and fees are shown to players but are informational only until a method is connected.
 
 ### Creating Fees
 
@@ -695,10 +749,10 @@ If a player starts the Stripe checkout flow but the app closes before the paymen
 
 ### Choosing How to Pay
 
-When a player owes money and taps to pay, they pay through the group's single payment method:
+When a player owes money and taps **Pay**, they choose from the methods the group offers:
 
-- **Credit card** (if the group's method is Stripe): Routes through Stripe checkout; the balance clears automatically the moment the charge succeeds.
-- **Manual handle** (if the group's method is Venmo / Zelle / PayPal / cash / etc.): Shows the handle and any QR code so the payer can send the money in that app, then tap an **I've paid** button. This records a **claim**: the recipient is notified and confirms they received it, at which point the balance clears.
+- **Credit card** (if the group has card payments set up): Routes through Stripe checkout; the balance clears automatically the moment the charge succeeds.
+- **A manual method** (Venmo / Zelle / PayPal / cash / etc.): Shows the handle and any QR code so the payer can send the money in that app, then tap an **I've paid** button. This records a **claim**: the recipient is notified and confirms they received it, at which point the balance clears.
 
 ### Balances and Per-Player Receipts
 
@@ -736,7 +790,7 @@ The **Finance** tab's **Settings** chip has a **Payout mode** picker that contro
 
 ### Shared Expenses (Splitting Costs)
 
-Beyond registration fees, groups can track **shared expenses** like food, lodging, transport, or course fees and split them among the group. Expenses live under the **Finance** tab's **Expenses** chip.
+Beyond registration fees, groups can track **shared expenses** like food, lodging, transport, or course fees and split them among the group. Expenses live under the **Finance** tab's **Fees** chip, as its last tab (**Expenses**).
 
 To add one, tap **+ Add expense** and fill in:
 
@@ -749,7 +803,7 @@ To add one, tap **+ Add expense** and fill in:
 
 Each person's expense share flows into their receipt and into settlement: someone who fronted more than their share is owed the difference; someone who fronted nothing owes their share. Tapping an expense shows who paid and how it was split.
 
-By default only admins add expenses. Turn on **Add expenses** under the **Finance** tab's **Expenses** chip to let any player add a shared expense; players can only edit or delete expenses they created themselves, while admins can manage any expense.
+By default only admins add expenses. Turn on **Add expenses** under the **People** tab's **Settings** chip (player permissions) to let any player add a shared expense; players can only edit or delete expenses they created themselves, while admins can manage any expense.
 
 ### How a Purse Works
 
@@ -770,14 +824,35 @@ When a tournament has more than one place-based individual purse (for example a 
 - **What's eligible:** only individual, place-based pots can join a cash-once group. If the tournament doesn't have at least two eligible formats, the page shows an unavailable message.
 - Toggling a format saves immediately.
 
+### Calcutta and Pari-Mutuel Side Pools
+
+A tournament format can run a **Calcutta** or a **pari-mutuel** pool on top of its purse. Both are **Tournament Pro** features and are tournament-only.
+
+- **Calcutta**: each team (or player) in the format is auctioned off before play. The sales make up the pot, and whoever owns the top finishers wins a share of it.
+- **Pari-mutuel**: people bet any amount on the team (or player) they think will win. Every bet goes into one pot, and the backers of the winners split it in proportion to what they bet.
+
+**Setting one up (admin).** Open the format (**Formats** tab), tap its **Money** chip, and tap the **Calcutta** or **Pari-mutuel** tile, then **Enable**. The pool page has these tabs:
+
+- **Setup**: the pool's name, whether it covers the **Whole field** or one flight, and the **Payouts** split by place (if the places add up to less than 100%, the organizer keeps the rest). A Calcutta also sets its live auction rules (**Opening bid**, **Minimum raise**, and the **Countdown after each bid**). A pari-mutuel sets whether **Players place their own bets**, when **Betting closes**, and a **Minimum bet**. **Disable** removes every sale or bet from everyone's balance.
+- **Auction** and **Owners** (Calcutta) or **Bets** (pari-mutuel): record sales and bets, and see who owns or backed each team.
+- **Stats**: pot, average and top sale, most and least money on, biggest buyer, and more.
+
+**Recording Calcutta sales.** Tap a team and **Record sale**: pick who bought it (or **Someone not in the event**, who won't show on balances and settles with you in person) and the price. You can also let the team **buy back a share** of itself at the same price, or **Add a partner** who splits the purchase.
+
+**Running a live auction.** Tap **Run live auction** on the Auction tab. Everyone in the event gets a notification and can bid from their phone. You put teams up one at a time; each starts at the opening bid, every bid must beat the last by the minimum raise, and the countdown resets with each bid. When the countdown runs out, the team sells to the high bidder and the price goes on their balance. The auctioneer can **Pause**, **Sell now**, **Undo sale**, and **End auction**, and a **Big screen** view shows the auction on a TV.
+
+**Betting (pari-mutuel).** Admins add bets for people, or turn on **Players place their own bets** so anyone in the event can bet from the **Betting page** until betting closes. The page shows **Teams and odds**: "3-1" means a 1-unit bet collects 3 plus the stake back if that team wins, and odds move as more bets come in. A placed bet goes on your balance.
+
+**Payouts.** Sales and bets go on each buyer's balance like any other charge, and winnings are credited there too. Payouts show as **projected** while play is on and become **final once the tournament is marked completed**. A team that wasn't sold (or had no bets) has its share split among the other owners (or bettors) in proportion to what they paid. Bets are final: only admins can edit or remove one.
+
 ### Two Kinds of Game Purse, Two Places to Settle
 
 Purse winnings from games (skins, closest-to-the-pin, matchplay, nassau, any format with a purse) can settle in one of two places, depending on how the purse was set up. This is the key thing to get right when someone asks "how do I mark a game/purse as paid" - the answer depends on which kind it is:
 
-- **Tournament-format purses** (a purse attached to an official tournament format, or a hole competition's purse, set up by the admin in the tournament settings). The buy-ins are collected by the group treasury and the winnings are paid out by the host, so these settle through **Players → Balances**, alongside fees and expenses. A winner's prize shows on their per-player receipt under Paid out; an admin records the payout from Balances (tap the player, then **Mark as paid** / **+ Add payment** on their receipt).
+- **Tournament-format purses** (a purse attached to an official tournament format, or a hole competition's purse, set up by the admin in the tournament settings). The buy-ins are collected by the group treasury and the winnings are paid out by the host, so these settle through **Finance → Balances**, alongside fees and expenses. A winner's prize shows on their per-player receipt under Paid out; an admin records the payout from Balances (tap the player, then **Mark as paid** / **+ Add payment** on their receipt).
 - **Side-game purses** (a game added to a scorecard - e.g. a scorecard skins or nassau bet - that the host never holds). These are zero-sum bets between the players, so they settle **directly between players on the scorecard**, NOT through the group's balances. Open the scorecard's payouts view and switch to the **Summary** tab: each settlement row has the same **Pay / Receive / Request / Mark as paid** buttons and pending pills as the Balances page.
 
-If you are unsure which kind the user has, briefly cover both: purse money set up on a tournament format settles in **Players → Balances**; a side game added to a scorecard settles on that scorecard's **Payouts → Summary**.
+If you are unsure which kind the user has, briefly cover both: purse money set up on a tournament format settles in **Finance → Balances**; a side game added to a scorecard settles on that scorecard's **Payouts → Summary**.
 
 ### Manual Winnings (Untracked Payouts)
 
@@ -795,7 +870,7 @@ This works for both tournament rounds and casual social rounds (any scorecard wi
 
 ### The Balances Summary Card (admin)
 
-The **Summary** chip shows admins a financial dashboard for the whole group. All numbers are **treasury-only** (what flows through the host), so peer-to-peer expense splits and side bets don't distort them. It shows:
+The **Summary** card at the top of **Finance → Balances** shows admins a financial dashboard for the whole group. All numbers are **treasury-only** (what flows through the host), so peer-to-peer expense splits and side bets don't distort them. It shows:
 
 - **Outstanding to collect** (the hero number): How much participants still owe the group.
 - **Money in**: **Collected** so far, with a progress meter against the total **Billed**.
@@ -815,7 +890,7 @@ A format purse or hole-competition that hasn't paid out its winnings yet shows a
 
 ### Setting Up a Charity (Admin)
 
-Open the **Finance** tab's **Charities** chip. Tap **Add charity** to create one. (You'll see a warning and can't collect donations until you connect a Stripe account under Payment options.) The editor is a **live card preview**: each field is tap-to-edit, and the card updates as you type so you see exactly what members will see on the home page. Each charity has:
+Open the **Fundraise** tab's **Charities** chip. Tap **Add charity** to create one. (You'll see a warning and can't collect donations until you connect a Stripe account under Payment options.) The editor is a **live card preview**: each field is tap-to-edit, and the card updates as you type so you see exactly what members will see on the home page. Each charity has:
 
 - **Name** (required)
 - **Description** (optional)
@@ -841,7 +916,7 @@ Tournaments can run a **fundraiser auction** (a silent-auction-style raffle of d
 
 ### Setting Up an Auction (Admin)
 
-Open the **Finance** tab's **Auction** chip, add an auction, and open its **Setup** tab. The auction has a few shared settings plus a list of items:
+Open the **Fundraise** tab's **Auction** chip and open its **Setup** tab (the auction has **Setup**, **Items**, and **Bids** tabs). The auction has a few shared settings plus a list of items:
 
 - **Sealed bids**: off by default. When **off** (a standard silent auction), each item shows the live high bid, bid count, and high bidder, which encourages re-bidding. When **on**, bidders can't see the current high bid, count, or leader; only admins see bids, and the winner is revealed only when the auction closes.
 - **End date**: an optional automatic close time. Leave it unset to close the auction manually instead. Setting an end date on an already-ended auction re-opens it and runs it again to the new time.
@@ -852,7 +927,7 @@ If the tournament has no payment method connected, a warning appears with a shor
 
 ### Adding Items
 
-Tap **+ Add item** for each thing up for bid. An item has:
+On the **Items** tab, tap **+ Add item** for each thing up for bid. The item editor looks exactly like the page bidders see, and you tap each part to fill it in. An item has:
 
 - **Name** (required) and an optional **description**.
 - **Photos** (optional): the first photo is the card thumbnail; the rest show in a swipeable carousel on the item page.
@@ -883,20 +958,21 @@ A closed auction shows a banner confirming that winner notifications have gone o
 
 ### The Auction Home Widget
 
-A live auction shows up as a widget on the tournament's Home tab with a countdown to close, so members can jump straight into bidding.
+Turning the auction on adds an **Auction** card to the tournament's Home tab, with a countdown to close so members can jump straight into bidding. The card stays hidden from players until the auction has at least one item. The Setup tab shows whether the card is on your home page, with **View on home page** (or **Add to home page** if it was removed).
 
 ## Roster Management
 
 ### Ways an Admin Can Add Players
 
-From the **Players** tab of any tournament, league, or club, admins can add players by any of these methods:
+From the **People** tab of any tournament, league, or club, tap add to open the **Add players** screen. It has:
 
-- **Search Squabbit users**: Find anyone with a Squabbit account by name; multi-select is supported so you can add several at once
-- **Create a new user**: Add someone who does not have a Squabbit account by entering their name and optional handicap; a placeholder profile is created
-- **From a previous tournament**: Choose a tournament you administered and pick players from its roster; private data (email, phone) is automatically copied over
-- **From your following list**: Select from golfers you follow on Squabbit
-- **From a club's members**: If the event is linked to a club, one tap opens the club's member roster for direct selection; private data is copied automatically
-- **CSV import**: Bulk-add players from a spreadsheet
+- **Search** at the top: find anyone with a Squabbit account by name (results show under **On Squabbit**). If they aren't on Squabbit, tap the **Create "name"** row.
+- **Create user** and **From spreadsheet** actions (plus **From club** for a club event): add someone who doesn't have a Squabbit account (a placeholder profile is created), or bulk-import a spreadsheet (see "CSV Import Details" below).
+- **Source chips** to pick from: **Recents**, **Following**, any **saved lists**, and, when adding from a tee time, **Unassigned players**. Select a chip and drag its handle to reorder the chips; the order is saved.
+- **Saved lists**: tap **Add list** to save either a **Custom list** (a group of people you add often, like a weekly game) or a **tournament** you've run, so its players are one tap away next time. A tournament list shows everyone from that event (participants, spectators, and waitlist) and has **Select all**; private data (email, phone) is copied over. Lists are private to you.
+- **From club**: if the event is linked to a club, pick directly from the club's member roster; private data is copied automatically.
+
+People already in the group stay in the lists but are greyed out as **Already added**. Tap people to pick them (a ring and check mark show they're picked); they collect in a tray at the bottom, which you can expand with **See picked players**. Tap **Add N players** to add them all.
 
 You also choose whether the added players are joining as **Participants**, **Spectators**, or onto the **Waitlist**.
 
@@ -959,7 +1035,7 @@ In **multi-select mode** the toolbar gains a **Text** icon next to the **Email**
 
 There is no admin action to mark a player as registered. Registration is something each player completes themselves (choosing a tier, answering the form, and paying any required fee); it's also finalized automatically when a player pays through Stripe.
 
-You don't need to register players you've added, though. A player an admin adds to the roster is already a full participant: they appear on the leaderboard and are scored exactly like players who registered themselves. Being "registered" only tracks that the player confirmed their own details and fees, and it has no bearing on whether they can play or be scored. If you specifically want a player's registration finalized, have them open the event and tap **Register** (or **Complete registration**) on the home screen while registration is open.
+You don't need to register players you've added, though. A player an admin adds to the roster is already a full participant: they appear on the leaderboard and are scored exactly like players who registered themselves. Being "registered" only tracks that the player confirmed their own details and fees, and it has no bearing on whether they can play or be scored. If you specifically want a player's registration finalized, have them open the event and tap **Finish** on the **Finish your registration** card on the Home tab.
 
 ### Removing a Player
 
@@ -981,7 +1057,7 @@ You can switch a player's type at any time from their player dialog. Moving a pa
 
 ### Promoting a Club Spectator to a Full Member
 
-In a **club**, someone who opened the club through its public link becomes a **spectator**: they can view the club but were never formally added to the roster. To make a spectator a full participating member, an admin opens the club **Members** tab, scrolls to the **Spectators** section below the member table, taps the spectator's name, and chooses **Add user to the club**. They move up into the member table with full member access. This is admin-only.
+In a **club**, someone who opened the club through its public link becomes a **spectator**: they can view the club but were never formally added to the roster. To make a spectator a full participating member, an admin opens the club settings' **People** tab (**Members** chip), scrolls to the **Spectators** section below the member table, taps the spectator's name, and chooses **Add user to the club**. They move up into the member table with full member access. This is admin-only.
 
 ## Player Check-In (Arrival Tracking)
 
@@ -1011,6 +1087,17 @@ When a player cap is set, a second toggle appears: **Auto-promote from waitlist*
 Every player on the waitlist has a **waitlist position**: a number starting at 1. Position 1 is next in line. Positions are assigned in the order players are added to the waitlist. Admins can reorder positions at any time (tap a waitlisted player and select **Change waitlist position**, then enter the desired position).
 
 Waitlisted players appear in a dedicated section of the players list, sorted by position. They are not included in leaderboards or format scoring until promoted. A **Waitlist visible** toggle (a sub-option of **Players visible**) controls whether that waitlist section is shown below the players list on the home page so everyone can see who is waiting for a spot. With it on, a waitlisted player can see their own position in the queue.
+
+### Queue Order and Priority Levels
+
+Once a group has a player limit (or reviews applications), a **Queue order** section appears in the **People → Register** settings. **Order by** decides how the waitlist is sorted, both for what you see and the order people are promoted in:
+
+- **Application date**: first to apply is first in line. You can still drag to reorder.
+- **Priority level**: rank each person by a priority level; ties go to whoever applied first. Tap **Priority levels** to name the levels (Level 1 is the highest; people start at the lowest), then tap a waitlisted person and choose **Set priority**.
+
+### Reviewing Applications
+
+Turn on **Review applications** (**People → Register**) to approve or decline each person before they join. Applicants go into a review queue instead of being added right away, and no player limit is needed. Tap an applicant and choose **Approve application** (they're added and notified) or **Decline application** (they're removed from the queue and notified). This works for tournaments, leagues, and clubs. In a club, an approved applicant on a paid tier pays their dues to finish joining. Auto-promote is hidden while review is on.
 
 ### Promoting from the Waitlist
 
@@ -1091,7 +1178,7 @@ By default, only admins can add subs. You can optionally enable **Allow player m
 
 **Admin flow for adding a sub:**
 
-1. Open the Players tab and tap the absent player.
+1. Open the **People** tab and tap the absent player.
 2. Select **Add substitute**.
 3. A search list appears showing eligible league members not already in this tournament. Both active league participants and league spectators are eligible (excluding system accounts).
 4. Select the substitute player.
@@ -1208,7 +1295,7 @@ Some events require players to sign each other's scorecards as attesters. Turn o
 
 ### Required Stats
 
-Found on the tournament edit page's **Players tab > Settings** (the player permissions chip). You can require players to track specific stats with each hole:
+Found on the tournament edit page's **People tab > Settings** (the player permissions chip). You can require players to track specific stats with each hole:
 
 - **Require putts**: Player must enter putt count per hole
 - **Require GIRs**: Greens in regulation
@@ -1269,9 +1356,11 @@ Most formats offer a gross mode and a net mode. When handicaps are enabled, calc
 
 Squabbit automatically shows a **gross scorecard tab** alongside any net game running in a tournament so you can always see raw stroke totals even when the main game is net-based.
 
-### Gross on Par 3s
+### Max Strokes per Hole
 
-Some games offer a **"Gross on par 3s"** option. When enabled, handicap strokes are not applied on par-3 holes. Everyone plays those holes gross regardless of their handicap. This is a common house rule in skins and similar formats.
+Games offer a **Max strokes per hole** setting in the game's scoring settings. It limits the handicap strokes a player gets on a hole by that hole's par: for example, at most **1 stroke on par 3s**. Tap the setting, then choose **No limit** or a cap of 0 to 3 strokes for par 3s, par 4s, and par 5s. A cap of **0** plays that par off gross scores, so everyone plays it gross regardless of handicap (a common skins house rule).
+
+Strokes over the limit are **dropped**, not moved to another hole. This replaces the old **Gross on par 3s** switch: games that used it now show a par-3 limit of 0, which scores the same way.
 
 ## Stroke Play (Gross and Net)
 
@@ -1353,6 +1442,12 @@ Each player's **quota target** is shown on the leaderboard (in a **Q** column be
 - "Why is my score negative?" You earned fewer points than your quota target.
 - "Does handicap matter per hole?" No. It only determines your quota target.
 
+### Team Quota
+
+**Team Quota** adds up each team's player quota scores (points minus quota). Two settings in the game's scoring settings shape it:
+- **Holes that count:** **All holes** (the default, scored over all 18), or just the **front 9** or **back 9** to crown a separate front-nine or back-nine winner. Each nine is scored against that nine's share of the quota.
+- **Number of scores to use:** **All scores** adds up every player, or **Best 2** (or another number below the team size) counts only each team's highest quota scores. Older games set to drop the lowest score show **All but lowest** and keep scoring that way.
+
 ## Match Play (Individual and Team)
 
 Match play is a head-to-head format scored **hole by hole**. On each hole, the player or team with the better score wins the hole. If scores are equal, the hole is **halved** (tied) and nothing changes. Your standing is tracked as a running total: "2 up" means you have won 2 more holes than your opponent; "AS" (all square) means the counts are equal.
@@ -1408,11 +1503,11 @@ For a match-points format, open the format's **win/loss/tie points** section (fr
 
 ### Hammer
 
-**Hammer** is a match-play side feature (not a separate game of its own) that lets players double a hole's value during the match, and double again. Whoever wins a hammered hole collects the multiplied amount, so one hole can swing the match much harder than the rest. A halved hole stays worth nothing no matter the multiplier.
+**Hammer** is a side feature (not a separate game of its own) that lets players double a hole's stakes, and double again. Whoever wins a hammered hole collects the multiplied amount (match result, skins, or points), so one hole can swing the game much harder than the rest. A halved hole stays worth nothing no matter the multiplier.
 
-Hammer is only available on **match-play games**. To turn it on, open the game's settings (**Edit game details**) and switch on **Hammer**. The toggle reads "Let players double a hole's value during the match (and double again) while scoring."
+Hammer works on any **per-hole bet game**: match play (including Nassau and Singles scored as match play), **Skins**, **Team Skins**, **Wolf**, **Nines**, **Vegas**, and **Scotch**. In Skins, a hammered hole's multiplier also applies to any carried-over skins it decides. To turn it on, open the game's settings (**Edit game details**) and switch on **Hammer**. The toggle reads "Let players double a hole's stakes (and double again) while scoring." In a tournament, the setting is offered only on games played in matches or groups (such as a match-play pairing or a Wolf foursome), not on a field-wide game like skins across every player.
 
-Once it's on, open the **Edit hole score** dialog while scoring and tap the **Hammer** row to hammer the current hole. Hammer again to double it a second time (2x, 4x, and so on). The multiplier applies to that hole's match result only.
+Once it's on, open the **Edit hole score** dialog while scoring and tap the **Hammer** row to hammer the current hole. Hammer again to double it a second time (2x, 4x, and so on). The multiplier applies to that hole only. If several games on the card have Hammer on, the one **Hammer** control sets the hole for all of them.
 
 ## Skins (Individual and Team)
 
@@ -1431,7 +1526,7 @@ Skins is a per-hole competition where each hole is worth one "skin." The player 
 - **Multiple hole winners:** If enabled, tied players can share a skin instead of carrying over.
 - **Gross beats net:** If a player's gross score equals their net score on a hole (they did not use a handicap stroke), that gross score is preferred over an equal net score that did require a handicap stroke.
 - **Half strokes:** A house rule that counts each handicap stroke (a "pop") as **half a stroke** when deciding a hole. A natural birdie beats a par made with a stroke, and a player who gets two strokes on a hole gets one full stroke of help. Turning Half strokes on **replaces and turns off Gross beats net** (the two are alternative ways to handle the gross-vs-net question). When it's on, each Skins cell shows this **half-pop net score**, so a value can read with a decimal (for example "3.5", or "-0.5" in score-to-par display) where a half stroke is in play.
-- **Gross on par 3s:** Par-3 holes are scored gross for all players regardless of handicap.
+- **Max strokes per hole:** Caps the handicap strokes per hole by par. Set par 3s to 0 to score them gross for all players (this replaces the old Gross on par 3s switch).
 - **Holes that count:** Skins are only contested on the holes you've selected to count. Holes outside the selection are never worth a skin, and a carry-over picks up on the next hole that does count.
 - **Validate skins:** A birdie skin is held pending until the winner plays their next hole. If they make par or better on that hole, the skin is confirmed (green checkmark). If they bogey, the skin is forfeited and carries over (red). A skin won on the final hole remains pending (orange).
 
@@ -1457,7 +1552,7 @@ An optional **per-hole points** setting adds points for winning individual holes
 
 When the same two teams meet in more than one match in a round (for example a team-vs-team Nassau with multiple pairings), each match's Nassau points are **summed** into the team's total for the round rather than only the last match counting.
 
-**Nassau as a money side game (buy-in, itemized payouts).** When you run Nassau as a **personal side game** with a purse attached, the three bets share money instead of points. You set **one buy-in** for the whole Nassau, and that pot is **split across the front 9, back 9, and full 18** (each bet's share follows its win-point weight, or an even one-third split each when the weights are equal). A player never risks more than the one buy-in. Payouts come back **itemized per segment**, so you see a separate line for **Front 9**, **Back 9**, and **Overall** (the full 18), plus a line for each press. You can win the front, lose the back, and still come out ahead on the overall.
+**Nassau as a money side game (buy-in, itemized payouts).** When you run Nassau as a **personal side game** with a purse attached, the three bets share money instead of points. You set **one buy-in** for the whole Nassau, and that pot is **split across the front 9, back 9, and full 18** (each bet's share follows its win-point weight, or an even one-third split each when the weights are equal). A player never risks more than the one buy-in. Payouts come back **itemized per segment**, so you see a separate line for **Front 9**, **Back 9**, and **Overall** (the full 18), plus a line for each press. You can win the front, lose the back, and still come out ahead on the overall. Side-game payout amounts (on the scorecard's payout **Results** and **Summary**) are a **Player Pro** feature: without it, the amounts are blurred behind a **See who owes who** banner with an **Unlock** button.
 
 **Presses are tied to a nine.** A Nassau press belongs to the nine it starts on: a front-nine press only runs through hole 9, and a back-nine press only runs through hole 18, so a big lead on one nine never fires a press on the other. Because Nassau has no single match to "clinch," auto-press for Nassau only offers the **when a side falls behind** trigger. A press's stake is the amount of that nine's bet (its share of the buy-in), not the whole buy-in. See the Presses section for the shared press settings.
 
@@ -1677,6 +1772,7 @@ The strategy is spending your 20 balls where they help most: double up on your g
 
 - **Scoring is net** (100% of handicap by default).
 - **Classic team size is two**, with up to 2 balls counting per hole, but the "max balls per hole" is capped at your team size.
+- **Inside team formats:** 20-Ball can also be chosen as the game in **Ryder Cup** and other team formats (Team Matchplay, Team Elimination, Mixed, and Team Sum), not just as its own standalone format.
 
 ## FedEx Cup (Individual and Team)
 
@@ -1801,6 +1897,8 @@ Each animal is triggered by something you already record on your scorecard:
 - Par: **2 points**
 - Bogey (1 over): **0 points**
 - Double bogey or worse: **-4 points**
+
+These are the defaults. Organizers can change each score type's base points in the game's scoring settings, the same way as Stableford and Quota (for example, softening double bogey from -4 to -2 to keep the game closer for higher handicappers). The multiplier rules below stay fixed.
 
 **The multiplier:** You start each hole at 1x. A net birdie advances the multiplier one level for the **next** hole, an eagle advances it two, and an albatross three, so stringing birdies together keeps raising the stakes. Any hole that is **not** a birdie (par or worse) resets the multiplier back to 1x. The multiplier scales the whole hole's points, good or bad, so a blow-up while you're riding a high multiplier stings.
 
@@ -1987,6 +2085,10 @@ Toggling **Count towards handicap** off removes the round from your handicap rig
 
 This setting only affects your **Squabbit-calculated handicap**. If your handicap source is GHIN or WHS, Squabbit pulls your handicap from the external system and the toggle has no effect on what's shown on your profile.
 
+### Rounds from Tees with No Course Rating
+
+A round played from a tee with no course rating can't count toward your handicap. When you start a casual round on such a tee (with **Count towards handicap** on), Squabbit warns you first with **Tee has no rating**: tap **Add rating** to open the course and enter it, or **Play anyway** to start now and add it later. Rounds left out this way are listed under **Not counted** in your handicap explanation. Once you add the tee's rating, your own rounds from that tee are included again.
+
 ## Handicap vs. Course Handicap
 
 These two terms cause the most confusion, and misunderstanding them is the most common reason players wonder why their net score looks different from what they expected.
@@ -2085,9 +2187,9 @@ Squabbit handles all this automatically. Dots on the scorecard indicate how many
 
 Some courses, common in Australia, publish a separate order for allocating the 19th through 36th strokes instead of looping back through the primary stroke index. Squabbit supports this: in the course editor, tap a hole's S.I. cell and turn on **Uses second stroke index** to record values 19-36 alongside the primary 1-18. When every hole being played has a second stroke index, playing handicaps above 18 allocate their extra strokes in that published order. When a course has no second stroke index, strokes past 18 fall back to the primary order (a second stroke on SI 1 first, and so on).
 
-### Gross Scores on Par-3 Holes
+### Max Strokes per Hole
 
-Some formats, particularly certain Skins and Stableford variants, include a setting called **Gross scores on par-3s**. When enabled, handicap strokes are not applied on any par-3 hole regardless of that hole's stroke index. Your score on par-3s is always gross. Organizers set this toggle when creating the game format.
+Organizers can limit how many handicap strokes a player gets on a hole based on its par, using the **Max strokes per hole** setting in the game's scoring settings (shown when handicaps are used). Tap it to set a limit for par 3s, par 4s, and par 5s (or **No limit**), for example at most 1 stroke on par 3s. Strokes over the limit are **dropped, not moved** to another hole. Setting a par to **0** plays those holes off gross scores. This replaces the old **Gross scores on par-3s** switch: formats that used it now have a par 3 limit of 0.
 
 ## 9-Hole Auto-Halving
 
@@ -2146,6 +2248,35 @@ To enable Peoria, the organizer selects **Peoria** as the course handicap formul
 
 Peoria also works for **team-score formats** like scrambles, where the team plays one ball. The team's score on each secret hole is taken from the team's recorded score for that hole, and the same formula produces a single **team Peoria handicap** ((team's secret-hole strokes × 3 − course par) × 80%). That figure is used directly as the team's playing handicap for the round, then rounded and capped like any other team handicap — it isn't summed from the members' individual handicaps.
 
+## Shin Peoria (New Peoria / Double Peoria)
+
+**Shin Peoria** (新ペリア, also called New Peoria or Double Peoria) is the on-the-day handicap system used by most golf clubs and societies in Japan. It works like Peoria but uses twice as many secret holes, which makes the estimate fairer.
+
+### How It Works
+
+Before play, the organizer secretly selects **12 holes** from the 18 (or **6 holes** for a 9-hole round). The usual pick is 6 holes on each nine (one par 3, one par 5 and four par 4s per nine), adding up to par 48. The hole picker shows how many holes to choose, how many are selected, and the total par of the selected holes.
+
+Once a player finishes their round:
+
+1. Each score on a secret hole is **capped at double par** (e.g. a 9 on a par 3 counts as 6).
+2. **Shin Peoria Handicap = (Capped total on the 12 secret holes × 1.5 − Course Par) × 80%**
+
+**Example:** A player scores a capped total of 66 on the 12 secret holes of a par-72 course:
+
+- 66 × 1.5 = 99
+- 99 − 72 = 27
+- 27 × 0.80 = 21.6
+
+The ×1.5 extrapolates 12 holes to 18. If the organizer picks a different number of holes, the multiplier adjusts automatically (holes played ÷ holes selected).
+
+### Maximum Handicap
+
+Japanese competitions usually cap the Shin Peoria handicap (commonly at 36). To do this, set a **Maximum handicap** in the tournament format settings; it applies on top of the Shin Peoria result.
+
+### Setting It Up
+
+In the game format settings, choose **Shin Peoria (New Peoria)** as the course handicap formula, then pick the 12 (or 6) secret holes with the hole-selection grid. As with Peoria, non-admins see only their final handicap; admins see each secret hole's score (including which were capped at double par) and the full calculation. Shin Peoria also works for team-score formats like scrambles, producing one team handicap from the team's scores on the secret holes.
+
 ## Squabbit's Built-in Handicap Calculation
 
 When your handicap source is set to **Squabbit**, the app uses a standard handicap methodology.
@@ -2156,9 +2287,9 @@ For each completed round, Squabbit calculates a **Handicap Differential**:
 
 **(Adjusted Gross Score − Tee Rating) × (113 ÷ Tee Slope)**
 
-The "adjusted gross score" first caps each individual hole at **net double bogey** (par + 2 + any strokes you receive on that hole). This prevents one catastrophic hole from unfairly inflating your differential.
+The "adjusted gross score" first caps each individual hole at **net double bogey** (par + 2 + any strokes you receive on that hole). The strokes you receive are allocated from your **course handicap** for those tees (your handicap converted for that course's slope and rating), not from your raw handicap. This prevents one catastrophic hole from unfairly inflating your differential.
 
-**Example:** You are playing a par-5 hole, SI 1, and your handicap is 15. You receive one stroke. Your maximum counted score is 5 + 2 + 1 = 8. You scored 12 on the hole. It counts as 8.
+**Example:** You are playing a par-5 hole, SI 1, and your course handicap is 15. You receive one stroke. Your maximum counted score is 5 + 2 + 1 = 8. You scored 12 on the hole. It counts as 8.
 
 After capping all holes, the differential formula is applied using the rating and slope of the tees you played.
 
@@ -2191,6 +2322,17 @@ If you post a round whose differential is **7.0 or more below** your current han
 In the handicap explanation dialog on your profile:
 - An asterisk (*) after a differential means that round's differential was lowered by an exceptional round.
 - A double asterisk (**) marks the exceptional round itself that triggered the adjustment.
+
+### Step 5: Soft Cap and Hard Cap
+
+Once you have at least 20 rounds, Squabbit limits how fast your handicap can rise. It compares your newly calculated handicap with your **low handicap**: the lowest your handicap has been in the last 365 days.
+
+- **Soft cap:** if your calculated handicap is more than 3.0 above your low, the amount over 3.0 is cut in half.
+- **Hard cap:** your handicap can never rise more than 5.0 above your low.
+
+**Example:** Your low is 10.0 and your calculated handicap is 14.0. That is 4.0 above your low, so the soft cap halves the extra 1.0: your handicap becomes 13.5.
+
+The caps only slow a rise; they never stop your handicap from going down. They apply to the standard formula (your profile handicap and leagues using **Standard formula**), not to **Best of recent**.
 
 ### Worked Example from Scratch
 
@@ -2255,7 +2397,16 @@ Your profile **handicap** updates continuously as you play. However, competition
 
 ### Tournament Handicap
 
-When you are added to a tournament, your current profile handicap is captured as your **Tournament Handicap** for that event. It does not change during the tournament even if your profile handicap changes mid-event. An admin can manually adjust a player's tournament handicap if needed.
+When you are added to a tournament, your current profile handicap is captured as your **Tournament Handicap** for that event. It does not change during the tournament even if your profile handicap changes mid-event. An admin can manually adjust or refresh a player's tournament handicap if needed (only admins can edit or refresh handicaps on the players list; everyone else sees the read-only explanation).
+
+### Refreshing Tournament Handicaps on Event Day
+
+Organizers can have handicaps updated automatically on the day of play. Open the event's settings, go to the **People** tab, tap the **Settings** chip, and turn on **Refresh tournament handicaps on event day** (in the **General** section).
+
+- The first time an admin opens the event on its date, every player's tournament handicap updates once to their latest handicap (from a linked GHIN/WHS account when available, otherwise their current Squabbit Handicap).
+- Flights re-balance to match, tee times are not changed, and a message confirms how many handicaps were updated.
+- The refresh is recorded in the admin feed.
+- Leave it off to keep the handicaps players had when they registered.
 
 For multi-round tournaments, the admin can also set a **per-round handicap override** that applies only to a specific round within the tournament.
 
@@ -2302,7 +2453,7 @@ The imported rounds are tied to the league, so they count immediately in **Leagu
 
 ### Viewing How a League Handicap Is Calculated
 
-To see the step-by-step breakdown of a player's **league handicap**, open the event, tap the **gear icon**, go to the **Players** tab, and tap the player's handicap value on the Players page. This opens the league handicap explanation dialog, which shows exactly which league rounds were used, their differentials, the formula that was applied (Standard formula or Best of recent), and the resulting handicap. (18-hole-equivalent rounds built from combined 9-hole scores are marked with a †.)
+To see the step-by-step breakdown of a player's **league handicap**, open the event, tap the **gear icon**, go to the **People** tab, and tap the player's handicap value. (Admins see a menu with a **Handicap explanation** option; other players go straight to the explanation.) This opens the league handicap explanation dialog, which shows exactly which league rounds were used, their differentials, the formula that was applied (Standard formula or Best of recent), and the resulting handicap. (18-hole-equivalent rounds built from combined 9-hole scores are marked with a †.)
 
 This is the right place to answer "how is the league handicap calculated?" It is distinct from the two per-event views below: tapping a handicap on the scorecard (or the scorecard's info icon, or the playing handicap in the tournament round leaderboard) opens the **playing handicap** breakdown for that single event, and tapping your handicap on your profile opens your **profile handicap** breakdown. To change *how* the league computes handicaps, use the handicap type and formula tiles in the league settings (see the League Handicap sections above).
 
@@ -2345,7 +2496,11 @@ When your source is **Squabbit** or **League Events**, tapping your profile hand
 - Rounds highlighted in color are the ones **actively used** in the current calculation
 - The differential formula spelled out
 - How many differentials are in the pool, how many are being averaged, and any adjustment applied
+- An **Averaging the best rounds** section that shows the actual arithmetic (for example "best 8 of your last 20 rounds")
+- Notes on 9-hole rounds showing which round each one pairs with and the combined differential
 - Exceptional round markers (* and **) with an explanation of what they mean
+- When a cap kicks in, a **Soft cap applied** or **Hard cap applied** label plus a breakdown: your calculated handicap, your low over the last 365 days, the rise above that low, and the final handicap
+- A **Not counted** section listing recent rounds left out because their tee has no course rating
 - The final resulting handicap
 
 If you use **WHS/GHIN**, the dialog instead notes that the handicap is pulled from your linked external account and gives the date of the last successful refresh.
@@ -2385,7 +2540,7 @@ This section covers how players are grouped for competition (flights), how teams
 
 A **flight** is a subgroup of players (or teams) competing against each other within their own division. Tournaments often use flights so that high-handicap players compete fairly against each other instead of against scratch golfers. Each flight has its own leaderboard and its own winner.
 
-Flights live on a **format**. Different formats in the same tournament can have different flights, or no flights at all. A flight has:
+Flights live on a **format**. Different formats in the same tournament can have different flights, or no flights at all. To manage them, open the tournament's settings (**gear icon**), go to the **Formats** tab, and tap the format. Its section chips are **Settings**, **Money**, **Teams & flights** (just **Flights** for an individual format, or **Teams** for a team format that can't have flights), and **Participants**. League formats use the same chips and the same Teams & flights page. A flight has:
 
 - A **name** (defaults to "Flight A", "Flight B", etc., but you can rename it freely)
 - A **list of players or teams** assigned to the flight
@@ -2400,45 +2555,47 @@ If the format is an **individual format** (such as Stroke, Stableford, Quota, Ma
 
 ### Auto-generating flights
 
-Tournament organizers can auto-generate flights instead of building them by hand. From the format's flights page, tap the auto-generate option to open the **Auto Flights** bottom sheet.
+Tournament organizers can auto-generate flights instead of building them by hand. In the format's **Flights** (or **Teams & flights**) chip, tap **Add flight**, then **Auto generate flights** to open the generator sheet.
 
 The auto-generate settings include:
 
 - **Clear existing flights** (when on, wipes any current flights before creating new ones; when off, new flights are added alongside existing ones)
 - **Generate flights** (checkbox to actually run the algorithm vs only setting things like gender or age filters on existing flights)
 - **Flight creation method** — choose how players are distributed across flights:
-  - **By handicaps** (default): sorts players by handicap and splits them into equal-sized flights. The lowest-handicap players go into Flight A, the next group into Flight B, and so on. When you pick this method you can choose which handicap to sort by:
+  - **By handicaps** (default): sorts players by handicap and splits them into roughly equal-sized flights (tied handicaps stay together). The lowest-handicap players go into Flight A, the next group into Flight B, and so on. When you pick this method you can choose which handicap to sort by:
     - **Tournament handicaps**: each player's stored handicap (their index). Players on the same index flight together regardless of which tee they play.
     - **Playing handicaps**: each player's tee-adjusted playing handicap for the round, so two equal-ability players on different tees can land in the same flight.
   - **By leaderboard**: uses an existing leaderboard's standings (tournament or league) to distribute players. Useful for second-stage flighting based on qualifying scores.
 - **Number of flights** — how many flights to create. Minimum 1, maximum 40. The default is 2.
 - **Flight gender** — when set, all generated flights get this gender filter (Any, Male, or Female). Not available for team formats.
 - **Flight age range** — optional minimum and maximum age, applied as a filter to all generated flights. Not available for team formats.
+- **League standings** (league team formats only): when generating flights for a league team format, the **Divide flights by** choice also offers **League standings**, which splits teams by their place in the league standings.
 - **Auto-add new players** (handicap algorithm only) — when on, the system writes a handicap range onto each flight, computed from the midpoints between flights. New players added to the tournament after generation will automatically slot into the flight whose handicap range covers their handicap. Not available for team formats.
 
-When you tap **Generate**, the system divides participants evenly across the requested number of flights. With the handicap method, players are sorted by handicap first, so the lowest handicaps go into Flight A. Players without a handicap on file are skipped by the handicap algorithm.
+When you tap **Generate**, the system divides participants as evenly as it can across the requested number of flights. With the handicap method, players are sorted by handicap first, so the lowest handicaps go into Flight A. Players with the **same handicap always stay in the same flight**, even if that makes flight sizes slightly uneven. Players without a handicap on file are skipped by the handicap algorithm.
 
 ### Auto-add new players by handicap range
 
-When **Auto-add new players** is on (handicap algorithm only), the generator writes a **lower** and **upper handicap bound** onto each flight. The bounds are computed from the midpoints between adjacent flights' handicap ranges. For example, if Flight A's high handicap is 8.0 and Flight B's low handicap is 10.0, Flight A's upper bound becomes 9.0 and Flight B's lower bound becomes 9.0.
+When **Auto-add new players** is on (handicap algorithm only), the generator writes a **lower** and **upper handicap bound** onto each flight. The bounds are computed from the midpoints between adjacent flights' handicap ranges, and neighbouring ranges never overlap. For example, if Flight A's high handicap is 8.0 and Flight B's low handicap is 10.0, Flight A's upper bound becomes 9.0 and Flight B's lower bound becomes 9.1. The first flight's range starts at the lowest possible handicap and the last flight's runs to the highest, so every handicap fits exactly one flight.
 
 Once these bounds are set, any time a new player joins the tournament (or has their handicap changed), they are automatically allocated to the flight whose handicap, gender, and age criteria they match. Admins do not have to remember to assign late-arriving players. If a player matches multiple flights, the first match wins.
 
-You can also set the handicap range, gender, or age range manually on a flight by opening the flight's edit page and toggling **Use handicap range / gender / age**. The same auto-allocation runs when you change any of these filters.
+You can also set the handicap range, gender, or age range manually: select the flight's chip and tap its **Flight criteria** row, then pick the criterion to edit. To clear a handicap or age range, open it and tap **Remove range**. The same auto-allocation runs when you change any of these filters.
 
 ### Manual flight creation and editing
 
-From the format flights page, tap the add button to create an empty flight. The flight edit page lets you:
+Tap **Add flight**, then **Create a new flight** to add an empty one. Each flight appears as a **chip** across the top (plus an **Unassigned** chip); tap a chip to show that flight. With a flight selected you can:
 
-- **Rename the flight** by tapping its name. If all assigned players have last names available, you'll be offered a "Use last names" option that names the flight after its members (e.g., "Smith/Jones/Garcia")
-- **Set handicap range, gender, and age range** (toggled on/off per flight)
-- **Add or remove players or teams** — opens the entity picker, which shows all participants grouped by their current flight assignment plus an "Unassigned" section. Checking a player moves them into this flight (and removes them from any other flight automatically, so there are no duplicates across flights)
-- **Search, sort, and select all** in the picker: a search box filters the list by name, a sort control orders it by name or handicap, and a **select all / none** toggle bulk-checks the visible players. Many pickers can also **copy from** another format so you reuse an existing selection instead of rebuilding it by hand
-- **Delete the flight**
+- **Rename the flight** by tapping its selected chip (it shows a pencil). If all assigned players have last names available, you'll be offered a "Use last names" option that names the flight after its members (e.g., "Smith/Jones/Garcia")
+- **Reorder flights** by dragging the selected chip's handle (or long-pressing the chip)
+- **Set handicap range, gender, and age range** from the one **Flight criteria** row
+- **Add or remove players or teams**: tap **Add team** (or **Add players**) to open a picker sheet listing everyone else grouped by where they sit now (Unassigned, then other flights). Tap rows to pick them; the flight's members sit in a tray at the bottom, and tapping a tray item takes it out. Nothing changes until you save. Picking someone moves them out of any other flight, so there are no duplicates across flights
+- **Move a player** by tapping them in the list and choosing **Move to flight** or **Remove from flight**
+- **Delete the flight** with the **Delete flight** button at the bottom
 
 ### Copy flights instead of rebuilding them
 
-When you tap the add button on the format flights page, the menu offers shortcuts so you don't have to build flights from scratch:
+When you tap **Add flight**, the chooser also offers shortcuts so you don't have to build flights from scratch:
 
 - **Copy flights from another format**: If another format in the same tournament already has flights, copy that flight setup into this format.
 - **Copy flights from league**: On an individual format inside a **league event**, you can copy the parent league's flights straight into the event. If the event already has flights, you're warned that copying replaces them.
@@ -2476,9 +2633,9 @@ A **team** is a group of players who play together under one of the team formats
 
 ### Getting to the teams page
 
-Open the tournament, tap the **gear icon** to open the edit page, go to the **Formats** tab, then tap the **format's name** in the Formats list to open that format's settings; the teams manager is in there. Every team operation below (creating teams, editing them, adding or moving players) starts from this page.
+Open the tournament, tap the **gear icon** to open the edit page, go to the **Formats** tab, then tap the **format's name** in the Formats list to open that format's settings, and tap the **Teams & flights** chip (or **Teams**). League team formats use the same page, from the league's format settings. Every team operation below (creating teams, editing them, adding or moving players) starts from this page.
 
-**Teams and flights share one screen.** For a format that supports flights, teams and flights are now managed together on a single **Teams & flights** screen (a format that can't have flights simply shows **Teams**). Flights appear as selectable chips across the top; tapping a chip shows that flight's teams, and there's an **Unassigned** view for teams not in any flight. The screen's add button opens a **chooser** so you pick what to create in one place: **Create a new team**, **Create a new flight**, **Auto generate**, and the copy/import shortcuts described below (copy teams from another format, import from a tournament, add league teams). This means you no longer jump between separate team and flight pages.
+**Teams and flights share one screen.** For a format that supports flights, teams and flights are now managed together on a single **Teams & flights** screen (a format that can't have flights simply shows **Teams**). Flights appear as selectable chips across the top; tapping a chip shows that flight's teams, and there's an **Unassigned** view for teams not in any flight. **Add flight** at the top handles flights, and the **Add team** row opens a **chooser** with the team options described below. Pickers for choosing a flight's teams or a team's players open as bottom sheets. This means you no longer jump between separate team and flight pages.
 
 ### Team size by format
 
@@ -2516,18 +2673,18 @@ You add a ghost from a **match**, not from the team roster or a tee time. Open t
 
 ### Manual team creation
 
-From the format's teams page, tap the add button. You'll see options depending on context:
+From the format's teams page, tap **Add team**. You'll see options depending on context:
 
-- **Create new team** — opens an empty team edit page where you set the name, color, and add players one by one
-- **Randomize teams** — auto-generation (see below)
-- **Balance teams** — auto-generation (see below)
-- **Copy teams from another format** — clones the team roster from a different team format in the same tournament (e.g., copy your Best Ball teams over to your Scramble format)
-- **Import from another tournament** — copies teams from another tournament you administer (shown when you have other tournaments)
-- **League team** — for tournaments inside a league, choose to add existing league teams to this tournament
+- **Create a new team**: opens an empty team edit page where you set the name, color, and add players one by one
+- **Auto generate teams**: auto-generation (see below)
+- **Copy teams from another format**: clones the team roster from a different team format in the same tournament (e.g., copy your Best Ball teams over to your Scramble format)
+- **Import teams from another tournament**: copies teams from another tournament you administer (shown when you have other tournaments)
+- **Import teams from a spreadsheet**: imports players with a team column and builds the teams
+- **Add league teams**: for tournaments inside a league, choose to add existing league teams to this tournament
 
 ### Auto-generating teams
 
-Two automatic team generation methods are available:
+**Auto generate teams** opens a generator sheet. Under **How to pick teams**, two methods are available:
 
 - **Randomize teams** — shuffles all participants randomly and distributes them into teams. Useful when you want fair random pairings with no handicap bias.
 - **Balance teams (by handicap)** — sorts players by handicap and pairs the best with the worst, second-best with second-worst, and so on, to create teams of roughly equal combined handicap. This requires every participant to have a handicap on file. If any are missing, the app prompts you to add them before generating.
@@ -2549,7 +2706,7 @@ Admins can import teams from any tournament they administer. After picking the s
 
 ### League teams
 
-For tournaments inside a league that has team formats, the team-add menu offers a **League team** option. You can select existing league teams to assign to this tournament event. League teams keep the same identity across multiple tournaments in the league, so season scoring works correctly.
+For tournaments inside a league that has team formats, the team-add menu offers an **Add league teams** option. You can select existing league teams to assign to this tournament event. League teams keep the same identity across multiple tournaments in the league, so season scoring works correctly.
 
 ### Team colors
 
@@ -2557,7 +2714,13 @@ Each team has a color used throughout the app: team headers, match cards, leader
 
 ### Team naming options
 
-When teams are auto-generated, you choose between numbered names ("Team 1", "Team 2") and player-name names (last names joined with slashes). After generation you can rename any team by tapping its header on the teams page or the name field on the team edit page. Flight names work the same way: you can pick "Use last names" or enter a custom name.
+When teams are auto-generated, you choose between numbered names ("Team 1", "Team 2") and player-name names (last names joined with slashes). After generation you can rename any team by opening it and tapping its name in the header at the top of the team edit page. Flight names work the same way: you can pick "Use last names" or enter a custom name.
+
+### Team names and logos
+
+Each team shows a **badge** wherever teams are listed: its logo, or its initials when it has no logo. Admins set it from the header at the top of the team edit page: tap the badge to add, change, or remove the logo, tap the name to rename the team, and tap the color pill to change its color.
+
+On a tournament or league leaderboard, tapping a team name opens a **team dialog** with the team's header and roster. To let players customize their own team, turn on **Players can customize their team** (off by default) in the settings' **People** tab, under the **Settings** chip. Players on the team can then tap the name to **Rename team** or the badge to **Change logo**. Everyone else sees the team read-only. A league event follows its league's setting, so turn it on in the league's settings instead.
 
 ### Team handicap
 
@@ -3048,9 +3211,9 @@ Because the action is destructive, prefer **Version history** above when you onl
 
 Admins can retroactively populate a tournament's scores by uploading a spreadsheet. This is useful for events that were scored on paper, or for migrating results from another scoring app.
 
-From the tournament's edit page, open the **Other** section and tap **Import tournament rounds**. You will be guided through uploading a CSV of scores and matching its rows to the tournament's players and rounds. After import, the leaderboard recalculates automatically.
+From the tournament's edit page, open the **Utility** tab and, in the **Manage** section, tap **Import rounds**. You will be guided through uploading a CSV of scores and matching its rows to the tournament's players and rounds. After import, the leaderboard recalculates automatically.
 
-This is distinct from the **CSV import** on the Players tab (which adds players, not scores).
+This is distinct from the **From spreadsheet** import on the **Add players** screen (opened from the **People** tab), which adds players, not scores.
 
 ## Bulk Score Entry (Admin)
 
@@ -3061,6 +3224,7 @@ This is distinct from the **CSV import** on the Players tab (which adds players,
 - Tap any cell to make it the cursor, then type the score. On a keyboard you can also use the **arrow keys**, **Tab**, and **Enter** to move around, **Backspace** to clear a cell and step back, and **x** to mark a pick-up. A leading "1" waits for a possible second digit (for scores of 10-19) rather than jumping ahead.
 - On a phone or tablet a **number pad** appears with 1-9, a **10+** page, backspace, **Pick up**, and **Done**.
 - Nothing is saved until you tap **Save** in the top bar. The leaderboard is paused while you're entering and recalculates once when you leave, so a big field stays fast.
+- Each completed round you save here is rated just like a live-scored round, so it counts toward the player's Squabbit Handicap.
 
 ## Player Check-In (Arrival Tracking)
 
@@ -3068,7 +3232,7 @@ If a tournament has check-in turned on (see the Setup and Lifecycle guide for en
 
 ### Checking players in (admin)
 
-- Open the **Check in** tab of the tournament's Players view.
+- In the tournament's settings, open the **People** tab and tap the **Check in** chip.
 - The top of the tab shows an arrivals count (for example "18 of 40 checked in") with a progress bar, and a searchable list of participants.
 - Tap a player to toggle them checked in or not. Checked-in players show a filled green check; players who checked themselves in are labeled accordingly.
 - The gear icon opens the check-in settings sheet (self check-in, the window, turning it off).
@@ -3290,6 +3454,10 @@ When starting a casual round from the **Play** tab, tap **Course** to pick the c
 - On a **9-hole course**, you're offered **Play 9 holes**, **Play the same 9 holes twice** (loops the nine for a full 18), or **Choose a different back 9** (pairs this nine with a nine from another course).
 - On a **multi-nine course** (27, 36, 45, or 54 holes), the nines are listed (by name, or as "First 9," "Second 9," and so on). Tap to select the ones you want; a number shows the play order. You can play the same nine twice (back-to-back) when it's the only nine selected, marked with a **x2** badge.
 
+When you play the same nine twice, the scorecard and map spread the stroke index across both loops (odd numbers on the first pass, even on the second) instead of repeating 1-9, so they line up with where your handicap strokes fall.
+
+If the tee you pick has no course rating and the round counts toward your handicap, Squabbit warns you first (**Tee has no rating**). Tap **Add rating** to open the course and add it, or **Play anyway** to start now and add the rating later (see the Handicaps guide).
+
 Tournament rounds can additionally combine nines from two different courses into one 18-hole layout (see the setup guide).
 
 ### Changing Holes to Play After Scores Are Entered
@@ -3484,6 +3652,7 @@ Below the format chips is a second row of chips for that format:
 - **Overall**: the cumulative result across all rounds in this format. This is the default view.
 - **Round 1**, **Round 2**, etc.: the leaderboard for a single round only. Round chips switch to the per-hole hole-by-hole view, where every hole shows that player's score with par-relative coloring and a "Thru" column tracks holes completed.
 - **Bracket**: only appears for Elimination or Team Elimination formats; shows the knockout bracket instead of a table.
+- **Calcutta** / **Pari-mutuel**: appears when the format has a Calcutta or pari-mutuel side pool. It shows the pot and every team or player in current finishing order, with who owns or bet on them, what they paid, and what they are winning. Payouts are marked projected until the tournament is marked completed. See the Calcutta and pari-mutuel section in the setup guide.
 
 Under the round chips is a third row of **flight chips**. If the format has flights, you can tap a flight name to filter the leaderboard to just that flight. If any players are not assigned to a flight, an **Unassigned** chip appears so the admin can see who still needs to be placed.
 
@@ -3516,6 +3685,8 @@ Tap an existing cut rule to edit or remove it. Players who miss the cut still ap
 ### Team grouping
 
 When the format is a team format, every row that represents a team is followed by an indented list of that team's members. A small triangle next to the team name lets you collapse or expand all members at once. Each member row shows their individual round scores even though their position is determined by the team total. A colored vertical stripe on the left of every team row matches the team color so you can scan the leaderboard at a glance.
+
+Teams show a **team badge** (their logo, or their initials when there is no logo) wherever they are listed. Tap a team's name on a tournament or league leaderboard to open the **team dialog**, which shows the team's badge, name, and members. Admins (and players on the team, when the admin turns on the **Players can customize their team** permission) can tap the name to **Rename team** and tap the badge to **Change logo**. Renames and logo changes are logged in the admin feed.
 
 On **Ryder Cup** and **Team Matchplay** leaderboards, a member row shows the **points that player's pairing contributed** to the team (their match result, plus any hole and front/back-nine points), rather than a stroke-to-par figure. Both players in a pairing show the same value since the points are earned together, and the members' points add up to the team's total for that round.
 
@@ -3813,7 +3984,7 @@ Every Squabbit group (tournament, league, or club) can be opened in a browser wi
 
 ### Public website toggle
 
-From **Edit Tournament** (or **Edit League**) open the **Actions** tab's **Web Browser** section and turn on **Generate HTML website**. The public website itself is free (the leaderboard **embed** you can drop into another site is a **Tournament Pro** feature, and is included in **League Pro** for leagues, see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide). This is a tournament and league feature only; clubs do not have a public HTML website or the Web Browser section. Once on, a URL is shown that anyone can open in a normal browser. The URL has the format `app.squabbitgolf.com/w/<groupType>/<groupId>`. Tap the URL row to copy it to your clipboard and open it.
+From **Edit Tournament** (or **Edit League**) open the **Utility** tab's **Tools** chip and go to the **Web Browser** section and turn on **Generate HTML website**. The public website itself is free (the leaderboard **embed** you can drop into another site is a **Tournament Pro** feature, and is included in **League Pro** for leagues, see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide). This is a tournament and league feature only; clubs do not have a public HTML website or the Web Browser section. Once on, a URL is shown that anyone can open in a normal browser. The URL has the format `app.squabbitgolf.com/w/<groupType>/<groupId>`. Tap the URL row to copy it to your clipboard and open it.
 
 Public visitors see a leaderboard-style view of the group. Members who are signed in see the full app with everything they have permission to see. Players who are not in the tournament but who hold the spectator link can follow scoring live without taking up a registration slot.
 
@@ -3877,7 +4048,7 @@ The bottom-right button is labeled **Preview** on mobile (it generates the PDF a
 - **Tournament round**: which round the assets are for. If the tournament has only one round it is auto-selected.
 - **Tournament format**: the format to use for scoring layout (only matters for scorecards and only appears when the tournament has more than one format). The picker only lists formats that actually apply to the selected round, and if you switch rounds Squabbit re-points it to a format that covers the new round, so you never accidentally print handicap-less cards from a format that isn't enabled for that round.
 - **Logo**: tap to upload a custom logo from your device. The logo appears in the header of every printed asset. Tap an existing logo to edit or remove it.
-- **Sponsors**: if the tournament has sponsors with logos, a **Sponsors** section lists each one with a switch. Turn a sponsor on to print its logo in the header of this and every other printed asset (scorecards, cart signs, tee sheets, hole-competition signs). A sponsor with no logo can't be printed, so its switch is disabled. The setting is saved, so your choice sticks across assets and sessions.
+- **Sponsors**: which sponsor logos print is set on each sponsor, with its **Cart signs** and **Scorecards** switches (see Sponsors below), not on the Print assets page. On scorecards, an amber warning appears if more sponsors are switched on than fit in the header.
 - **Assets per page**: choose 1 or 2 per page. Available for scorecards, cart signs, and hole-competition signs. Not available for tee sheets (they always pack one player per row).
 
 ### Scorecards
@@ -3982,39 +4153,52 @@ For cart signs the print page surfaces a small **Riding partners** info tile. Ta
 
 ## Sponsors (admin)
 
-Sponsors are managed from the **Sponsors** page (reached from the group's settings). On a tournament, sponsors are a **Tournament Pro** feature; on a league, sponsors are part of **League Pro** (see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide). Every sponsor has a name, a logo, an optional website URL, and three placement options:
+Sponsors are managed from the group's settings: open the **Fundraise** tab and tap the **Sponsors** chip (the Fundraise tab also has **Charities**, plus **Auction** on tournaments). The Sponsors chip has three segments: **Setup**, **Sponsors** (the list), and **Analytics** (once you have sponsors). On a tournament, sponsors are a **Tournament Pro** feature; on a league, they are part of **League Pro**; on a club, **Club Pro** (see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide). Every sponsor has a name, a logo, an optional website URL, and placement switches under **Show this sponsor on**:
 
-- **Show on home**: the sponsor appears in the home-tab carousel.
-- **Show on leaderboard**: the sponsor appears in the leaderboard-tab carousel.
+- **Home page**: the sponsor appears in the home-tab Sponsors carousel.
+- **Leaderboard**: the sponsor appears in the leaderboard-tab carousel (tournaments and leagues).
+- **Cart signs** and **Scorecards** (tournaments): the sponsor's logo prints on those assets.
 - **Sponsored holes**: a per-round, per-hole map. Sponsors assigned to a hole get their logo highlighted on that hole in the printed scorecard.
 
 The carousel rotates through every visible sponsor automatically for the first loop and then stops. Tap any logo to open the sponsor's website. If no URL was set, the tap does nothing.
 
+### Setup segment
+
+- **Show on home page**: puts the **Sponsors** widget on the group's Home tab (or removes it). Tap **View** to jump there.
+- **Show on leaderboard** (tournaments and leagues): shows the sponsor carousel above the leaderboard.
+- **Sponsor registration**: opens the tier editor so you can add sponsor tiers that businesses buy themselves (see Become a sponsor below).
+
+Which sponsors appear in each place is still each sponsor's own choice. If you sell a paid sponsor tier and have no payment method set up, a banner prompts you to add one.
+
 ### Adding a sponsor
 
-From the **Sponsors** page tap the **+** floating action button. You will be asked whether to:
+From the **Sponsors** segment tap **Add a sponsor**. You will be asked whether to:
 
-- **Create new sponsor**: opens the **Edit sponsor** page where you enter name, logo (uploaded from your photo library), website URL, and the three placement switches. For tournaments, you can additionally tap **Sponsored holes** to attach the sponsor to specific holes on specific rounds.
+- **Create new sponsor**: opens the **Edit sponsor** page where you enter name, logo (uploaded from your photo library), website URL, and the placement switches. For tournaments, you can additionally tap **Sponsored holes** to attach the sponsor to specific holes on specific rounds.
 - **Copy from another tournament**: opens the copy flow, where you pick another tournament or league you admin, multi-select which of its sponsors to bring over, and decide whether to copy hole assignments too. When copying holes, Squabbit maps source-tournament round indexes to destination-tournament round indexes (round 1 to round 1, round 2 to round 2, etc.); source rounds with no destination counterpart are dropped.
 
 ### Editing and reordering
 
-Tap any sponsor in the list to open an action sheet with **Edit sponsor** and **Remove sponsor**. Edit opens the same page used for creation. Remove asks for confirmation, then deletes the sponsor.
+Each sponsor shows as a card with pills for everywhere it appears (or **Not displayed**). Tap a card to open the **Edit sponsor** page. **Remove sponsor** is at the bottom of that page and asks for confirmation before deleting. Sponsors who signed themselves up also show the **Contact details** they submitted.
 
-When you have more than one sponsor, every row gets a drag handle on the right. Long-press the handle and drag to reorder. The order in the list is the order sponsors appear in the carousel.
+When you have more than one sponsor, every card gets a drag handle on the right. Drag the handle to reorder. The order in the list is the order sponsors appear in the carousel.
+
+### Become a sponsor (sponsor self-registration)
+
+Businesses can sign themselves up as sponsors. Add a sponsor tier from the **Sponsor registration** row in the Setup segment. While the group has a sponsor tier, the home **Sponsors** widget shows a **Become a sponsor** button (or, with no sponsors yet, an invite card in place of the carousel). Tapping it opens registration offering only the sponsor tiers, and the sponsor pays for their tier there. On a club, the sponsor joins as a non-member sponsor, not a member. Someone already registered in the group can't also buy a sponsor tier; add their business from the Sponsors list instead.
 
 ### Where sponsors show up
 
-- **Home carousel**: at the top of the group's Home tab, just above the home widgets. Built from sponsors with **Show on home** on.
-- **Leaderboard carousel**: at the top of the Leaderboard tab. Built from sponsors with **Show on leaderboard** on. A preview of the leaderboard carousel appears at the top of the **Sponsors** page itself so you can verify it.
+- **Home Sponsors widget**: a carousel on the group's Home tab built from sponsors with **Home page** on. It's a regular home widget, so you can move it like any other (see Group Home Page Customization below).
+- **Leaderboard carousel**: at the top of the Leaderboard tab, when **Show on leaderboard** is on in Setup. Built from sponsors with **Leaderboard** on.
 - **Printed scorecards**: hole cells get a subtle highlight on holes that have a sponsor assigned, and the sponsor names can appear in the bottom message strip of the scorecard.
-- **Printed asset headers**: any sponsor you switch on in the **Sponsors** section of the Print assets page has its logo printed in the header of every asset (scorecards, cart signs, tee sheets, hole-competition signs). See Logos on PDFs below.
+- **Printed asset headers**: sponsors with **Cart signs** or **Scorecards** on have their logo printed in the header of those assets. See Logos on PDFs below.
 
 The carousel is always visible on the home and leaderboard tabs (when there are sponsors); there is no way for a player to dismiss it.
 
 ### Logos on PDFs
 
-Sponsor logos can be printed on physical assets. On the **Print assets** page, the **Sponsors** section lists every sponsor that has a logo, each with a switch. Turn a sponsor on and its logo prints in the header of every printed asset (scorecards, cart signs, tee sheets, and hole-competition signs), alongside your uploaded **custom logo** (typically the host club or the tournament's own logo) and the Squabbit logo. The toggle is saved per sponsor, so it applies across all asset types. A sponsor with no logo uploaded can't be printed, so its switch is greyed out until you add one.
+Sponsor logos can be printed on physical assets. Choose this per sponsor on its **Edit sponsor** page: **Cart signs** prints the logo on cart signs, and **Scorecards** prints it on scorecards. Other assets (tee sheets, hole-competition signs) show sponsors with either switch on. Logos print in the header alongside your uploaded **custom logo** (typically the host club or the tournament's own logo) and the Squabbit logo. A sponsor with no logo uploaded has nothing to print.
 
 ### Removing a sponsor's hole assignment
 
@@ -4042,8 +4226,11 @@ Switch back to **Preview** to see how players will see the page. Changes auto-sa
 - **Schedule** (tournaments only): renders the tournament's rounds, dates, tee-time list, and optional weather chips. There is no per-tournament configuration; the schedule is generated from the rounds you already created. If you have not entered tee times, the widget falls back to showing just the round dates.
 - **Map**: an interactive map pinned to the group's location. Tapping it opens the address in the device's mapping app.
 - **Contact**: shows the contact info you entered for the group (organizer name, phone, email) as a tappable list.
-- **Donation** (tournaments only): a fundraising card for one charity with a progress bar and a **Donate** button. Adding a charity under the **Finance** tab's **Charities** chip automatically places one of these on the home tab; in edit mode you can point it at a different charity.
-- **Auction** (tournaments only): a card showing the tournament's fundraiser auction items in a scrollable row with the current high bid (or a lock for sealed-bid auctions) and a countdown to close, so members can tap through to bid. Appears automatically when the tournament has a live auction. See the Fundraiser Auctions section in the setup guide.
+- **Documents**: a list of PDFs you upload (like club rules or a course guide), each with an optional description. Anyone can tap one to open it. Hidden from viewers until it has documents.
+- **Registration**: shows each viewer where they stand (see Registration widget below). Always on the home page.
+- **Sponsors**: the sponsor carousel, plus a **Become a sponsor** button when you sell sponsor tiers. See Sponsors above.
+- **Donation**: a fundraising card for one charity with a progress bar and a **Donate** button. Adding a charity under the **Fundraise** tab's **Charities** chip automatically places one of these on the home tab; in edit mode you can point it at a different charity.
+- **Auction** (tournaments only): a card showing the tournament's fundraiser auction items in a scrollable row with the current high bid (or a lock for sealed-bid auctions) and a countdown to close, so members can tap through to bid. It's added to the home page when you turn the auction on, and stays hidden until the auction has items. Auction settings live on the **Fundraise** tab's **Auction** chip (segments **Setup**, **Items**, **Bids**). See the Fundraiser Auctions section in the setup guide.
 - **Row**: a layout container that holds two child widgets side by side. The row supports three column ratios:
   - **Half / half** (50/50)
   - **One-third / two-thirds**
@@ -4055,6 +4242,7 @@ Switch back to **Preview** to see how players will see the page. Changes auto-sa
 
 A brand-new group starts with a sensible default layout:
 
+- Every group leads with the **Sponsors** widget (only when it has a home-page sponsor or a sponsor tier) and the **Registration** widget. Widgets added automatically later (a donation card, the auction) go just below these two.
 - Tournaments default to **Schedule** at the top, followed by a row containing the **Map** on one side and **Contact** on the other.
 - Leagues and clubs default to just the map-and-contact row.
 
@@ -4066,7 +4254,31 @@ You can have up to **30 widgets per home tab**. Once you reach the limit the **A
 
 ### Where sponsors fit in
 
-The **sponsor carousel** is rendered automatically at the very top of the home tab, above your widgets. There is no widget for sponsors; manage them through the **Sponsors** page instead. The widgets you add live below the carousel.
+Sponsors show on the home tab through the **Sponsors** widget, which you can move or remove like any other widget. Adding a sponsor that shows on the home page, adding a sponsor tier, or turning on **Show on home page** puts the widget back at the top if it's missing. In edit mode, its settings gear opens **Fundraise** > **Sponsors**.
+
+### Registration widget
+
+The **Registration** widget replaces the old pinned Register/Join bar at the bottom of the Home tab. It scrolls with the page and changes with the viewer's status:
+
+- **Registration is open**: a **Register** button (**Join** on leagues and clubs), with when registration closes.
+- **Opens {date}**: registration hasn't started yet, with a countdown to when it opens.
+- **Finish your registration**: you were added (or promoted off the waitlist) but haven't completed registration.
+- **Add your details**: required registration answers are still missing. Tap **Add** to fill them in.
+- **You're registered**: tap to see your registration. If you still owe money, it shows your balance with a **Pay** button.
+- **You're on the waitlist**: you'll be notified if a spot opens up.
+- On clubs, it shows your membership status instead.
+
+It's hidden when there's nothing to show a viewer. Admins can move it but not remove it (a lock replaces the delete button). Its menu offers **Edit registration tiers** (**Edit membership tiers** on clubs) and, when registration is on, **Turn off registration**. On tournaments and leagues, pick a layout in edit mode: **Minimal** (just the register row), **Standard** (adds a compact tier price list), or **Detailed**. Detailed shows each tier as a card with its own **Register** button that skips the tier step.
+
+### Home sections
+
+The Home tab has an **About** chip (your main widgets) and can show a players chip. Admins can add their own named sections, each its own chip with its own widgets (for example "Club rules"). In edit mode:
+
+- Tap **Add section** in the chip row and give it a name (up to 10 sections).
+- While a custom section is selected, its menu offers **Rename** and **Delete**. Deleting removes the section and all of its widgets for everyone.
+- Drag the selected chip by its handle to reorder the home chips.
+
+An empty section tells members content will show once an admin adds it.
 
 ### Reordering with drag handles
 
@@ -4139,7 +4351,7 @@ Squabbit connects golfers and organizers through chat, polls, notifications, a p
 
 Every tournament, league, and club you belong to has a dedicated chat room. You reach it by tapping the **Chat** tab inside any group's page, or from the **Chats** tab in your Inbox (which now lists your group and scorecard chats alongside your direct messages). The chat tab icon shows a small red dot whenever there are unread messages waiting for you in that room, so you never miss activity while browsing other parts of the group.
 
-Chat rooms are shared among all members of the group. Everyone who has been added to the tournament, league, or club can read and post unless the organizer has turned off member messaging (in which case only admins can send messages, but everyone can still read).
+Chat rooms are shared among all members of the group. Everyone who has been added to the tournament, league, or club can read and post unless the organizer has turned off member messaging (in which case only admins can send messages, but everyone can still read). The message box only shows for people in the group's member list. If a message fails to send, a short error message tells you so.
 
 ### Sending Text Messages
 
@@ -4188,6 +4400,8 @@ After you send a message, small avatar icons appear beneath your bubble showing 
 ### System Messages
 
 The chat stream automatically posts system notifications for notable group events. When a player registers or unregisters, when a round finishes, when the leaderboard changes, when a new event is added to a league, and when a player scores a hole-in-one or eagle. These messages appear as small centered **feed-event pills** rather than sender bubbles, so they read as system notices and cannot be replied to or reacted to. When a finished event posts its results to a parent group's chat (see below), that lands as a tappable **results card** showing the top finishers, which opens the full leaderboard.
+
+When a tournament runs a **Calcutta** or **pari-mutuel** pool, the chat also gets pool cards: a **live Calcutta auction** card when the auction starts (tap to open the auction room and bid), and cards when pari-mutuel betting opens (tap to open the bet page) and when an auction or betting closes. A live card turns into a muted "over" or "closed" card once that's no longer true.
 
 ### Posting an Announcement (Admin)
 
@@ -4254,8 +4468,8 @@ The feed keeps a running log of:
 
 - **Money**: fee and expense changes, purse changes, and every payment event (succeeded, failed, refunded, claimed, confirmed, requested, deleted) including manual and peer-to-peer payments.
 - **Roster**: registrations and unregistrations, admins added or removed, ownership transfers, and league-event declines.
-- **Scoring**: score edits, handicap overrides, handicap refreshes (bulk refreshes log a single summary entry), manual per-player handicap edits, and changes to the format's handicap settings that affect scoring (handicaps on/off, course handicaps, handicap usage, the all-players allowance, and per-place percentages).
-- **Setup**: rounds added or deleted, and date, course, tee, tee-time, and settings changes.
+- **Scoring**: score edits, handicap overrides, handicap refreshes (bulk refreshes, including the automatic event-day refresh, log a single summary entry), manual per-player handicap edits, and changes to the format's handicap settings that affect scoring (handicaps on/off, course handicaps, handicap usage, the all-players allowance, and per-place percentages).
+- **Setup**: rounds added or deleted, date, course, tee, tee-time, and settings changes, and team renames and logo changes.
 - **Lifecycle**: group creation.
 
 Each entry is written in plain language naming the admin who made the change. You can also post regular messages here to talk privately with the other admins.
@@ -4268,7 +4482,7 @@ A row of **category filter chips** (All, Money, Roster, Scoring, Setup, Lifecycl
 
 Admins can choose which group activity sends them a **push notification**, separate from the feed itself. Admin activity always shows in the Activity tab's admin feed (and lights the unread badge) no matter what; these switches only control whether you also get a push.
 
-Find them in the group's **Notifications** settings (open the tournament, league, or club edit page and go to **Notifications**), under the **Admin notifications** header. Each row is its own switch, including: a player registering, a sponsor registering, waitlist joins and promotions and spots opening up, payments (claimed, succeeded, failed, refunded), ownership transferred, an admin being added, a player checking in, location sharing declined, and a member being blocked. Each admin sets their own preferences, so turning one off only affects your own pushes.
+Find them in the group's notification settings (open the tournament, league, or club edit page, go to the **Utility** tab, and tap the **Notifications** chip), under the **Admin notifications** header. Each row is its own switch, including: a player registering, a sponsor registering, waitlist joins and promotions and spots opening up, payments (claimed, succeeded, failed, refunded), ownership transferred, an admin being added, a player checking in, location sharing declined, and a member being blocked. Each admin sets their own preferences, so turning one off only affects your own pushes.
 
 ## Direct Chats and the Inbox
 
@@ -4371,6 +4585,7 @@ All notifications fall into named categories, each of which can be independently
 - **Match completed**: A matchplay match reaches a result.
 - **New registration**: A player joins the tournament.
 - **Chat message**: A new message in the tournament chat.
+- **Calcutta auctions and betting**: A live Calcutta auction starts, or pari-mutuel betting opens.
 - **Invite**: You have been invited to join a tournament.
 
 **League notifications:**
@@ -4428,6 +4643,8 @@ When you're on a group's waitlist and a spot opens up, you get one of two intera
 ### Managing Preferences Globally
 
 Open the Inbox (inbox icon on the home feed), tap the three-dot overflow menu in the top-right corner, and choose **Notifications**. You will see all categories listed and grouped by section. Each category has a toggle switch. Turning a category off globally means you will not receive that type of notification from any group.
+
+The page starts with an **Email** section holding the **Product news & updates** switch: occasional emails about what's new in Squabbit. Turning it off doesn't affect account or event emails.
 
 For tournament, league, and club chat categories (and a few others), you can also configure **per-group exceptions**. For example, muting tournament chat notifications for one specific tournament while keeping them on for all others. When exceptions are active for a category, a count badge appears next to the switch. Tap the row to open the exceptions detail page, which lists which specific groups have been muted. Tap the X next to any group name to remove the exception and restore the global setting for that group.
 
@@ -4634,9 +4851,9 @@ A **private** profile walls its content off: a non-follower sees a "This profile
 
 Tap **Notifications** in Profile settings to manage which push notifications you receive. This is covered in depth in the Communications section of this knowledge base.
 
-### Newsletter
+### Product News Emails
 
-A toggle labeled **Subscribe to newsletter** in Profile settings controls whether you receive Squabbit update emails. You can turn it on or off at any time.
+Squabbit's occasional emails about what's new are controlled by the **Product news & updates** switch in the **Email** section of your notification settings (Profile settings, then **Notifications**). Turning it off doesn't affect account or event emails. You can turn it on or off at any time.
 
 ### Language
 
@@ -4685,7 +4902,7 @@ The current app version number is shown at the bottom of Profile settings (mobil
 
 ### Searching Group Settings
 
-Tournament, league, and club settings pages can be long. To jump to a specific setting, tap the **search** (magnifying-glass) icon in the settings app bar. It searches across every setting and shows breadcrumb paths like "Players / Register" so you can jump straight to the tile. Type a keyword like "pace," "marker," "fees," or "handicap" and the results filter to just the matching settings. Clear the search to return to the settings tabs.
+Tournament, league, and club settings pages can be long. To jump to a specific setting, tap the **search** (magnifying-glass) icon in the settings app bar. It searches across every setting and shows breadcrumb paths like "People / Register" so you can jump straight to the tile. Type a keyword like "pace," "marker," "fees," or "handicap" and the results filter to just the matching settings. Clear the search to return to the settings tabs.
 
 ### Help and Support
 
@@ -4751,6 +4968,9 @@ On top of the free app, Squabbit has optional paid upgrades: **Player Pro** (for
 - **Sponsor logos, banners, and impression stats**
 - **Videos and high-res photos in group chat** (see below)
 - **Fundraiser auctions**
+- **Calcutta and pari-mutuel side pools**: auction players or teams, or run a betting pool, with automatic payouts
+- **Multiple admins and staff roles**: assign co-admins or limited staff roles on the tournament
+- **Registration documents**: attach waivers, rules, or terms (PDFs or links) to registration tiers
 - **AI scorecard import** (snap a photo of a paper scorecard and the scores fill in)
 - **Auto-scrolling leaderboard** for clubhouse TVs
 - **Full tournament stats and the AI recap, unlocked for everyone in the tournament**
@@ -4771,7 +4991,7 @@ Tournament Pro is **tournament-only**: it applies to one tournament at a time. I
 - **Bulk actions**: publish, complete, cancel, restore, move, or delete many events at once
 - **League stats**: season-long analytics with trends, records, and per-hole history
 - **League sponsors**: showcase sponsors on your league leaderboard and printed materials
-- **Multiple admins**: add extra admins to help run the league
+- **Multiple admins and staff roles**: add extra admins, or create and assign limited staff roles, to help run the league
 
 League Pro is **subscription only, there is no per-event or per-league one-time unlock** (a league is ongoing). The subscription is **account-wide**: one purchase covers every league you administer. It's shared per league too, once any league admin subscribes, everyone using that league gets the League Pro features.
 
@@ -4783,7 +5003,8 @@ League Pro is **subscription only, there is no per-event or per-league one-time 
 
 - **Member groups**: segment your roster into named groups
 - **Event visibility**: restrict a club event to specific member groups (rather than everyone in the club)
-- **Multiple club admins**: add extra admins to help run the club
+- **Multiple club admins and staff roles**: add extra admins, or create and assign limited staff roles (for example a Membership Manager or Event Staff), to help run the club
+- **Priority registration**: let members on chosen membership tiers register for club events before everyone else
 - **Club branding**: your own accent color and logo across the club and its events
 - **Club sponsors**: showcase sponsors on the club
 - **Chat media**: videos and high-res photos in club chat
@@ -4801,6 +5022,7 @@ Remember that **membership tiers, dues, and both Stripe and offline dues collect
 - **Full tournament stats**: score-to-par progression charts, per-hole breakdowns across the field, and trends
 - **Full stats history** on your profile (handicap progression, scoring averages, and more)
 - **Match history**: your complete head-to-head record against anyone you play
+- **Side-game payouts**: see every side-game payout amount on a scorecard's Payouts (Results and Summary) and settle up in the app. Without Player Pro the amounts are blurred behind an **Unlock** banner
 - **Plays-like and club tips**: slope- and wind-adjusted yardages with the recommended club to hit
 - **Developer API access**: create personal access tokens to read your rounds and leaderboards over the read-only REST API (see "The Developer API")
 - **Ad-free**: no sponsored posts anywhere in the app
@@ -4858,7 +5080,7 @@ With Player Pro you can read your own data (your logged rounds, and the tourname
 
 ### Making an Event's Leaderboard Available via the API
 
-A tournament's or league's leaderboard is only readable through the API once an admin opts it in. In the group's **Actions settings**, turn on **Available via API** ("Enabling this lets you read this leaderboard through the Squabbit REST API, so you can access the standings programmatically"). Turning it on needs the group's Pro tier (Tournament Pro for a tournament, League Pro for a league); until then the admin sees a lock and is sent to the paywall.
+A tournament's or league's leaderboard is only readable through the API once an admin opts it in. In the group settings' **Utility** tab (**Tools** chip, **API** section), turn on **Available via API** ("Enabling this lets you read this leaderboard through the Squabbit REST API, so you can access the standings programmatically"). Turning it on needs the group's Pro tier (Tournament Pro for a tournament, League Pro for a league); until then the admin sees a lock and is sent to the paywall.
 
 ## Common Error Messages and What Causes Them
 
@@ -4958,7 +5180,7 @@ The behavior depends on your handicap source. If you are using **WHS**, your han
 
 ### Why doesn't my net score show handicap strokes on par 3s?
 
-Some tournament rounds are configured with **Gross scores on par 3** enabled. When that setting is active, only gross scores are used on par 3 holes. Handicap strokes do not apply to those holes regardless of your playing handicap. This is a round-level setting that the tournament admin controls. If you believe it should not be enabled, contact your tournament organizer.
+The format or game may use **Max strokes per hole**, which limits the handicap strokes a player gets on a hole by its par. A par set to **0** plays those holes off gross scores (this replaced the older **Gross scores on par 3s** switch, which now shows as a par 3 limit of 0). Strokes over the limit are dropped, not moved to another hole. The organizer controls this setting; if you believe it shouldn't be on, contact your tournament organizer.
 
 ### How do I delete a tournament?
 
@@ -4998,7 +5220,7 @@ The one requirement is that you are **on a tee time**, so a scorecard exists for
 
 Squabbit exports to a CSV spreadsheet at every level:
 
-- **Tournament**: open the tournament, tap the **gear icon** to open the edit page, go to the **Advanced** tab, open the **Actions** section, and choose **Export as CSV**. This exports the players, every format's leaderboard, and all scorecards (hole by hole) for the whole event.
+- **Tournament**: open the tournament, tap the **gear icon** to open the edit page, go to the **Utility** tab's **Tools** chip, and in the **Print** section choose **Export as CSV**. This exports the players, every format's leaderboard, and all scorecards (hole by hole) for the whole event.
 - **League**: from the league settings, choose **Export to CSV**. This is a single combined spreadsheet covering **all of the league's events at once**: every player alongside their results and standings across every tournament in the season. Use this one when you want a single file of all players, the events they played, and their finishing positions.
 - **Scorecard**: open a scorecard, tap the menu, and choose **Export as CSV** for that one round.
 - **Club**: from the club settings, choose **Export to CSV** for the member list.
@@ -5033,10 +5255,10 @@ An admin can change or add a course from the round itself: on the scorecard (or 
 
 There are two separate places, and confusing them is a common snag:
 
-- **The league roster** (members for the whole season): open the **league**, go to the **Players** tab, and use the **add** button. This is where you add someone to the base league so they are available in every event.
-- **A single event** (one tournament in the league): when you add players inside an event you pick from your existing **league members**, or use **Add guest** (a one-off player for just that event) or **Add substitute** (a fill-in for an absent member). If the only choices you see are **Add guest** and **Add substitute**, you are on the event, add the person to the league **Players** tab first and they will then appear in every event.
+- **The league roster** (members for the whole season): open the **league** settings, go to the **People** tab's **Field** chip, and use the **add** button. This is where you add someone to the base league so they are available in every event.
+- **A single event** (one tournament in the league): when you add players inside an event you pick from your existing **league members**, or use **Add guest** (a one-off player for just that event) or **Add substitute** (a fill-in for an absent member). If the only choices you see are **Add guest** and **Add substitute**, you are on the event, add the person to the league's **People** tab first and they will then appear in every event.
 
-Removed a member by mistake? Add them again from the league **Players** tab; their past results stay attached to their profile.
+Removed a member by mistake? Add them again from the league's **People** tab; their past results stay attached to their profile.
 
 ### How do I copy an event from one league or season into another?
 
@@ -5046,13 +5268,15 @@ For a **single event** into another league, there is one extra step. **Import to
 
 If you do not need to keep the event in the old league, you can instead **move** it straight over from the event's card menu (move to another league).
 
-For sharing live scores publicly, tournaments have a **Public page** option in settings. Tap it to copy a link that anyone can open in a browser without signing up. You can also enable a public website for your event from the **Web Browser** section of the tournament settings **Actions** tab, which creates a landing page with live leaderboard access.
+For sharing live scores publicly, tournaments have a **Public page** option in settings. Tap it to copy a link that anyone can open in a browser without signing up. You can also enable a public website for your event from the **Web Browser** section of the tournament settings **Utility** tab (**Tools** chip), which creates a landing page with live leaderboard access.
 
 ### How do I add a player who isn't in Squabbit yet?
 
 When adding players to an event, tap the green + button and choose **Create user**. Enter the player's first name, last name, and optionally their email address and WHS ID. If you provide an email address, Squabbit sends an automatic invite. Once the player signs up using that email, their account links automatically to the profile you created. All their existing rounds and group memberships carry over. You do not need to do anything extra after they sign up.
 
-Alternatively, you can import multiple players at once using a CSV file. The CSV needs at minimum a First and Last column. Optional columns include Email, Gender, WHS ID, and Handicap. Download a template from the import screen for the correct format.
+You can also type the person's name into the search at the top of the **Add players** screen and tap **Create "name"** to open the same Create user sheet with the name filled in.
+
+Alternatively, you can import multiple players at once from a spreadsheet: on the **Add players** screen tap **From spreadsheet**. The file needs at minimum a First and Last column. Optional columns include Email, Gender, WHS ID, and Handicap. Download a template from the import screen for the correct format.
 
 ### How do I import past rounds, or set up handicaps from previous scores?
 
@@ -5087,10 +5311,12 @@ Your WHS handicap is refreshed automatically when you open the app. If you recen
 
 Two different numbers are involved, and mixing them up is the usual source of confusion:
 
-- The **tournament handicap** is the player's handicap **for this event**. An admin can **always** change it: open the event's **Players** list, tap the player, tap their **handicap**, and enter a new value in the **Edit handicap** dialog. It is captured from the player's index when they join and stays fixed for the event unless you change or refresh it. For a multi-round tournament you can also set a **per-round handicap override** that applies to a single round.
+- The **tournament handicap** is the player's handicap **for this event**. An admin can **always** change it: open the event settings' **People** tab (**Field** chip), tap the player, tap their **handicap**, and enter a new value in the **Edit handicap** dialog. It is captured from the player's index when they join and stays fixed for the event unless you change or refresh it. For a multi-round tournament you can also set a **per-round handicap override** that applies to a single round.
 - The player's **handicap** lives on **their own profile**. An admin can only edit that for a player **they created who has not registered yet**. Once a player registers and manages their own account, only **they** can change their handicap (from Profile settings). If you need a different number for your event, change the **tournament handicap** instead, which always works.
 
-If the player's handicap is linked to **WHS/GHIN**, tapping their handicap also offers a **Refresh** option that re-pulls their official index. If tapping seems to do nothing, make sure you are an **admin** and are opening the player from the **Players** list, not the read-only leaderboard.
+If the player's handicap is linked to **WHS/GHIN**, tapping their handicap also offers a **Refresh** option that re-pulls their official index. If tapping seems to do nothing, make sure you are an **admin** and are opening the player from the **People** tab's roster, not the read-only leaderboard. Only admins can edit or refresh a player's tournament handicap.
+
+To have every player's tournament handicap updated to their latest index automatically on game day, turn on **Refresh tournament handicaps on event day** (see the handicaps guide).
 
 ### Why can I see my name on a scorecard but can't edit the scores?
 
@@ -5148,7 +5374,7 @@ You can also change yards/meters from your profile settings under **Distance pre
 
 ### How do I hide players' contact info from the public roster?
 
-Each group has two privacy controls. Open the group settings and find the **Players visible** (or **Members visible** for a club) switch — turn it off to hide the player list entirely from non-admins. To keep the list visible but hide individual columns like Email or Phone, open the players list, tap the overflow menu, and use the visibility dialog to uncheck the columns you want kept private. Name is always shown; everything else (Handicap, WHS ID, Email, Phone, DOB, Gender, Transport, Tee, Fee, Total fees, Paid, Won, Paid out, Owes) can be toggled.
+Each group has two privacy controls. Open the group settings and find the **Players visible** (or **Members visible** for a club) switch: turn it off to hide the player list entirely from non-admins. To keep the list visible but choose which columns everyone sees, open the group's **Home** tab, tap the **pencil** next to the members search bar, and pick the columns in the **Home page fields** sheet. Name is always shown, and private fields (email, phone, and date of birth) are never shown there.
 
 ### Why aren't a player's scores showing on the leaderboard?
 
@@ -5175,7 +5401,7 @@ Yes. If a simulator handicap has been configured for your account (typically set
 
 ### How do I pay my entry fee, or settle up what I owe?
 
-Tap **View Registration** (or open the group's **Balances**) to see your balance. If you owe money, tap **Pay** and choose how: **Credit card** (processed through Stripe, clears instantly) or a peer-to-peer app like **Venmo** or **Zelle** (you'll see the recipient's handle/QR, send the money in that app, then tap **I've paid**). For peer-to-peer payments the recipient confirms they received it, then your balance clears. A pending pill shows while a payment is awaiting confirmation. See the Payments section for the full picture.
+Tap **View Registration** (or open the group's **Balances**) to see your balance. If you owe money, tap **Pay** and choose from the methods the group offers (a group can offer card payments and several manual methods at once): **Credit card** (processed through Stripe, clears instantly) or a peer-to-peer app like **Venmo** or **Zelle** (you'll see the recipient's handle/QR, send the money in that app, then tap **I've paid**). For peer-to-peer payments the recipient confirms they received it, then your balance clears. A pending pill shows while a payment is awaiting confirmation. See the Payments section for the full picture.
 
 ### Someone owes me money in a group: how do I collect?
 
@@ -5183,17 +5409,17 @@ Open your balance and find the row for who owes you. As the person being paid yo
 
 ### How do we split shared costs like food or lodging?
 
-Use **shared expenses**, set up on the **Finance** tab's **Expenses** chip in the group settings. Tap **+ Add expense**, enter the amount and category (Food, Lodging, Transport, Course fees, Other), pick who paid, and choose how to split it (equally or custom amounts per person). Each person's share shows up on their balance, and the group settles it all up alongside fees and winnings. Admins can let players add their own expenses by turning on **Add expenses** on the same **Finance → Expenses** chip.
+Use **shared expenses**, set up on the **Finance** tab's **Fees** chip (the **Expenses** tab at the end) in the group settings. Tap **+ Add expense**, enter the amount and category (Food, Lodging, Transport, Course fees, Other), pick who paid, and choose how to split it (equally or custom amounts per person). Each person's share shows up on their balance, and the group settles it all up alongside fees and winnings. Admins can let players add their own expenses by turning on **Add expenses** in the **People** tab's **Settings** chip (player permissions).
 
 ### How do I mark a game or purse as paid?
 
 It depends on how the purse was set up, and there are two different places to do it:
 
-- **A purse on a tournament format, or a hole competition** (set up by the admin in the tournament settings) is held by the group treasury and settles through **Players → Balances**. Tap the winning player to open their receipt, then use **Mark as paid** / **+ Add payment** to record the payout.
+- **A purse on a tournament format, or a hole competition** (set up by the admin in the tournament settings) is held by the group treasury and settles through **Finance → Balances**. Tap the winning player to open their receipt, then use **Mark as paid** / **+ Add payment** to record the payout.
 - **A side game added to a scorecard** (e.g. a scorecard skins or nassau bet) settles **directly between the players on that scorecard**, not through the group's balances. Open the scorecard's payouts view, switch to the **Summary** tab, and use the **Pay / Request / Mark as paid** buttons on the settlement row.
 
-If you're not sure which one you have, check where you set the purse up: on a tournament format → Players → Balances; added to a scorecard → the scorecard's Payouts → Summary.
+If you're not sure which one you have, check where you set the purse up: on a tournament format → Finance → Balances; added to a scorecard → the scorecard's Payouts → Summary.
 
 ### How do we settle a skins or matchplay side bet?
 
-Side-game pots settle directly between players from the **Summary** tab of the scorecard's payouts view, not through the group balances. Each settlement row has **Pay**, **Request**, and **Mark as paid** buttons just like the group Balances page. This works for both tournament and casual social rounds.
+Side-game pots settle directly between players from the **Summary** tab of the scorecard's payouts view, not through the group balances. Each settlement row has **Pay**, **Request**, and **Mark as paid** buttons just like the group Balances page. This works for both tournament and casual social rounds. The payout amounts are a **Player Pro** feature: without it they show blurred with an **Unlock** banner, and tapping **Pay** or **Collect** opens the Player Pro screen.

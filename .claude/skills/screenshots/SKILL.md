@@ -1,6 +1,6 @@
 ---
 name: screenshots
-description: Use when turning a screenshot the user pastes into a resized WebP for a help article, blog post, or web page, or when replacing a "SCREENSHOT NEEDED" / "IMAGE NEEDED" placeholder, or when the user asks to add, insert, convert, crop, or size a screenshot image. The user always pastes the source image (no emulator capture).
+description: Use when turning a screenshot the user pastes into a resized WebP for a help article, blog post, or web page, or when replacing a "SCREENSHOT NEEDED" / "IMAGE NEEDED" placeholder, or when the user asks to add, insert, convert, crop, or size a screenshot image. The source is either an image the user pastes or a raw PNG Claude captured from the app on the local Firebase emulator with squabbit's tool/app_screenshot.py (see the release skill's step 13).
 argument-hint: "[optional: output path and/or display width, e.g. 'blog/entries/foo/images/hero.webp 400']"
 allowed-tools: Bash
 user-invocable: true
@@ -46,7 +46,7 @@ Examples:
 Use the path of the image the user just pasted (e.g. `.claude-deck/images/<timestamp>.png`). Confirm the file exists. Do NOT run `adb`, `screencap`, or any capture command; there is no emulator step.
 
 ### 3. Crop (if requested)
-Only crop when explicitly asked. Use ImageMagick (`magick`). If not installed, install with `brew install imagemagick`.
+Crop Claude-captured app screenshots to the region the placeholder is about by default (keep the full capture width so text scale stays consistent; trim the height to the relevant sheet or section; drop the bottom tab bar and empty space unless they're the point). Only crop a user-pasted image when asked. Use ImageMagick (`magick`). If not installed, install with `brew install imagemagick`.
 
 A phone screenshot is typically 1080 wide. Cropping examples:
 
@@ -102,13 +102,13 @@ Report both export and display dimensions like: "Output image: **720 x 800** px 
 
 ### 7. Insert into HTML
 
-**ALWAYS cap the display width with an inline `max-width` (in px).** App screenshots are ~1000px+ wide; without a cap they blow up to full container width (huge, upscaled, overflowing the card). The intrinsic pixel size is 2x for retina, NOT the display size, so the browser will show the image at its natural width unless you cap it. Set `max-width` to the display width you want (typically 320-480px for phone/app shots), never leave it uncapped.
+**ALWAYS cap the display width with an inline `max-width` (in px).** App screenshots are ~1000px+ wide; without a cap they blow up to full container width (huge, upscaled, overflowing the card). The intrinsic pixel size is 2x for retina, NOT the display size, so the browser will show the image at its natural width unless you cap it. Set `max-width` to the display width you want (typically 320-480px for phone/app shots), never leave it uncapped. **Use `min(<width>px, 100%)`, not a bare px value:** an inline `max-width: 420px` overrides the article CSS's `max-width: 100%`, so on a phone narrower than the cap the image spills past the text column (seen on 26.11.30 docs at 375px). Blog `.fig` images are fine with `max-width: <px>; width: 100%`.
 
 The two surfaces use DIFFERENT markup. Match the surface you're editing (open a sibling file to confirm):
 
 **Help articles** use a styled `<img>` directly:
 ```html
-<img class="article-img" src="images/foo.webp" alt="..." style="max-width: 420px;">
+<img class="article-img" src="images/foo.webp" alt="..." style="max-width: min(420px, 100%);">
 ```
 `.article-img` in the article's CSS already does `max-width:100%; display:block; margin:20px auto` (centered), so your inline `max-width` just caps it.
 
