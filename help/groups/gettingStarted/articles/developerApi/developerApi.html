@@ -103,14 +103,14 @@
 
         <h2>Creating an API token</h2>
         <p>Open the Squabbit app and go to your <strong>Profile settings</strong>, then tap <strong>API access</strong>. This opens the Developer API page, which has two tabs: <strong>Endpoints</strong> (the documentation and request builder) and <strong>Tokens</strong>.</p>
-        <img class="article-img" src="images/apiAccessEntry.webp" alt="Profile settings with the Developer section and the API access row" style="max-width: 460px;">
-        <img class="article-img" src="images/apiTabs.webp" alt="The Developer API page showing the Endpoints and Tokens tabs" style="max-width: 480px;">
+        <img class="article-img" src="images/apiAccessEntry.webp" alt="Profile settings with the Developer section and the API access row" style="max-width: min(460px, 100%);">
+        <img class="article-img" src="images/apiTabs.webp" alt="The Developer API page showing the Endpoints and Tokens tabs" style="max-width: min(480px, 100%);">
         <p>On the <strong>Tokens</strong> tab, tap <strong>New token</strong>, give it a name you&rsquo;ll recognize (for example &ldquo;My dashboard&rdquo;), and tap <strong>Create token</strong>. If your account doesn&rsquo;t have Player Pro yet, you&rsquo;ll be shown the subscription screen first.</p>
-        <img class="article-img" src="images/newToken.webp" alt="The New token sheet with the token name field" style="max-width: 440px;">
+        <img class="article-img" src="images/newToken.webp" alt="The New token sheet with the token name field" style="max-width: min(440px, 100%);">
 
         <h3>Copy it right away</h3>
         <p>When the token is created, its full secret value is shown to you <strong>exactly once</strong>. Tap <strong>Copy</strong> and store it somewhere safe. For security, Squabbit only keeps a hash of your token on the server, never the secret itself. That means we can&rsquo;t show it to you again or recover it if you lose it. If that happens, just revoke the old token and create a new one.</p>
-        <img class="article-img" src="images/tokenReveal.webp" alt="The Copy your token sheet showing the one-time secret value and a warning to copy it now" style="max-width: 440px;">
+        <img class="article-img" src="images/tokenReveal.webp" alt="The Copy your token sheet showing the one-time secret value and a warning to copy it now" style="max-width: min(440px, 100%);">
         <p>A token looks like <code class="inline-code">sqb_Ab12Cd34&hellip;</code>. In your token list, Squabbit only shows the first few characters (the prefix) so you can tell your tokens apart without the secret being stored.</p>
 
         <h3>On-device convenience fill</h3>
@@ -199,7 +199,7 @@
         <h2 id="group-ids">Turning on API access for a tournament or league</h2>
         <p>A tournament&rsquo;s or league&rsquo;s leaderboard is only readable through the API when the organizer opts that group in. This lets you expose standings to the API without having to publish a public website for the event.</p>
         <p>As an admin, open the tournament or league, go to the <strong>Actions</strong> settings, and find the <strong>API</strong> section. Flip on <strong>Available via API</strong>. (Turning it on is a Pro feature; an unentitled admin is sent to the subscription screen when they try.)</p>
-        <img class="article-img" src="images/availableViaApi.webp" alt="The Actions settings API section with the Available via API toggle and the copyable Tournament ID" style="max-width: 460px;">
+        <img class="article-img" src="images/availableViaApi.webp" alt="The Actions settings API section with the Available via API toggle and the copyable Tournament ID" style="max-width: min(460px, 100%);">
         <p>In that same section you&rsquo;ll see the group&rsquo;s <strong>ID</strong>. Tap it to copy it. That is the <code class="inline-code">{id}</code> you drop into the tournament and league endpoints above.</p>
 
         <h2>A note on security</h2>
