@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VK78NGGL18"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VK78NGGL18');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running a Calcutta or Pari-Mutuel Pool - Squabbit Help</title>
+    <meta name="description" content="Add a Calcutta auction or a pari-mutuel betting pool to any tournament format in Squabbit. Sell teams live from phones, take bets with racetrack odds, and settle payouts on everyone's balance once the tournament is completed.">
+    <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/tournament/articles/calcuttaAndPariMutuel/calcuttaAndPariMutuel.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/tournament/articles/calcuttaAndPariMutuel/calcuttaAndPariMutuel.html" />
+    <meta property="og:title" content="Running a Calcutta or Pari-Mutuel Pool - Squabbit Help" />
+    <meta property="og:description" content="Add a Calcutta auction or a pari-mutuel betting pool to any tournament format in Squabbit. Sell teams live from phones, take bets with racetrack odds, and settle payouts on everyone's balance once the tournament is completed." />
+    <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Running a Calcutta or Pari-Mutuel Pool - Squabbit Help" />
+    <meta name="twitter:description" content="Add a Calcutta auction or a pari-mutuel betting pool to any tournament format in Squabbit. Sell teams live from phones, take bets with racetrack odds, and settle payouts on everyone's balance once the tournament is completed." />
+    <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/nav.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fafbfa;
+            color: #1a1a1a;
+        }
+        .back-link-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 90px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #329543;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #28a745; text-decoration: none; }
+        .article-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .article-card {
+            background: #fff;
+            border: 1px solid #e8ede9;
+            border-radius: 18px;
+            padding: 48px 56px 56px;
+            box-shadow: 0 8px 28px rgba(50, 149, 67, .04);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .article-header .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #329543, #28a745);
+            color: #fff;
+            font-weight: 700;
+            font-size: .78rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -.02em;
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .article-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -.01em;
+            margin: 40px 0 14px;
+            padding-top: 8px;
+            position: relative;
+        }
+        .article-card h2::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, #329543, #28a745);
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 28px 0 10px;
+        }
+        .article-card p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 14px;
+        }
+        .article-card ul {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ul li { margin-bottom: 6px; }
+        .article-card a {
+            color: #329543;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card code {
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: .88em;
+            background: #f0f9f1;
+            color: #1e7a4a;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .article-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+            margin: 20px auto;
+        }
+        .nav-path {
+            display: inline-block;
+            font-size: .9rem;
+            color: #1e7a4a;
+            background: #f0f9f1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .nav-path .sep { color: #99c5a3; margin: 0 4px; }
+        .note-box {
+            background: #fffbf0;
+            border: 1px solid #f0dfa0;
+            border-left: 4px solid #e0b840;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #5a4400;
+        }
+        .note-box strong { color: #8a6d00; }
+        @media (max-width: 576px) {
+            .article-card { padding: 32px 22px 40px; border-radius: 14px; }
+            .article-header h1 { font-size: 1.8rem; }
+            .article-card h2 { font-size: 1.2rem; margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><img width="30" height="30" src="/assets/icon_transparent.png" alt="Squabbit logo">Squabbit</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/pricing.html">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/ideas.html">Ideas</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/advertise.html">Advertise</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/help.html">Help</a></li>
+            </ul>
+            <button class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" onclick="location.href='https://app.squabbitgolf.com'">
+                <span class="d-flex align-items-center">
+                    <span class="small">Try it out</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="back-link-wrap">
+    <a href="/help/groups/tournament/tournamentsGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Tournaments</a>
+</div>
+
+<div class="article-wrap">
+    <article class="article-card">
+        <div class="article-header">
+            <span class="badge-pill">Tournament Article</span>
+            <h1>Running a Calcutta or Pari-Mutuel Pool</h1>
+        </div>
+
+        <p>A Calcutta or a pari-mutuel pool adds a second contest on top of your tournament: people put money on the teams (or players) they think will finish on top, and the backers of the winners split the pot. Squabbit runs both right inside your event. Record sales by hand or auction every team live from phones, let players place their own bets with live racetrack odds, and follow projected payouts on the leaderboard as the scores come in. When the tournament is marked completed, everyone&rsquo;s winnings land on their balance automatically.</p>
+
+        <img class="article-img" src="images/calcuttaLeaderboard.webp" alt="The tournament leaderboard with the Calcutta chip selected, showing projected payouts, the pot and each team's owners" style="max-width: min(360px, 100%);">
+
+        <h2>Calcutta or pari-mutuel: which one?</h2>
+
+        <p>Both pools pay out from the same pot math. The difference is how money goes in:</p>
+
+        <ul>
+            <li><strong>Calcutta</strong>: each team (or player, in an individual format) is auctioned off once before play. The sale prices make up the pot, and whoever owns the top finishers wins a share of it. Players can buy back part of their own team, and a buyer can split a purchase with a partner. By default a Calcutta pays 50% to 1st, 30% to 2nd and 20% to 3rd.</li>
+            <li><strong>Pari-mutuel</strong>: anyone can put any amount on any team. Every bet goes into one pot, and whoever backed the winner shares it in proportion to how much they put in. Odds move as bets come in, just like at the racetrack. By default a pari-mutuel pays 100% to 1st.</li>
+        </ul>
+
+        <p>You can run either one, or both, on any format in your tournament.</p>
+
+        <h2>Turning on a pool</h2>
+
+        <p>Pools belong to a format, since the format&rsquo;s leaderboard decides who wins. Open your event settings, go to the <strong>Formats</strong> tab, pick the format, then open its <span class="nav-path">Money</span> chip. Below the format&rsquo;s purse you&rsquo;ll see a <strong>Calcutta</strong> tile and a <strong>Pari-mutuel</strong> tile. Tap one, then tap <strong>Enable Calcutta</strong> or <strong>Enable pari-mutuel</strong>.</p>
+
+        <p>The pool is named after its format (for example &ldquo;Scramble Calcutta&rdquo;) and opens on a few tabs. A Calcutta has <strong>Setup</strong>, <strong>Auction</strong>, <strong>Owners</strong> and <strong>Stats</strong>. A pari-mutuel has <strong>Setup</strong>, <strong>Bets</strong> and <strong>Stats</strong>.</p>
+
+        <div class="note-box">
+            <strong>Tournament Pro:</strong> Calcutta and pari-mutuel pools are Tournament Pro features. If your event isn&rsquo;t unlocked yet, the tiles show a PRO pill and enabling a pool walks you through unlocking it.
+        </div>
+
+        <h3>Setup</h3>
+
+        <ul>
+            <li><strong>Name</strong>: rename the pool if you like. It shows on the leaderboard card and on balances.</li>
+            <li><strong>Flight</strong>: when the format has flights, choose <strong>Whole field</strong> or a single flight. A flight&rsquo;s pool only includes that flight&rsquo;s teams and shows on that flight&rsquo;s leaderboard. You can only change this before any sales or bets are recorded.</li>
+            <li><strong>Payouts</strong>: the share of the pot each finishing place gets. Tap it to adjust the percentages, or tap <strong>Add place</strong> to pay deeper. If the places add up to less than 100%, the organizer keeps the rest (for example, places totalling 90% means the organizer keeps 10%). Totals over 100% aren&rsquo;t saved.</li>
+        </ul>
+
+        <p>To turn a pool off, tap <strong>Disable Calcutta</strong> or <strong>Disable pari-mutuel</strong> at the bottom of Setup. Every sale and bet in it comes off everyone&rsquo;s balance, and its settings are reset.</p>
+
+        <h2>Running a Calcutta</h2>
+
+        <p>You can fill a Calcutta two ways: record each sale yourself (handy if you run the auction out loud and just need to write it down), or run a live auction where everyone bids from their phone. You can mix the two.</p>
+
+        <h3>Recording sales by hand</h3>
+
+        <p>Open the <strong>Owners</strong> tab. Every team (or player) in the format is listed, with a search box when the field is large. Tap a team that hasn&rsquo;t sold yet, then fill in:</p>
+
+        <ul>
+            <li><strong>Who bought it</strong>: pick anyone in the event, or choose <strong>Someone not in the event</strong> and enter their name. Outside buyers don&rsquo;t show on balances, so you settle with them in person.</li>
+            <li><strong>Price</strong>: what they paid for the team.</li>
+        </ul>
+
+        <p>Tap <strong>Record sale</strong> (the button shows the amount) and the team is marked sold. The price goes straight onto the buyer&rsquo;s balance as money they owe the organizer.</p>
+
+        <h3>Buy-backs and partners</h3>
+
+        <p>Tap a sold team to see its price, a bar showing how ownership is split, and each owner. From here you can share the purchase:</p>
+
+        <ul>
+            <li><strong>Team buys back a share</strong>: the team&rsquo;s own players buy part of it at the same price. Pick who&rsquo;s buying back (everyone on the team by default, split evenly) and the share of the team: 25%, 50%, or <strong>Other</strong> for any percentage. Tap <strong>Save buy-back</strong>.</li>
+            <li><strong>Add a partner</strong>: someone splits the purchase with the buyer. Pick who&rsquo;s partnering and their share, then tap <strong>Add partner</strong>.</li>
+        </ul>
+
+        <p>Either way, the share comes out of the original buyer&rsquo;s part, so the team&rsquo;s price never changes. Each owner pays their own part and collects their own part of any winnings: someone who owns 50% of a team collects half of what it wins. To undo a mistake, use the menu on an owner&rsquo;s row to <strong>Remove share</strong> (it goes back to the buyer) or <strong>Remove sale</strong> (the whole team goes back to unsold, including any buy-back and partners).</p>
+
+        <img class="article-img" src="images/calcuttaSoldTeam.webp" alt="A sold Calcutta team showing the buyer, the ownership bar, two buy-back owners and the Add a partner option" style="max-width: min(360px, 100%);">
+
+        <h3>Running a live auction</h3>
+
+        <p>For the full Calcutta experience, run the auction live. Before you start, set the auction rules on the <strong>Auction</strong> tab:</p>
+
+        <ul>
+            <li><strong>Opening bid</strong>: where each team starts.</li>
+            <li><strong>Minimum raise</strong>: how much each bid has to beat the last one by.</li>
+            <li><strong>Countdown after each bid</strong>: how many seconds the clock resets to after every bid. When it runs out with no new bid, the team sells.</li>
+        </ul>
+
+        <p>Then tap <strong>Run live auction</strong> and confirm with <strong>Start auction</strong>. Everyone in the event gets a notification, and a <strong>Live Calcutta auction</strong> banner appears on the tournament&rsquo;s home tab so they can tap in and bid.</p>
+
+        <p>As the auctioneer, you control the room:</p>
+
+        <ul>
+            <li>Pick a team from the <strong>Not sold</strong> list and tap <strong>Put up</strong> to put it on the block.</li>
+            <li>The countdown runs on its own, and the team sells to the high bidder automatically when it hits zero. Tap <strong>Sell now</strong> to close it early, or <strong>End bidding</strong> to move on when nobody has bid.</li>
+            <li>Tap <strong>Pause</strong> to freeze the clock and stop bids (say, to answer a question in the room), then <strong>Resume</strong>.</li>
+            <li>Changed your mind? In the <strong>Sold</strong> list, tap a sale to <strong>Undo sale</strong>, or tap a team that closed with no bids to <strong>Put back up</strong>. Either way it goes back to Not sold yet.</li>
+            <li>When you&rsquo;re done, tap the stop icon at the top (<strong>End auction</strong>). Teams already sold stay sold, and anything still unsold can be recorded by hand or auctioned later.</li>
+        </ul>
+
+        <p>If you leave the room while the auction is running, the Auction tab&rsquo;s button turns red and reads <strong>Return to live auction</strong>. You can also tweak the opening bid, raise or countdown mid-auction, and the team on the block switches to the new settings straight away.</p>
+
+        <h3>How bidders take part</h3>
+
+        <p>Bidders tap the banner (or the notification) to join. They see the team on the block with its players and handicap, the current high bid and who leads, and the countdown. A minus and plus stepper sets their amount (or they can tap the amount and type one), and the <strong>Bid</strong> button places it. Below the stage they can flip between <strong>Recent bids</strong>, what&rsquo;s <strong>Not sold</strong> yet, and what&rsquo;s already <strong>Sold</strong>. Only people in the event can bid, and a winning bid goes on the buyer&rsquo;s balance just like a sale you record by hand.</p>
+
+        <img class="article-img" src="images/liveAuctionBidder.webp" alt="The live Calcutta auction in the bidder view with the team on the block, the high bid, the countdown, recent bids and the bid button" style="max-width: min(360px, 100%);">
+
+        <h3>The big-screen view</h3>
+
+        <p>Want the auction up on the clubhouse TV? As an organizer, switch to the bidder view with the eye icon (<strong>Bid as a member</strong>), then tap the TV icon (<strong>Big screen</strong>). The big screen shows just the stage in large type: the team on the block, the high bid, the countdown, and a running tally of how many teams have sold, the average price and the top sale. If you&rsquo;ve added sponsors, their logos rotate along the bottom. From the bidder view, the gavel icon (<strong>Run auction</strong>) takes you back to the auctioneer controls.</p>
+
+        <img class="article-img" src="images/bigScreen.webp" alt="The Calcutta big-screen view for a TV, with the team on the block, the high bid and who holds it, and the pot so far" style="max-width: min(560px, 100%);">
+
+        <h2>Running a pari-mutuel pool</h2>
+
+        <h3>Entering bets yourself</h3>
+
+        <p>Open the <strong>Bets</strong> tab and tap a team. Tap <strong>Add bet</strong>, choose <strong>Who&rsquo;s betting</strong> (anyone in the event, or someone not in the event), enter the <strong>Amount</strong>, and tap <strong>Add bet</strong>. A team that already has bets lists them, newest first, and the pencil on each bet lets you <strong>Edit bet</strong> or <strong>Remove bet</strong>.</p>
+
+        <h3>Letting players place their own bets</h3>
+
+        <p>On the Setup tab, turn on <strong>Players place their own bets</strong>. Anyone in the event can then bet from the app until betting closes. Two more settings appear:</p>
+
+        <ul>
+            <li><strong>Betting closes</strong>: when bets lock. It defaults to the event&rsquo;s start time if that&rsquo;s still ahead, so betting closes when golf begins. Otherwise betting stays open until you turn the switch off.</li>
+            <li><strong>Minimum bet</strong>: the smallest bet accepted.</li>
+        </ul>
+
+        <p>While betting is open, members see a banner on the home tab saying betting is open, and tapping it opens the betting page. You can open the same page from Setup with <strong>Betting page</strong>, since organizers bet from the same place as everyone else.</p>
+
+        <h3>The betting page and racetrack odds</h3>
+
+        <p>The betting page shows the pot, when betting closes, and two lists. <strong>Teams and odds</strong> lists every team, favourite first, with the money already on it and its live odds. <strong>Your bets</strong> lists what you&rsquo;ve bet and, once play starts, what each bet is winning.</p>
+
+        <p>Odds are shown the racetrack way: &ldquo;3-1&rdquo; means a $1 bet wins $3 if that team finishes first, plus your $1 back. They&rsquo;re worked out from the money in the pool right now, so they move as more bets come in, and the final payout uses the pool as it stands once betting closes. To bet, tap a team, pick or type an amount, and tap <strong>Bet</strong>. The sheet previews roughly what the bet would collect if the team wins at today&rsquo;s odds. Once placed, the bet goes on the bettor&rsquo;s balance.</p>
+
+        <div class="note-box">
+            <strong>Bets are final.</strong> Once someone places a bet, they can&rsquo;t change or cancel it themselves. Only an admin can edit or remove a bet (or a Calcutta sale), from the pool&rsquo;s Bets or Owners tab. If a player needs a bet fixed, they ask the organizer.
+        </div>
+
+        <h2>How payouts work</h2>
+
+        <p>Each paying place gets its percentage of the pot, and that money is split among the team&rsquo;s backers in proportion to what each one put on it. A few details keep it fair:</p>
+
+        <ul>
+            <li><strong>Ties</strong>: teams tied on a place share the places they cover. Two teams tied for 2nd split the 2nd and 3rd place money evenly.</li>
+            <li><strong>Unsold or unbacked teams</strong>: if a team nobody bought (or bet on) finishes in the money, its share is handed back to every backer in the pool in proportion to what they paid, so the whole pot always pays out.</li>
+            <li><strong>Organizer&rsquo;s cut</strong>: anything the places don&rsquo;t add up to stays with the organizer.</li>
+        </ul>
+
+        <h2>The payouts card on the leaderboard</h2>
+
+        <p>Every pool gets its own chip on its format&rsquo;s leaderboard, labelled <strong>Calcutta</strong> or <strong>Pari-mutuel</strong>. Tap it to see the pool&rsquo;s card: the pot, then every team in current finishing order with who owns it, what they paid (or bet) and what they&rsquo;re winning. A team with several owners expands to show each owner&rsquo;s cut. If you have money in the pool, a strip at the top sums up what you paid and what you&rsquo;re winning, so you don&rsquo;t have to hunt for your name.</p>
+
+        <p>During play the card is labelled <strong>Projected payouts</strong> and updates live as scores are posted. It switches to <strong>Final payouts</strong> (and the column to <strong>Won</strong>) only when the tournament is marked completed.</p>
+
+        <h2>Settling up when the tournament is completed</h2>
+
+        <p>Pool payouts become final only once an admin turns on <strong>Tournament completed</strong> in the event&rsquo;s General settings. That way a late score correction can&rsquo;t quietly change who&rsquo;s owed what. Until then, the card reminds everyone that payouts are final once the tournament is marked completed, and admins get a <strong>Mark complete</strong> button right on the card that takes them straight to the setting.</p>
+
+        <p>Pool money runs through the organizer, on the same balances as tournament fees and purses:</p>
+
+        <ul>
+            <li>Purchases and bets go on each member&rsquo;s balance as soon as they&rsquo;re recorded.</li>
+            <li>Winnings are added to their balance once the tournament is completed.</li>
+            <li>Each member&rsquo;s receipt lists what they bought or bet on in each pool, and what they won.</li>
+            <li>Buyers and bettors who aren&rsquo;t in the event never appear on balances, so you settle with them in person.</li>
+        </ul>
+
+        <p>From there you collect and pay out the same way you do for fees. See <a href="/help/groups/tournament/articles/collectingFeesAndSettlingUp/collectingFeesAndSettlingUp.html">Collecting Fees and Settling Up</a> for how balances and payments work.</p>
+
+        <h2>Auction stats</h2>
+
+        <p>The <strong>Stats</strong> tab gives organizers a running summary once the first sale or bet is in: the pot, how many teams have sold, the average and median price, the top and lowest sale, the team with the most money on it, the biggest buyer, how much was bought back, and (once play starts) the best value so far. Stats are for organizers only and never show in the live room.</p>
+
+        <div class="note-box">
+            <strong>Not the same as a fundraiser auction.</strong> A Calcutta sells the teams in your tournament and pays the pot back out to the winners. If you want to auction off prizes or donated items to raise money, see <a href="/help/groups/tournament/articles/runningAnAuction/runningAnAuction.html">Running a Fundraiser Auction</a>.
+        </div>
+
+        <h2>That&rsquo;s it!</h2>
+
+        <p>Enable a Calcutta or pari-mutuel from a format&rsquo;s Money settings, set the payout split, then record sales, run a live auction, or let players bet with live odds. Everyone follows their teams on the leaderboard as the round plays out, and once you mark the tournament completed, winnings land on balances automatically. If you get stuck or want to suggest an improvement, use the Help menu in the app.</p>
+    </article>
+</div>
+<div style="margin-bottom: 120px;"></div>
+<footer class="bg-black text-center py-5">
+    <div class="container px-5" style="height:100px">
+        <div class="text-white-50 small">
+            <div class="mb-2">&copy; Squabbit 2026. All Rights Reserved.</div>
+            <a href="/privacyPolicy.html">Privacy</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/supportSquabbit.html">Support Squabbit</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

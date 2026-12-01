@@ -214,17 +214,17 @@
 
         <p>Registration tiers are what people can sign up as. One event might let folks register as a single player, grab a whole foursome, buy a dinner-only ticket, volunteer for the day, or sponsor a hole. Each tier sets its own price, its own questions, its own optional add-ons, and its own limit, so a single registration flow handles everyone who shows up to your outing, not just the golfers.</p>
 
-        <p>This guide covers setting up tiers, pricing them, collecting the right details for each one, offering discounts and early-bird rates, letting people register as a group or a team, adding non-playing registrants like sponsors and volunteers, capping the field with a waitlist, and choosing how your group collects money.</p>
+        <p>This guide covers setting up tiers, pricing them, collecting the right details for each one, attaching waivers and other documents, offering discounts and early-bird rates, letting people register as a group or a team, adding non-playing registrants like sponsors and volunteers, capping the field with a waitlist, putting players you add yourself on a tier, showing registration on your home page, and choosing how your group collects money.</p>
 
         <img class="article-img" src="images/catalog.webp" alt="The Registration tiers catalog with Player, Foursome, and Gold sponsor tiers" style="max-width: 460px;">
 
         <h2>Where tiers live</h2>
 
-        <p>Open your tournament settings with the gear icon and go to the <span class="nav-path">Register</span> tab. Turn on self-registration, then find the <strong>Registration tiers</strong> row. Tapping it opens the tier catalog, which lists every tier in the order people will see them. From there you can tap <strong>Add tier</strong> to create one, tap an existing tier to edit it, or drag tiers to reorder them.</p>
+        <p>Open your tournament settings with the gear icon, go to the <span class="nav-path">People</span> tab, and pick the <strong>Register</strong> chip. Turn on self-registration, then find the <strong>Registration tiers</strong> row. Tapping it opens the tier catalog, which lists every tier in the order people will see them. From there you can tap <strong>Add tier</strong> to create one, tap an existing tier to edit it, or drag tiers to reorder them.</p>
 
         <p>You don&rsquo;t have to build anything to get started. The moment you enable self-registration, Squabbit gives you one real tier to work from, so a simple event just works. By default that tier is an <strong>&ldquo;Individual or group&rdquo;</strong> tier (anyone can register themselves, or register a few players at once), but you can rename it, reprice it, or replace it entirely.</p>
 
-<img class="article-img" src="images/register-tab.webp" alt="The tournament settings Register tab with the Players can register toggle and the Registration tiers row" style="max-width: 420px;">
+<img class="article-img" src="images/register-tab.webp" alt="The Register chip on the tournament settings People tab with the Players can register toggle and the Registration tiers row" style="max-width: 420px;">
 
         <h2>Adding a tier</h2>
 
@@ -242,7 +242,11 @@
 
         <img class="article-img" src="images/preset-picker.webp" alt="The Add tier preset picker: Player, Individual or group, Foursome, Sponsor, Dinner only, Volunteer, and Custom" style="max-width: 360px;">
 
-        <p>Pick one and you land in the tier editor, which has two sections: <strong>Setup</strong> (its name, type, price, limit, what&rsquo;s included, and add-ons) and <strong>Player info</strong> (the questions that tier answers at registration). A sponsor tier also gets a <strong>Sponsor</strong> section for the questions a sponsor fills in.</p>
+        <p>Pick one and you land in the tier editor, which has three sections: <strong>Setup</strong> (its name, type, status, price, limit, what&rsquo;s included, and add-ons), <strong>Player info</strong> (the questions that tier answers at registration), and <strong>Documents</strong> (waivers, rules, or terms people on that tier see when they sign up). A sponsor tier also gets a <strong>Sponsor</strong> section for the questions a sponsor fills in.</p>
+
+        <h3>Active and draft tiers</h3>
+
+        <p>Every tier has a status on its Setup section: <strong>Active</strong> or <strong>Draft</strong>. A draft tier is hidden from registrants, so no one can sign up for it yet. Use it to build out a tier (say, a sponsor package you&rsquo;re still pricing) without it showing up in your registration flow. Drafts carry a <strong>Draft</strong> badge in the tier catalog, and when you&rsquo;re ready, set the tier to <strong>Active</strong> to publish it.</p>
 
         <div class="note-box">
             <strong>New tiers save as you go.</strong> Every field you change is saved immediately. When you&rsquo;re adding a brand-new tier, an <strong>Add</strong> button at the top confirms it; if you back out without tapping Add, Squabbit asks whether to discard it. When editing an existing tier there&rsquo;s no save button at all: just back out and your changes are kept.
@@ -338,6 +342,31 @@
 
         <img class="article-img" src="images/player-info.webp" alt="A tier's Player info section listing the per-tier registration questions" style="max-width: 420px;">
 
+        <div class="note-box">
+            <strong>Less typing for returning players:</strong> when someone fills in their email or phone number on a registration form, Squabbit saves it privately to their account and fills it in for them the next time they register for an event. If they&rsquo;ve never entered one, it falls back to the email on their sign-in account. They can always change it before submitting.
+        </div>
+
+        <h2>Documents: waivers, rules, and terms</h2>
+
+        <p>Need everyone to read a liability waiver, the event rules, or your terms before they sign up? Attach them to a tier. Open the tier and switch to its <strong>Documents</strong> section, then tap <strong>Add document</strong>. Each document can be:</p>
+
+        <ul>
+            <li>A <strong>PDF</strong> you upload, or</li>
+            <li>A <strong>Link</strong> to a page hosted somewhere else (your club&rsquo;s website, a Google Doc, and so on).</li>
+        </ul>
+
+        <p>Give it a <strong>Name</strong> (for example &ldquo;Liability waiver&rdquo;) and decide whether to turn on <strong>Require consent</strong>. With consent on, people must tick an <strong>I have read and agree</strong> box before they can continue registering. Leave it off for something that&rsquo;s just for reference, like a course map.</p>
+
+        <img class="article-img" src="images/tierDocuments.webp" alt="A registration tier's Documents tab with a liability waiver that requires consent, the tournament rules, and the Add document button" style="max-width: min(360px, 100%);">
+
+        <p>Documents are shared across your event. A new document you attach from one tier starts out on that tier only, and when you tap <strong>Add document</strong> on another tier, Squabbit offers the documents you&rsquo;ve already attached elsewhere so you can reuse them instead of uploading them again. To take a document off a tier, tap it and choose <strong>Remove from this tier</strong> (other tiers keep it). You can drag documents to change the order people see them in.</p>
+
+        <p>When a tier has documents, registrants see a <strong>Documents</strong> step in the signup flow. Each document opens with a tap, and they can&rsquo;t move past the step until they&rsquo;ve agreed to every document that requires consent. Their consent is recorded with the date for each person registered, and shows on the <strong>Documents</strong> tab of their registration (&ldquo;Agreed&rdquo; with the date, or &ldquo;Not yet agreed&rdquo;).</p>
+
+        <div class="note-box">
+            <strong>Pro feature:</strong> attaching a new document requires Tournament Pro. Re-using a document that&rsquo;s already attached to your event is free.
+        </div>
+
         <h2>Limits, field caps, and the waitlist</h2>
 
         <p>There are two separate ways to cap registrations:</p>
@@ -355,20 +384,61 @@
             <strong>Tip:</strong> a per-tier quantity and the overall field cap work together. Use the tier quantity to meter a specific package (say, a limited number of foursomes) and the field cap to protect the total size of your event.
         </div>
 
+        <h2>Players you add yourself</h2>
+
+        <p>Players you add as an admin go on a registration tier too, whether you add them from the <span class="nav-path">People</span> tab, import them from a spreadsheet, or import a team. That way they pay the right fees and answer the right questions, just like someone who registered themselves.</p>
+
+        <ul>
+            <li>If your event has a single tier, players go on it automatically.</li>
+            <li>If there&rsquo;s more than one, Squabbit asks <strong>Which tier?</strong> once for the whole batch, so everyone you&rsquo;re adding in one go lands on the tier you pick.</li>
+            <li>A multi-player tier, like a foursome, is marked <strong>Tier price not charged when you add players</strong>: players added one at a time pay that tier&rsquo;s per-person fees and purses, but not its flat price, and they don&rsquo;t use up one of the tier&rsquo;s units.</li>
+            <li>If a tier doesn&rsquo;t have enough spots left for everyone you&rsquo;re adding, you&rsquo;ll see a <strong>Not enough spots</strong> warning. Tap <strong>Add anyway</strong> to go over the limit, or cancel.</li>
+        </ul>
+
+        <p>Added players answer their tier&rsquo;s questions the next time they open the event, where they&rsquo;re prompted to finish their registration.</p>
+
         <h2>What your registrants see</h2>
 
-        <p>When someone opens your registration link, they pick a tier from a simple list of cards: each shows the tier&rsquo;s name, price (and any savings), and what it includes. They tap the one that fits, answer that tier&rsquo;s questions, choose any add-ons, and pay. A group or foursome tier lets them add their playing partners in the same flow.</p>
+        <p>When someone opens your registration link, they pick a tier from a simple list of cards: each shows the tier&rsquo;s name, price (and any savings), and what it includes. They tap the one that fits, answer that tier&rsquo;s questions, review and agree to any documents, choose any add-ons, and pay. A group or foursome tier lets them add their playing partners in the same flow.</p>
 
         <img class="article-img" src="images/register-tiers.webp" alt="The player-facing registration flow showing the tier cards a registrant chooses from" style="max-height: 520px; width: auto;">
 
-        <h2>Choosing how your group collects money</h2>
+        <p>Once they&rsquo;re in, tournament cards in their event lists show a small green <strong>Registered</strong> pill (or an orange <strong>Waitlist</strong> pill), so they can tell at a glance which events they&rsquo;ve signed up for.</p>
 
-        <p>If any of your tiers charge money, you need a way to collect it. A group has <strong>one payment method</strong>, set on the <span class="nav-path">Finance</span> tab&rsquo;s <strong>Settings</strong> chip under <strong>Payment options</strong>. There are two kinds:</p>
+        <h2>The Registration widget on your home page</h2>
+
+        <p>Registration lives on your event&rsquo;s <strong>Home</strong> tab as a <strong>Registration</strong> widget that scrolls with the page. It changes with each viewer, showing them exactly where they stand:</p>
 
         <ul>
-            <li><strong>Automatic (credit card via Stripe)</strong>: players pay by card and Squabbit confirms the payment automatically. Their balance updates instantly with no manual step. Setting this up connects (or reuses) your Stripe account.</li>
-            <li><strong>Manual verification</strong>: a handle for paying outside the app, like Venmo, Zelle, PayPal, or a custom method. Squabbit can&rsquo;t see the money move, so whoever gets paid confirms they received it before a balance updates.</li>
+            <li><strong>Registration is open</strong> with a Register button, for people who haven&rsquo;t signed up.</li>
+            <li><strong>Finish your registration</strong>, for players you added who still need to complete it.</li>
+            <li><strong>You&rsquo;re registered</strong>, including anything they still owe.</li>
+            <li><strong>You&rsquo;re on the waitlist</strong>, if the field is full.</li>
+            <li>A countdown to when registration opens, if it hasn&rsquo;t opened yet.</li>
         </ul>
+
+        <p>As an admin, switch the Home tab into edit mode to move the widget anywhere on the page. It can be moved but not removed, since registration always needs a home. In edit mode you can also choose its layout, which changes what people see while registration is open:</p>
+
+        <ul>
+            <li><strong>Minimal</strong>: just the &ldquo;Registration is open&rdquo; row and its Register button.</li>
+            <li><strong>Standard</strong>: the row plus a compact list of your tiers with their prices (when you have two or more).</li>
+            <li><strong>Detailed</strong>: the full tier cards from the registration flow, each with its own Register button that jumps straight into signing up for that tier.</li>
+        </ul>
+
+        <img class="article-img" src="images/registrationWidgetLayouts.webp" alt="The Registration widget in home-tab edit mode with the Minimal, Standard and Detailed layout picker" style="max-width: min(360px, 100%);">
+
+        <p>The widget&rsquo;s edit menu also takes you straight to <strong>Edit registration tiers</strong>. If self-registration is turned off, the widget is hidden from the public and only shows to players you&rsquo;ve added, so they can finish their registration.</p>
+
+        <h2>Choosing how your group collects money</h2>
+
+        <p>If any of your tiers charge money, you need a way to collect it. Payment methods are set on the <span class="nav-path">Finance</span> tab&rsquo;s <strong>Settings</strong> chip under <strong>Payment methods</strong>. You can offer card payments, manual methods, or both:</p>
+
+        <ul>
+            <li><strong>Card payments (automatic, via Stripe)</strong>: players pay by card and Squabbit confirms the payment automatically. Their balance updates instantly with no manual step. Setting this up connects (or reuses) your Stripe account.</li>
+            <li><strong>Manual methods (you verify)</strong>: handles for paying outside the app, like Venmo, Zelle, PayPal, cash, or a custom method. Add as many as you like. Squabbit can&rsquo;t see the money move, so whoever gets paid confirms they received it before a balance updates.</li>
+        </ul>
+
+        <p>When you offer more than one, players choose how to pay at checkout.</p>
 
         <p>With a method in place you can turn on <strong>Require payment to register</strong> so a tier&rsquo;s fee must be paid before the registration completes. For the full money picture (receipts, expenses, payouts, and settling up) see <a href="/help/groups/tournament/articles/collectingFeesAndSettlingUp/collectingFeesAndSettlingUp.html">Collecting Fees and Settling Up</a>.</p>
 
@@ -376,11 +446,11 @@
             <strong>Card fees:</strong> when players pay by card, Stripe charges a processing fee that varies by currency. A <strong>User pays fees</strong> toggle decides whether that fee is added on at checkout or deducted from what you collect.
         </div>
 
-<img class="article-img" src="images/payment-method.webp" alt="The Finance tab's Payment method setting with Stripe (automatic) and a manual method option" style="max-width: 440px;">
+<img class="article-img" src="images/payment-method.webp" alt="The Finance tab's payment settings with card payments through Stripe and a manual method" style="max-width: 440px;">
 
         <h2>That&rsquo;s it!</h2>
 
-        <p>Build a tier for each kind of person at your event, price it, choose the questions and add-ons it needs, and set a limit if it should sell out. Add a discount for early birds, let groups or teams register together, and pick how your group takes payment. Squabbit runs everyone through one clean signup flow and keeps every receipt straight. If you get stuck or want to suggest an improvement, use the Help menu in the app.</p>
+        <p>Build a tier for each kind of person at your event, price it, choose the questions, documents, and add-ons it needs, and set a limit if it should sell out. Add a discount for early birds, let groups or teams register together, place the Registration widget where you want it on your home page, and pick how your group takes payment. Squabbit runs everyone through one clean signup flow and keeps every receipt straight. If you get stuck or want to suggest an improvement, use the Help menu in the app.</p>
     </article>
 </div>
 <div style="margin-bottom: 120px;"></div>

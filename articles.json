@@ -7,7 +7,7 @@
   {
     "title": "Adding a team tournament format",
     "file": "/help/groups/tournament/articles/addingATeamFormat/addingATeamTournamentFormat.html",
-    "tags": ["create", "tournament", "new", "team", "scramble", "article", "ryder", "cup"]
+    "tags": ["create", "tournament", "new", "team", "scramble", "ryder", "cup", "Teams & flights", "flights", "team logo", "team name", "rename team", "customize team", "tied handicaps", "auto generate flights", "delete flight", "article"]
   },
   {
     "title": "Creating a league",
@@ -32,7 +32,7 @@
   {
     "title": "How handicaps work in Squabbit",
     "file": "/help/groups/handicaps/articles/howHandicapsWork/howHandicapsWork.html",
-    "tags": ["handicaps", "index", "SI", "S.I", "playing handicap", "article", "index", "ghin", "whs", "strokes", "pops"]
+    "tags": ["handicaps", "index", "SI", "S.I", "playing handicap", "index", "ghin", "whs", "strokes", "pops", "soft cap", "hard cap", "handicap cap", "low handicap", "net double bogey", "course handicap", "shin peoria", "new peoria", "peoria", "secret holes", "japan handicap", "stroke cap", "max strokes per hole", "strokes per hole", "par 3 strokes", "gross scores on par 3", "article"]
   },
   {
     "title": "Inviting players to your tournament",
@@ -55,9 +55,9 @@
     "tags": ["alternate", "shot", "game", "team", "article"]
   },
   {
-    "title": "Multiple tournament admins (making players admins)",
+    "title": "Roles and Permissions",
     "file": "/help/groups/tournament/articles/tournamentAdmins/tournamentAdmins.html",
-    "tags": ["admin, role"]
+    "tags": ["admin", "admins", "administrator", "role", "roles", "permissions", "permission", "custom role", "staff", "co-admin", "add admin", "owner", "transfer ownership", "ownership", "finance manager", "event staff", "event manager", "membership manager", "club", "league", "tournament", "manage", "access", "league admins", "club admins", "multiple admins", "article"]
   },
   {
     "title": "The admin activity log",
@@ -162,7 +162,7 @@
   {
     "title": "Registration tiers",
     "file": "/help/groups/tournament/articles/registrationTiers/registrationTiers.html",
-    "tags": ["registration tiers", "tiers", "registration", "register", "sign up", "signup", "self-registration", "entry fee", "entry fees", "foursome", "group registration", "team registration", "dinner", "non-playing", "guest", "volunteer", "volunteers", "sponsor", "sponsors", "sponsorship", "add-ons", "add ons", "discount", "early bird", "early-bird", "promo", "player cap", "field cap", "capacity", "waitlist", "limit", "sold out", "payment method", "stripe", "manual payment", "require payment", "questions", "registration questions", "fields"]
+    "tags": ["registration tiers", "tiers", "registration", "register", "sign up", "signup", "self-registration", "entry fee", "entry fees", "foursome", "group registration", "team registration", "dinner", "non-playing", "guest", "volunteer", "volunteers", "sponsor", "sponsors", "sponsorship", "add-ons", "add ons", "discount", "early bird", "early-bird", "promo", "player cap", "field cap", "capacity", "waitlist", "limit", "sold out", "payment method", "stripe", "manual payment", "require payment", "questions", "registration questions", "fields", "documents", "waiver", "liability waiver", "consent", "terms", "PDF", "draft tier", "registration widget", "home widget", "prefill", "registered badge", "waitlist badge", "which tier", "admin-added players", "article"]
   },
   {
     "title": "Quota golf game",
@@ -387,7 +387,7 @@
   {
     "title": "Tournament settings",
     "file": "/help/groups/tournament/articles/tournamentSettings/tournamentSettings.html",
-    "tags": ["settings", "tabs", "general", "players", "formats", "schedule", "display", "notifications", "actions", "search", "configure", "options", "tournament", "article"]
+    "tags": ["settings", "tabs", "general", "players", "formats", "schedule", "display", "notifications", "actions", "search", "configure", "options", "tournament", "refresh handicaps", "event day", "auto refresh", "latest handicap", "GHIN", "People tab", "Utility", "Fundraise", "unrated tee", "no course rating", "Add rating", "article"]
   },
   {
     "title": "Default and conditional tees",
@@ -435,11 +435,6 @@
     "tags": ["check-in", "checkin", "check in", "player", "players", "arrival", "arrived", "roster", "attendance", "front desk", "tournament", "article"]
   },
   {
-    "title": "Multiple Tournament Admins",
-    "file": "/help/groups/tournament/articles/roleManagement/roleManagement.html",
-    "tags": ["admin", "admins", "administrator", "roles", "role", "permissions", "co-admin", "add admin", "manage", "access", "tournament", "article"]
-  },
-  {
     "title": "Bulk Event Actions",
     "file": "/help/groups/league/articles/bulkEventActions/bulkEventActions.html",
     "tags": ["bulk", "event", "events", "batch", "multiple", "mass", "edit", "actions", "select", "league", "article"]
@@ -448,11 +443,6 @@
     "title": "Draft Events",
     "file": "/help/groups/league/articles/draftEvents/draftEvents.html",
     "tags": ["draft", "drafts", "event", "events", "unpublished", "publish", "hidden", "schedule", "preview", "league", "article"]
-  },
-  {
-    "title": "Multiple League Admins",
-    "file": "/help/groups/league/articles/leagueAdmins/leagueAdmins.html",
-    "tags": ["admin", "admins", "administrator", "roles", "role", "permissions", "co-admin", "add admin", "manage", "access", "league", "article"]
   },
   {
     "title": "League Stats",
@@ -477,11 +467,21 @@
   {
     "title": "Club Memberships: Tiers and Dues",
     "file": "/help/groups/club/articles/clubMemberships/clubMemberships.html",
-    "tags": ["membership", "memberships", "tier", "tiers", "dues", "fees", "subscription", "pay", "payment", "member", "club", "article"]
+    "tags": ["membership", "memberships", "tier", "tiers", "dues", "fees", "subscription", "pay", "payment", "member", "club", "waitlist", "application", "applications", "review", "approve", "priority", "member limit", "queue", "priority registration", "early registration", "sign-up event", "clinic", "social", "dinner", "fundraiser", "calendar", "create event", "article"]
   },
   {
     "title": "Member Groups and Event Visibility",
     "file": "/help/groups/club/articles/memberGroups/memberGroups.html",
     "tags": ["member", "members", "group", "groups", "visibility", "event", "events", "private", "restricted", "access", "club", "article"]
+  },
+  {
+    "title": "Running a Calcutta or Pari-Mutuel Pool",
+    "file": "/help/groups/tournament/articles/calcuttaAndPariMutuel/calcuttaAndPariMutuel.html",
+    "tags": ["calcutta", "pari-mutuel", "parimutuel", "pari mutuel", "side pool", "pool", "betting", "bet", "bets", "wager", "odds", "racetrack odds", "auction", "live auction", "auctioneer", "bid", "bidding", "sell teams", "buy back", "buyback", "partner", "owners", "pot", "payout", "payouts", "projected payouts", "big screen", "tv", "member-guest", "tournament completed", "balances", "tournament pro", "article"]
+  },
+  {
+    "title": "Saved Player Lists",
+    "file": "/help/groups/tournament/articles/savedPlayerLists/savedPlayerLists.html",
+    "tags": ["saved lists", "player lists", "saved player lists", "custom list", "list", "lists", "regulars", "weekly game", "group", "add players", "add people", "select all", "recents", "following", "previous tournament", "pin tournament", "reorder", "drag", "chips", "already added", "roster", "players", "league", "club", "tournament", "article"]
   }
 ]

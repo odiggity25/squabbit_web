@@ -281,7 +281,7 @@
 
         <h2>Setting up your tiers</h2>
 
-        <p>You build your tiers either in the club setup wizard when you first create your club, or any time afterwards in <strong>Settings &rarr; Members &rarr; Tiers</strong>. Tap <strong>Add tier</strong> to create one, then fill in the details. Drag to reorder them so the one you want members to see first sits at the top.</p>
+        <p>You build your tiers either in the club setup wizard when you first create your club, or any time afterwards in <span class="nav-path">Settings<span class="sep">&rsaquo;</span>People<span class="sep">&rsaquo;</span>Register<span class="sep">&rsaquo;</span>Membership tiers</span> (turn on <strong>Members can join</strong> first if it&rsquo;s off). Tap <strong>Add tier</strong> to create one, then fill in the details. Drag to reorder them so the one you want members to see first sits at the top.</p>
 
         <img class="article-img" src="images/tiersList.webp" alt="The Tiers tab under Members in club settings, with an Add tier button and two membership tiers listed, each showing its name, Active and Open to join status, price and billing period, joining fee, and benefit count" style="max-width: 420px;">
 
@@ -342,9 +342,68 @@
 
         <img class="article-img" src="images/setMembership.webp" alt="The admin Set membership dialog opened from the club Members roster, listing the tiers (Full, currently checked, and Social) plus a red Remove membership option, with a Cancel button" style="max-width: 420px;">
 
+        <h2>Reviewing applications and the waitlist</h2>
+
+        <p>If you&rsquo;d rather vet new members before they join, turn on <strong>Review applications</strong> in <span class="nav-path">Settings<span class="sep">&rsaquo;</span>People<span class="sep">&rsaquo;</span>Register</span>. People who join now <strong>Apply</strong> to a tier instead of joining straight away, and they see <strong>Application in review</strong> until you decide. You don&rsquo;t need a member limit to review applications.</p>
+
+        <p>Applicants appear in the <strong>Waitlist</strong> group on your Members roster. Tap an applicant&rsquo;s name to:</p>
+
+        <ul>
+            <li><strong>Approve application</strong>: on a free or manual tier they become a member right away. On an automatic (Stripe) tier they see <strong>You&rsquo;re approved</strong> with a <strong>Pay dues</strong> button, and become a member once they pay.</li>
+            <li><strong>Decline application</strong>: they are removed from the review queue and notified.</li>
+            <li><strong>Set priority</strong>: rank the applicant (shown when the queue is ordered by priority level, below).</li>
+        </ul>
+
+        <h3>Member limit</h3>
+
+        <p>Under <strong>Waitlist</strong> on the same Register settings page, set a <strong>Member limit</strong> to cap the club&rsquo;s size. Once it&rsquo;s reached, new people join the waitlist instead. Turn on <strong>Auto-promote from waitlist</strong> to move the next person in automatically when a spot opens. Auto-promote isn&rsquo;t offered while you review applications, since every applicant waits for your decision.</p>
+
+        <h3>Setting the order people are let in</h3>
+
+        <p>Once you have a member limit or are reviewing applications, a <strong>Queue order</strong> section appears. Tap <strong>Order by</strong> to choose:</p>
+
+        <ul>
+            <li><strong>Application date</strong>: first to apply is first in line.</li>
+            <li><strong>Priority level</strong>: you rank each applicant, and ties go to whoever applied first.</li>
+        </ul>
+
+        <p>With <strong>Priority level</strong> selected, tap <strong>Priority levels</strong> to name up to ten levels (for example <code>Member referral</code> or <code>Family of a member</code>). Level 1 is the highest, and new applicants start at the lowest. Leave a level blank to show just its number. Then use <strong>Set priority</strong> on each applicant to move them up the queue.</p>
+
+        <h2>Club events for members</h2>
+
+        <h3>Non-scored sign-up events</h3>
+
+        <p>Not every club event involves a scorecard. For a clinic, social night, dinner, or fundraiser, create a sign-up event: members sign up (and pay, if there&rsquo;s a fee) without any tournament rounds, formats, or leaderboard.</p>
+
+        <ol>
+            <li>Open <span class="nav-path">Settings<span class="sep">&rsaquo;</span>Events</span> and tap <strong>Create event</strong>.</li>
+            <li>Choose <strong>New club event</strong> (alongside New tournament and New league).</li>
+            <li>Pick <strong>Upcoming</strong> to publish it as soon as you finish, or <strong>Draft</strong> to set it up privately first (drafts are a <a href="/clubPro.html">Club Pro</a> feature).</li>
+            <li>Answer <strong>What kind of event?</strong> (Clinic or training, Social, Dinner, Fundraiser, or Other), which sets the event&rsquo;s label and icon.</li>
+            <li>Name the event, then choose whether to let members sign up themselves, add members yourself, or both.</li>
+        </ol>
+
+        <p>Sign-up events use the same registration settings as tournaments, so you can add registration tiers with prices, set a registration window, cap attendance, and run a waitlist. Throughout the event, people are called attendees rather than players.</p>
+
+        <h3>Priority registration</h3>
+
+        <p>Priority registration lets members on higher membership tiers register for a club event before everyone else. In the event&rsquo;s <span class="nav-path">Settings<span class="sep">&rsaquo;</span>People<span class="sep">&rsaquo;</span>Register</span>, set a <strong>Registration start date</strong> first, then tap <strong>Add priority registration</strong> beneath it. Pick one or more <strong>Tiers</strong> and when registration <strong>Opens</strong> for them (on or before the general start date).</p>
+
+        <p>Each priority tier then shows as its own row with its opening time, which you can tap to edit or remove. Members on those tiers can register from their opening time, while members with no tier register at the general start date. It works for any event in the club, including events in the club&rsquo;s leagues, and uses your Active membership tiers.</p>
+
+        <img class="article-img" src="images/priorityRegistration.webp" alt="An event's registration settings with the general start date and a priority row letting Full members register earlier" style="max-width: min(360px, 100%);">
+
+        <h3>Calendar view</h3>
+
+        <p>The club&rsquo;s Events tab has a <strong>List</strong> / <strong>Calendar</strong> toggle. Calendar shows a month grid that scrolls through the months, opening on the current one. Each day previews its events (named chips on a wide screen, dots on a phone), and tapping a day opens that day&rsquo;s events. Leagues have the same toggle on their Events tab.</p>
+
+        <p>Admins get the calendar in <span class="nav-path">Settings<span class="sep">&rsaquo;</span>Events</span> too, with drafts and cancelled events included. Tap any day and choose <strong>Create event on this date</strong> to start a new event with that date already filled in.</p>
+
+        <img class="article-img" src="images/eventsCalendar.webp" alt="The club's events in Calendar view with a day tapped, showing that day's event and the Create event on this date option" style="max-width: min(360px, 100%);">
+
         <h2>Free for every club</h2>
 
-        <p>Club Memberships is free for every club. Creating tiers, setting recurring yearly or monthly dues, collecting them through Stripe or offline, letting members join and pay, and managing your roster all work without a subscription.</p>
+        <p>Club Memberships is free for every club. Creating tiers, setting recurring yearly or monthly dues, collecting them through Stripe or offline, letting members join and pay, reviewing applications, running a waitlist, creating sign-up events, and the events calendar all work without a subscription. Priority registration and draft events are part of <a href="/clubPro.html">Club Pro</a>.</p>
 
     </article>
 </div>

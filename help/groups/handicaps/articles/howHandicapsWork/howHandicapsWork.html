@@ -443,7 +443,7 @@
         </div>
 
         <p>
-            Handicaps can be very complicated, but fortunately Squabbit makes this easy for you. For the most part you don&rsquo;t have to worry about handicaps at all &mdash; Squabbit will automatically keep track of your handicap after every round you post and has default settings for all the different games and formats.
+            Handicaps can be very complicated, but fortunately Squabbit makes this easy for you. For the most part you don&rsquo;t have to worry about handicaps at all. Squabbit will automatically keep track of your handicap after every round you post and has default settings for all the different games and formats.
         </p>
         <p>
             However if you do want to adjust the handicap settings, Squabbit has an extremely flexible handicap system that can cater to almost every use case. Read on to find out how you can tailor the app to suit your needs.
@@ -543,6 +543,70 @@
 
         <img class="article-img" src="images/image6.png" alt="Scorecard handicap toggle" style="max-width: 480px;">
 
+        <h3>How each score is adjusted</h3>
+        <p>
+            Before a round counts towards your handicap, every hole score is capped at <strong>net double bogey</strong>: the hole&rsquo;s par, plus 2, plus any handicap strokes you receive on that hole. This stops one blow-up hole from inflating your handicap.
+        </p>
+        <p>
+            The strokes for this cap are handed out using your <strong>course handicap</strong> for the tees you played (your handicap &times; slope &divide; 113 + rating &minus; par), not your raw handicap. On a tougher course your course handicap is higher than your handicap, so the hardest holes can earn a second stroke and a bad hole there is no longer trimmed too much. On a 9 hole round, half your handicap is used with the 9 hole rating and par.
+        </p>
+        <div class="example-block">
+            <div class="team-label">Example</div>
+            <div class="player-row">
+                <span class="player-name">Handicap</span>
+                <span class="player-hcp">18.0</span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Tees played (rating / slope / par)</span>
+                <span class="player-hcp">74.0 / 132 / 72</span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Course handicap</span>
+                <span class="player-hcp">23 <span class="calc">(18 &times; 132 &divide; 113 + 2)</span></span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Strokes on the 5 hardest holes</span>
+                <span class="player-hcp">2 each</span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Max score counted on the hardest par 4</span>
+                <span class="player-hcp">8 <span class="calc">(4 + 2 + 2)</span></span>
+            </div>
+        </div>
+        <p>
+            Using the raw handicap of 18 would have given only one stroke on that hole, so a score of 8 would have been cut down to 7.
+        </p>
+
+        <h3>Soft cap and hard cap</h3>
+        <p>
+            To stop your handicap from shooting up too quickly after a run of bad rounds, the Squabbit Handicap limits how far it can rise above your <strong>low</strong>: the lowest your handicap has been in the 365 days before your most recent round.
+        </p>
+        <ul>
+            <li><strong>Soft cap:</strong> if your calculated handicap is more than 3.0 above your low, the amount over 3.0 is cut in half.</li>
+            <li><strong>Hard cap:</strong> your handicap can never be more than 5.0 above your low.</li>
+        </ul>
+        <p>
+            The caps only limit how far your handicap goes up. It can always come down as normal. They only kick in once you have at least 20 scores on record, since your low isn&rsquo;t reliable before then.
+        </p>
+        <div class="example-block">
+            <div class="team-label">Example: low of 10.0</div>
+            <div class="player-row">
+                <span class="player-name">Calculated 12.5</span>
+                <span class="player-hcp">12.5 <span class="calc">(within 3.0, no cap)</span></span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Calculated 15.0</span>
+                <span class="player-hcp">14.0 <span class="calc">(soft cap: 13.0 + 2.0 &divide; 2)</span></span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Calculated 18.0</span>
+                <span class="player-hcp">15.0 <span class="calc">(hard cap: 10.0 + 5.0)</span></span>
+            </div>
+        </div>
+        <p>
+            When a cap is applied, the handicap breakdown shows a <strong>Soft cap applied</strong> or <strong>Hard cap applied</strong> tag next to your handicap, plus a section at the bottom that walks through the numbers: your calculated handicap, your low, how far the calculated handicap rose above it, and the final handicap after the cap.
+        </p>
+
         <h2>Manual handicap</h2>
         <p>
             The third option is manually inputting your handicap. This lets you choose whatever handicap you want and your handicap will not change as rounds are posted. You can also edit your handicap whenever you want.
@@ -572,6 +636,17 @@
         <h2>League Events</h2>
         <p>
             If League Events is selected, then each player&rsquo;s handicap will be automatically calculated using a standard handicap formula but only using rounds they have completed in the league. If you have completed multiple seasons in your league, you can choose which seasons you want to include. After a player completes a round in a league event, their league handicap will automatically be updated and the updated handicap will be used in the next event.
+        </p>
+
+        <h3>Handicap Formula</h3>
+        <p>
+            When you use League Events, you can also choose the formula used to turn those rounds into a handicap.
+        </p>
+        <p>
+            <strong>Standard formula:</strong> Uses a standard lookup table to decide how many of each player&rsquo;s best rounds count, based on how many rounds they have. This works the same way as the Squabbit Handicap, including the <a href="#handicap-index">soft cap and hard cap</a> once a player has 20 or more league scores.
+        </p>
+        <p>
+            <strong>Best of recent:</strong> You pick the best X rounds from the latest Y rounds. The soft cap and hard cap are not applied with this formula.
         </p>
 
         <h3>9 Hole Rounds</h3>
@@ -650,7 +725,42 @@
         <img class="article-img" src="images/image10.png" alt="Course handicap formula options" style="max-width: 260px;">
 
         <p>
-            Different countries have different course handicap formulas. This lets you choose which formula you want to use. You can also elect to use Peoria here which is a special handicap formula where you choose which holes you want to use to calculate each player&rsquo;s handicap.
+            Different countries have different course handicap formulas. This lets you choose which formula you want to use. You can also elect to use <strong>Peoria</strong> or <strong>Shin Peoria (New Peoria)</strong> here. These are special handicap formulas where you choose secret holes that are used to work out each player&rsquo;s handicap from the round they just played, so players don&rsquo;t need an existing handicap.
+        </p>
+
+        <h3>Peoria</h3>
+        <p>
+            You choose 6 secret holes (or 3 if you&rsquo;re playing nine holes). Once a player has finished their round, their handicap is worked out as:
+        </p>
+        <p><code>(total score on the secret holes &times; 3 &minus; course par) &times; 80%</code></p>
+
+        <h3>Shin Peoria (New Peoria)</h3>
+        <p>
+            Shin Peoria is the handicap system used by most clubs and societies in Japan. You choose 12 secret holes (or 6 if you&rsquo;re playing nine holes), usually adding up to par 48. The hole picker shows how many holes to pick and how many you&rsquo;ve selected. Once a player has finished their round:
+        </p>
+        <ul>
+            <li>Each score on a secret hole is capped at double par (for example, a 9 on a par 4 counts as 8).</li>
+            <li>The capped total is multiplied up to the full round. The multiplier is the number of holes played divided by the number of secret holes, which is 1.5 with the standard 12 of 18 (or 6 of 9). If you pick a different number of holes, the multiplier adjusts to match.</li>
+            <li>The course par is subtracted and the result is multiplied by 80%.</li>
+        </ul>
+        <p><code>(capped total on the secret holes &times; holes played &divide; secret holes &minus; course par) &times; 80%</code></p>
+        <div class="example-block">
+            <div class="team-label">Example: 18 holes, par 72, 12 secret holes</div>
+            <div class="player-row">
+                <span class="player-name">Scores on the secret holes</span>
+                <span class="player-hcp">59 <span class="calc">(includes a 9 on a par 4)</span></span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Capped total</span>
+                <span class="player-hcp">58 <span class="calc">(the 9 counts as 8)</span></span>
+            </div>
+            <div class="player-row">
+                <span class="player-name">Handicap</span>
+                <span class="player-hcp">12.0 <span class="calc">((58 &times; 1.5 &minus; 72) &times; 80%)</span></span>
+            </div>
+        </div>
+        <p>
+            With both Peoria formulas, a player&rsquo;s handicap can&rsquo;t be calculated until their round is complete. Players can see how the handicap was worked out, but the secret hole numbers are only shown to admins, who also see a hole by hole breakdown (including any scores capped at double par). In a tournament, the format&rsquo;s maximum handicap (often 36 for Shin Peoria) still applies on top.
         </p>
 
         <h2>Handicap Usage</h2>
@@ -723,6 +833,21 @@
         <p>
             This allows you to only take a certain percentage of each player&rsquo;s handicap. For example if you want to only use 80% of each player&rsquo;s handicap in the final round of a tournament. Or if you&rsquo;re playing a team game like Scramble where the team handicap is calculated using the sum of each player&rsquo;s handicap, you can choose which percentage of each player&rsquo;s handicap is used in the team total handicap.
         </p>
+
+        <h2>Max Strokes Per Hole</h2>
+        <p>
+            This lets you limit the handicap strokes a player can receive on a hole based on its par. For each of par 3, par 4 and par 5 you can choose <strong>No limit</strong>, 0, 1, 2 or 3 strokes. For example, setting par 3s to 1 means no player gets more than one stroke on a par 3, even if their handicap would normally give them two.
+        </p>
+        <img class="article-img" src="images/maxStrokesPerHole.webp" alt="The Max strokes per hole sheet with a limit of 1 stroke on par 3s and no limit on par 4s and 5s" style="max-width: min(360px, 100%);">
+        <p>
+            Strokes over the limit are dropped, not moved to another hole, so a player with a cap may receive fewer strokes in total than their playing handicap. Setting a par to 0 plays those holes off gross scores. The limit only applies to strokes a player receives; a plus handicapper giving strokes back is not affected. It applies everywhere net scores are used, including leaderboards, scorecards, printed scorecards and skins.
+        </p>
+        <p>
+            This setting only appears when net scores are turned on.
+        </p>
+        <div class="note-box">
+            <strong>Replaces &ldquo;Gross scores on par 3&rdquo;:</strong> Max strokes per hole replaces the old Gross scores on par 3 switch. Any format or game that had that switch turned on now shows a par 3 limit of 0, which works exactly the same way.
+        </div>
 
             </div>
         </details>

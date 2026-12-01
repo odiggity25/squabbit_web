@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VK78NGGL18"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VK78NGGL18');
+</script>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Player Lists - Squabbit Help</title>
+    <meta name="description" content="Save the people you add most often as a list in Squabbit, then add the whole group (or just a few of them) to any tournament, league or club in a couple of taps.">
+    <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/tournament/articles/savedPlayerLists/savedPlayerLists.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/tournament/articles/savedPlayerLists/savedPlayerLists.html" />
+    <meta property="og:title" content="Saved Player Lists - Squabbit Help" />
+    <meta property="og:description" content="Save the people you add most often as a list in Squabbit, then add the whole group (or just a few of them) to any tournament, league or club in a couple of taps." />
+    <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Saved Player Lists - Squabbit Help" />
+    <meta name="twitter:description" content="Save the people you add most often as a list in Squabbit, then add the whole group (or just a few of them) to any tournament, league or club in a couple of taps." />
+    <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/nav.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fafbfa;
+            color: #1a1a1a;
+        }
+        .back-link-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 90px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #329543;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #28a745; text-decoration: none; }
+        .article-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .article-card {
+            background: #fff;
+            border: 1px solid #e8ede9;
+            border-radius: 18px;
+            padding: 48px 56px 56px;
+            box-shadow: 0 8px 28px rgba(50, 149, 67, .04);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .article-header .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #329543, #28a745);
+            color: #fff;
+            font-weight: 700;
+            font-size: .78rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -.02em;
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .article-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -.01em;
+            margin: 40px 0 14px;
+            padding-top: 8px;
+            position: relative;
+        }
+        .article-card h2::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, #329543, #28a745);
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 28px 0 10px;
+        }
+        .article-card p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 14px;
+        }
+        .article-card ul, .article-card ol {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ul li, .article-card ol li { margin-bottom: 6px; }
+        .article-card a {
+            color: #329543;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card code {
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: .88em;
+            background: #f0f9f1;
+            color: #1e7a4a;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .article-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+            margin: 20px auto;
+        }
+        .nav-path {
+            display: inline-block;
+            font-size: .9rem;
+            color: #1e7a4a;
+            background: #f0f9f1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .nav-path .sep { color: #99c5a3; margin: 0 4px; }
+        .note-box {
+            background: #fffbf0;
+            border: 1px solid #f0dfa0;
+            border-left: 4px solid #e0b840;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #5a4400;
+        }
+        .note-box strong { color: #8a6d00; }
+        @media (max-width: 576px) {
+            .article-card { padding: 32px 22px 40px; border-radius: 14px; }
+            .article-header h1 { font-size: 1.8rem; }
+            .article-card h2 { font-size: 1.2rem; margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><img width="30" height="30" src="/assets/icon_transparent.png" alt="Squabbit logo">Squabbit</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/pricing.html">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/ideas.html">Ideas</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/advertise.html">Advertise</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/help.html">Help</a></li>
+            </ul>
+            <button class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" onclick="location.href='https://app.squabbitgolf.com'">
+                <span class="d-flex align-items-center">
+                    <span class="small">Try it out</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="back-link-wrap">
+    <a href="/help/groups/tournament/tournamentsGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Tournaments</a>
+</div>
+
+<div class="article-wrap">
+    <article class="article-card">
+        <div class="article-header">
+            <h1>Saved Player Lists</h1>
+        </div>
+
+        <p>If you run the same weekly game, a regular society outing or an annual member-guest, you end up adding the same people over and over. Saved player lists fix that. Save a group once, and the next time you add players it&rsquo;s sitting on the <strong>Add players</strong> screen as its own chip. Tap it, tap <strong>Select all</strong>, and the whole group is in.</p>
+
+        <img class="article-img" src="images/addPlayersSavedList.webp" alt="The Add players screen with a saved list chip selected, showing its players and a Select all button" style="max-width: min(360px, 100%);">
+
+        <p>Your lists belong to your account, not to one event, so the same list is there whether you&rsquo;re adding people to a tournament, a league or a club.</p>
+
+        <h2>Finding the Add players screen</h2>
+
+        <p>In a tournament, open the <strong>Players</strong> tab, tap the green <strong>+</strong> button, then choose <strong>Add players</strong> (or <strong>Add spectators</strong>). The same screen opens when you add people to a league or a club.</p>
+
+        <p>Across the top is a search box (<strong>Search players to add</strong>) for finding anyone on Squabbit, a green band with <strong>Create user</strong> and <strong>From spreadsheet</strong>, and under that a row of chips. Each chip shows a different set of people to pick from:</p>
+
+        <ul>
+            <li><strong>Recents</strong>: in a tournament, you plus the people you&rsquo;ve added recently. Anyone already in this event is left out.</li>
+            <li><strong>Following</strong>: everyone you follow on Squabbit.</li>
+            <li><strong>Your saved lists</strong>: one chip per list. Custom lists show a people icon and pinned tournaments show a trophy.</li>
+            <li><strong>+ Add list</strong>: always at the end of the row, for creating a new list.</li>
+        </ul>
+
+        <p>Squabbit remembers which chip you used last, so if you always pull from the same list it&rsquo;s already open next time.</p>
+
+        <div class="note-box">
+            <strong>Note:</strong> Events inside a league or club work a little differently. When you add players to a league event or a club event, you pick from the league or club roster instead, so the chips described here don&rsquo;t appear there. Saved lists are for building the roster of a standalone tournament, a league or a club.
+        </div>
+
+        <h2>Creating a saved list</h2>
+
+        <p>Tap <strong>+ Add list</strong>. A small <strong>Add a list</strong> dialog asks what kind of list you want:</p>
+
+        <ul>
+            <li><strong>Custom list</strong>: save a group of people you add often, like a weekly game.</li>
+            <li><strong>Previous tournament</strong>: keep a tournament you&rsquo;ve run handy so you can pull in its players.</li>
+        </ul>
+
+        <h3>A custom list</h3>
+
+        <ol>
+            <li>Choose <strong>Custom list</strong>. The <strong>New list</strong> page opens and asks for a <strong>List name</strong> (for example, &ldquo;Tuesday group&rdquo;).</li>
+            <li>Tap the green <strong>Add players</strong> button. This opens a player picker just like the Add players screen: search for anyone on Squabbit, pick from Recents, Following or your other lists, or use <strong>Create user</strong> for someone who isn&rsquo;t on Squabbit yet.</li>
+            <li>Tap each person you want. They collect in the tray at the bottom. Tap <strong>Add N players</strong> to bring them back to your list.</li>
+            <li>Check the list. To take someone out, tap the <strong>X</strong> next to their name.</li>
+            <li>Tap <strong>Add</strong> in the top bar to save the list.</li>
+        </ol>
+
+        <img class="article-img" src="images/newList.webp" alt="The New list page with a list name, the Add players button and the players in the list" style="max-width: min(360px, 100%);">
+
+        <p>A list needs a name and at least one player before it can be saved. If you back out of a new list without tapping <strong>Add</strong>, Squabbit asks whether to discard it.</p>
+
+        <p>Once saved, the list appears as a new chip and is selected straight away, so you can start picking from it.</p>
+
+        <h3>A previous tournament</h3>
+
+        <p>Choose <strong>Previous tournament</strong> and pick one of the tournaments you&rsquo;re an admin of. It&rsquo;s pinned as a chip named after the tournament. This is handy for an annual event: pin last year&rsquo;s tournament and pull this year&rsquo;s field straight from it.</p>
+
+        <p>A pinned tournament shows everyone in it, including spectators and anyone on the waitlist, sorted by name. Whoever you pick is added to your current event the way you opened the screen (as a player from <strong>Add players</strong>, or as a spectator from <strong>Add spectators</strong>), whatever their role was in the old tournament. Any contact details you entered for them in that tournament come across too.</p>
+
+        <p>A pinned tournament always reflects that tournament&rsquo;s current roster, so there&rsquo;s nothing to edit. If the tournament is later deleted, opening its chip shows that it&rsquo;s no longer available, and you can remove it from your lists.</p>
+
+        <img class="article-img" src="images/addAListDialog.webp" alt="The Add a list dialog with the Custom list and Previous tournament choices" style="max-width: min(360px, 100%);">
+
+        <h2>Adding people from a list</h2>
+
+        <p>Tap a list&rsquo;s chip to see everyone in it. From there you can:</p>
+
+        <ul>
+            <li><strong>Add the whole list:</strong> tap <strong>Select all</strong> at the top right of the list. The button shows how many people it will pick, for example <strong>Select all 12</strong>.</li>
+            <li><strong>Add just a few people:</strong> tap individual rows to pick them. Tap a picked row again to unpick it.</li>
+        </ul>
+
+        <p>Everyone you pick collects in the tray at the bottom of the screen, and rows stay where they are as you pick, so the list never jumps around. You can mix and match: pick a few people from one list, switch to another chip or search for someone, and keep going. When you&rsquo;re ready, tap <strong>Add N players</strong> in the tray to add everyone at once.</p>
+
+        <h2>People who are already added</h2>
+
+        <p>Saved lists and Following always show everyone, even people already in the event, so a list never looks like it&rsquo;s missing anyone. People who are already in the event are greyed out with <strong>Already added</strong> under their name, and they can&rsquo;t be picked a second time. Search results work the same way.</p>
+
+        <p><strong>Select all</strong> only counts people who can still be added. If eight of your twelve regulars are already in, it reads <strong>Select all 4</strong>, and once everyone is in, the button disappears.</p>
+
+        <h2>Reordering the chips</h2>
+
+        <p>Put the chips you use most at the front. Tap a chip to select it, and a drag handle appears on it. Drag the chip left or right to where you want it.</p>
+
+        <p>Recents and Following can be moved too, so if a saved list is what you reach for every week, drag it in front of them. The <strong>+ Add list</strong> chip always stays at the end. Your order is saved to your account and used every time you open the screen.</p>
+
+        <h2>Editing or removing a list</h2>
+
+        <p>Select the list&rsquo;s chip, then tap the <strong>&#8942;</strong> menu at the top right of the list:</p>
+
+        <ul>
+            <li><strong>Edit list</strong> (custom lists only) opens the <strong>Edit list</strong> page, where you can rename the list, add people with <strong>Add players</strong>, or take people out with the <strong>X</strong>. Your changes save when you go back.</li>
+            <li><strong>Remove list</strong> takes the chip off the screen after you confirm. The Edit list page also has a <strong>Remove list</strong> button at the bottom.</li>
+        </ul>
+
+        <p>Removing a list only removes the list itself. Nobody is removed from Squabbit or from any event.</p>
+
+        <div class="note-box">
+            <strong>Tip:</strong> Saved lists are private to you. Other admins of the same tournament won&rsquo;t see your lists, and they can keep their own.
+        </div>
+
+        <p>For other ways to get people into your event, like invite links, QR codes and adding players by email, see <a href="/help/groups/tournament/articles/invitingPlayersToYourTournamentArticle.html">Inviting Players to Your Tournament</a>.</p>
+
+    </article>
+</div>
+<div style="margin-bottom: 120px;"></div>
+<footer class="bg-black text-center py-5">
+    <div class="container px-5" style="height:100px">
+        <div class="text-white-50 small">
+            <div class="mb-2">&copy; Squabbit 2026. All Rights Reserved.</div>
+            <a href="/privacyPolicy.html">Privacy</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/supportSquabbit.html">Support Squabbit</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

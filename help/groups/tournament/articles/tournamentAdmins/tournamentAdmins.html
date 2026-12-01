@@ -12,17 +12,17 @@
     <meta content="text/html; charset=UTF-8" http-equiv="content-type">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiple Tournament Admins - Squabbit Help</title>
-    <meta name="description" content="Add extra admins to help run your golf tournament in Squabbit with the Multiple Admins Tournament Pro feature.">
+    <title>Roles and Permissions - Squabbit Help</title>
+    <meta name="description" content="Give helpers exactly the access they need in your Squabbit club, league, or tournament with roles: use the presets or build custom roles from individual permissions.">
     <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/tournament/articles/tournamentAdmins/tournamentAdmins.html" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/tournament/articles/tournamentAdmins/tournamentAdmins.html" />
-    <meta property="og:title" content="Multiple Tournament Admins - Squabbit Help" />
-    <meta property="og:description" content="Add extra admins to help run your golf tournament in Squabbit with the Multiple Admins Tournament Pro feature." />
+    <meta property="og:title" content="Roles and Permissions - Squabbit Help" />
+    <meta property="og:description" content="Give helpers exactly the access they need in your Squabbit club, league, or tournament with roles: use the presets or build custom roles from individual permissions." />
     <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Multiple Tournament Admins - Squabbit Help" />
-    <meta name="twitter:description" content="Add extra admins to help run your golf tournament in Squabbit with the Multiple Admins Tournament Pro feature." />
+    <meta name="twitter:title" content="Roles and Permissions - Squabbit Help" />
+    <meta name="twitter:description" content="Give helpers exactly the access they need in your Squabbit club, league, or tournament with roles: use the presets or build custom roles from individual permissions." />
     <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -170,6 +170,53 @@
             color: #5a4400;
         }
         .note-box strong { color: #8a6d00; }
+        .csv-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            font-size: .92rem;
+            border: 1px solid #e8ede9;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .csv-table th, .csv-table td {
+            border-bottom: 1px solid #eef2ee;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .csv-table tbody tr:last-child td { border-bottom: none; }
+        .csv-table th {
+            background: #f0f9f1;
+            font-weight: 700;
+            color: #1e7a4a;
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .csv-table td.req {
+            color: #1e7a4a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .csv-table td.opt {
+            color: #999;
+            white-space: nowrap;
+        }
+        .scroll-img {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+        .scroll-img img {
+            display: block;
+            max-width: none;
+            height: 240px;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+        }
         @media (max-width: 576px) {
             .article-card { padding: 32px 22px 40px; border-radius: 14px; }
             .article-header h1 { font-size: 1.8rem; }
@@ -203,6 +250,7 @@
     </div>
 </nav>
 
+
 <div class="back-link-wrap">
     <a href="/help/groups/tournament/tournamentsGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Tournaments</a>
 </div>
@@ -210,44 +258,144 @@
 <div class="article-wrap">
     <article class="article-card">
         <div class="article-header">
-            <span class="badge-pill">Tournament Pro</span>
-            <h1>Multiple Tournament Admins</h1>
+            <span class="badge-pill">Tournament, League &amp; Club Pro</span>
+            <h1>Roles and Permissions</h1>
         </div>
 
-        <p>Multiple Admins is a <a href="/tournamentPro.html">Tournament Pro</a> feature that lets you share the work of running your tournament by giving other members admin access. Instead of everything landing on one person, you can spread the responsibility across a small team, so a big event doesn&rsquo;t depend on any single organizer being available.</p>
+        <p>Roles let you share the work of running a club, league, or tournament without handing everyone the keys to everything. Instead of making a helper a full admin, you give them a role that covers just the parts they look after: the treasurer gets the finances, the pro shop gets scoring, the membership secretary gets applications. Roles work the same way in clubs, leagues, and tournaments.</p>
+
+        <img class="article-img" src="images/roleSheet.webp" alt="A player's role sheet with Event Staff selected and expanded to show its permissions, plus Admin, Finance Manager and No role" style="max-width: min(360px, 100%);">
+
+        <h2>How roles work</h2>
+
+        <p>A role is a named set of permissions. Each member can hold one role at a time, and what they can see and do in the group comes straight from that role. If you change a role&rsquo;s permissions, everyone who holds it gets the change right away.</p>
+
+        <ul>
+            <li><strong>Owner</strong>: the person who created the group (or was handed it). The owner always has full access, including deleting the group, and can&rsquo;t be given a role.</li>
+            <li><strong>Admin</strong>: a role with every permission. It is <em>Full access to everything</em> in the club, league, or tournament.</li>
+            <li><strong>Staff roles</strong>: roles with only some permissions, such as Finance Manager or Event Staff. Use the ready-made ones or build your own.</li>
+            <li><strong>No role</strong>: a regular member or player with no admin access.</li>
+        </ul>
+
+        <p>Someone with a limited role only sees the tools their role covers. For example, a member with just the finance permissions sees the Finance settings but not the event or branding settings.</p>
+
+        <h2>The ready-made roles</h2>
+
+        <p>Every group comes with a starting set of roles. They are ordinary roles, so you can rename them, change their permissions, or delete the ones you don&rsquo;t need.</p>
+
+        <table class="csv-table">
+            <thead>
+                <tr><th>Role</th><th>What it&rsquo;s for</th><th>Included in</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Admin</strong></td><td>Full access to everything</td><td>Clubs, leagues, tournaments</td></tr>
+                <tr><td><strong>Membership Manager</strong></td><td>Members, plans, and applications</td><td>Clubs</td></tr>
+                <tr><td><strong>Finance Manager</strong></td><td>Dues, billing, and payouts (billing and payouts in leagues and tournaments)</td><td>Clubs, leagues, tournaments</td></tr>
+                <tr><td><strong>Event Manager</strong></td><td>Events, scoring, and operations</td><td>Clubs, leagues</td></tr>
+                <tr><td><strong>Event Staff</strong></td><td>Day-of event support: entering scores and sending announcements</td><td>Clubs, leagues, tournaments</td></tr>
+            </tbody>
+        </table>
+
+        <h2>What each permission allows</h2>
+
+        <p>Permissions are grouped into areas. Some only exist where they make sense: membership permissions are club-only, and <strong>Manage events</strong> is for clubs and leagues (which contain events).</p>
+
+        <table class="csv-table">
+            <thead>
+                <tr><th>Permission</th><th>What it allows</th></tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="2"><strong>Members</strong></td></tr>
+                <tr><td>View members</td><td>See the member directory and profiles.</td></tr>
+                <tr><td>Manage members</td><td>Add, remove, and invite members.</td></tr>
+                <tr><td>Edit member details</td><td>Edit fields, handicap, and tier.</td></tr>
+                <tr><td>Manage member groups</td><td>Create and assign member groups. Clubs only.</td></tr>
+                <tr><td colspan="2"><strong>Memberships &amp; dues</strong> (clubs only)</td></tr>
+                <tr><td>View memberships</td><td>See plans, status, and submissions.</td></tr>
+                <tr><td>Manage tiers</td><td>Create and edit membership tiers.</td></tr>
+                <tr><td>Manage dues &amp; billing</td><td>Mark paid, comp, and enroll members.</td></tr>
+                <tr><td>Review applications</td><td>Approve or decline applicants.</td></tr>
+                <tr><td colspan="2"><strong>Events</strong></td></tr>
+                <tr><td>Manage events</td><td>Create and edit events. Clubs and leagues only.</td></tr>
+                <tr><td>Enter scores</td><td>Enter and edit player scores at events.</td></tr>
+                <tr><td>View live locations</td><td>See players&rsquo; live positions on the course map during a round.</td></tr>
+                <tr><td colspan="2"><strong>Finance</strong></td></tr>
+                <tr><td>View finance</td><td>See earnings and transactions.</td></tr>
+                <tr><td>Manage payouts</td><td>Connect Stripe and manage payouts.</td></tr>
+                <tr><td colspan="2"><strong>Communications</strong></td></tr>
+                <tr><td>Send communications</td><td>Send in-app announcements to members.</td></tr>
+                <tr><td>Send emails and texts</td><td>Message members by email and text.</td></tr>
+                <tr><td colspan="2"><strong>Admin</strong></td></tr>
+                <tr><td>View admin feed</td><td>See the admin-only activity feed and chat.</td></tr>
+                <tr><td>Manage sponsors</td><td>Add and edit sponsors.</td></tr>
+                <tr><td>Manage settings</td><td>Edit profile, branding, and gallery.</td></tr>
+                <tr><td>Manage roles</td><td>Create staff roles and assign them to members.</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Assigning a role</h2>
+
+        <p>Open your roster and tap the <strong>Role</strong> column beside the member&rsquo;s name. A member with no role shows a pencil there. In a club you can also tap the member&rsquo;s name and choose <strong>Role</strong>. This opens the member&rsquo;s role sheet, where you can:</p>
+
+        <ul>
+            <li><strong>Tap a role</strong> to give it to the member. Their current role is highlighted with a check.</li>
+            <li><strong>Tap the arrow</strong> on a role to expand it and see exactly which permissions it grants.</li>
+            <li><strong>Tap No role</strong> to take away their admin or staff access.</li>
+        </ul>
+
+        <p>You need the <strong>Manage roles</strong> permission to assign roles, and you can only hand out roles whose permissions you hold yourself, so nobody can give out more access than they have.</p>
+
+        <h3>The quick way to add a full admin</h3>
+
+        <p>In a tournament or league you can still make someone a full admin from their details: tap the member on your roster, open <strong>Role</strong>, and choose <strong>Admin</strong>. The same picker also has Player and Spectator. Choosing Player takes their admin access away again.</p>
 
         <img class="article-img" src="images/rolePicker.webp" alt="A member's role dialog showing Owner, Admin, Player, and Spectator options, with Admin described as Manages players, events, and scores" style="max-width: 460px;">
 
-        <h2>What admins can do</h2>
+        <h3>Roles in events</h3>
 
-        <p>Once a member is an admin, they can help run the tournament right alongside you. Admins have access to the tools that keep an event moving, including:</p>
+        <p>A role in a club also applies to that club&rsquo;s leagues and events, and a role in a league applies to that league&rsquo;s events. So a club&rsquo;s Event Staff can enter scores at every club event without being added to each one. On an event&rsquo;s roster, these members show the role they hold in the club or league, and tapping it opens the club or league role sheet, because that is where their access lives.</p>
+
+        <h2>Creating and editing roles</h2>
+
+        <p>From any member&rsquo;s role sheet, tap <strong>Add role</strong> at the bottom to create a new one, or tap the pencil on a role to edit it. On the role page you can set:</p>
 
         <ul>
-            <li>Creating and editing tournament rounds and the schedule</li>
-            <li>Entering and adjusting scores</li>
-            <li>Managing players and the roster</li>
-            <li>Changing the tournament&rsquo;s settings</li>
+            <li><strong>Name</strong> and <strong>Description</strong>: what members and admins see in the role list (for example <code>Treasurer</code> or <code>Starter</code>).</li>
+            <li><strong>Icon</strong>: tap the icon beside the name to pick a different one.</li>
+            <li><strong>Permissions</strong>: switch on what this role can view and manage. Each area has <strong>Select all</strong> to turn on the whole area at once.</li>
         </ul>
 
-        <p>In short, an admin can handle the day to day tasks that would otherwise fall to you, so the tournament doesn&rsquo;t rely on any one person being on hand.</p>
+        <p>When creating a role, tap <strong>Add</strong> to save it. Changes to an existing role save automatically when you go back.</p>
 
-        <h2>How to add an admin</h2>
+        <img class="article-img" src="images/editRole.webp" alt="The Edit role page for Finance Manager with its icon, name, description and permission checkboxes grouped by area" style="max-width: min(360px, 100%);">
 
-        <p>Adding an admin only takes a moment. Open your tournament, go to the players or roster list, then tap the member you&rsquo;d like to promote. From there, open their role options and choose <strong>Admin</strong>, and they&rsquo;ll immediately gain admin access. The same picker also has Owner, Player, and Spectator roles.</p>
+        <h3>Deleting a role</h3>
 
-        <p>The member doesn&rsquo;t need to do anything on their end. The next time they open the tournament, they&rsquo;ll see the admin tools available to them.</p>
+        <p>Open the role and tap <strong>Delete role</strong> at the bottom. Squabbit tells you how many members have the role, since they lose its access when it is deleted.</p>
+
+        <p>Any role can be deleted, including <strong>Admin</strong>. The owner always keeps full access through ownership, so deleting Admin simply means nobody else in the group has full access. That suits a club that wants every helper on a limited staff role.</p>
+
+        <h2>Transferring ownership</h2>
+
+        <p>The owner can hand the group to someone else. Open the club, league, or tournament&rsquo;s settings and tap <strong>Transfer ownership</strong> (it sits under the <strong>Utility</strong> tab; you can also find it from the three-dot menu on the group&rsquo;s card). Confirm, search for the new owner, then confirm again. If they aren&rsquo;t already in the group, they are added.</p>
+
+        <p>The new owner gets full control, including deleting the group, and the owner can&rsquo;t hold a role. If you still want to help run things afterwards, the new owner can give you a role.</p>
 
         <div class="note-box">
-            <strong>Tip:</strong> You can change or remove a member&rsquo;s admin role at any time. If someone steps away from helping out, just open their profile again and switch the role back.
+            <strong>Tip:</strong> Ownership is the one thing roles can&rsquo;t share. When you open the owner&rsquo;s role sheet, it simply shows <strong>Owner</strong> with full access instead of a list of roles.
         </div>
 
-        <h2>Why it helps</h2>
+        <h2>Unlocking roles</h2>
 
-        <p>A large charity or corporate event is a lot for one organizer to run alone, with players to check in, scores to enter and last-minute changes to sort out on the day. Multiple Admins lets you split that work across a committee, so no single person is stuck doing everything at once. Each admin can pitch in with the parts they&rsquo;re best placed to handle, and the tournament keeps running smoothly whether or not any one person is free.</p>
+        <p>Viewing roles, using the ready-made ones as they come, and removing someone&rsquo;s role are free. Assigning a role, creating a role, and editing a role are part of Pro for that group:</p>
 
-        <h2>Unlocking Multiple Admins</h2>
+        <ul>
+            <li><a href="/clubPro.html">Club Pro</a> for clubs</li>
+            <li><a href="/leaguePro.html">League Pro</a> for leagues</li>
+            <li><a href="/tournamentPro.html">Tournament Pro</a> for tournaments</li>
+        </ul>
 
-        <p>Multiple Admins is part of <a href="/tournamentPro.html">Tournament Pro</a>. Tournament Pro can be bought as a yearly subscription or as a one-time unlock for a single event, so you can pick whichever suits how often you run tournaments.</p>
+        <p>Until the group is unlocked, a PRO badge shows at the top of the role sheet. Admins you added before roles arrived keep their access, so nothing changes for a group that already has co-admins.</p>
 
     </article>
 </div>
