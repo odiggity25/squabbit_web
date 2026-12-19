@@ -1,5 +1,5 @@
 {
-  "lastSyncedSha": "943a0697c",
-  "lastSyncedDate": "2026-12-01",
-  "lastSyncedNote": "Release 26.11.30 (261130): Tournaments card: game day checklist, waivers/documents at registration (PRO), Calcutta and pari-mutuel pools with a live auction room (PRO), roles for helpers (PRO). Leagues card: month event calendar, roles and staff permissions (PRO), waivers/documents (PRO). Clubs card: membership waitlist with application review, staff roles (PRO), priority registration (PRO), month event calendar, waivers/documents (PRO)."
+  "lastSyncedSha": "ab3ba364d",
+  "lastSyncedDate": "2026-12-19",
+  "lastSyncedNote": "Release 26.12.18 (261218): Leagues card: season builder with set days, play windows or any time (replaces schedule generator), knockout brackets, bulk event actions. Casual Rounds card: 3D flyovers and green slopes (PRO), AI caddie (PRO), smarter hole map (PRO), strokes gained and AI practice plan (PRO). Tournaments card: charged by item with paid and owed."
 }
