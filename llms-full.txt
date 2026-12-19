@@ -198,7 +198,7 @@ Three ways to bring tournament events into a league:
 
 ### The League Season Wizard (Bulk Event Creation)
 
-When your league plays the same event on a regular cadence (every week, every other week, monthly), the **League Season Wizard** builds the whole run of events at once instead of making each one by hand. Reach it from the events tab's green **+** → **Create multiple events**. Building a season this way is a **League Pro** feature. The wizard walks through three steps:
+When your league plays the same event on a regular cadence (every week, every other week, monthly), the **League Season Wizard** builds the whole run of events at once instead of making each one by hand. Reach it from the events tab's green **+** → **Create multiple events**. The season builder is free for every league; only creating the events as drafts needs **League Pro**. The wizard walks through three steps:
 
 **1. Template.** Choose the event whose full setup every generated event copies (course, formats, games, side games, purses, fees, tee rules). You can **set up a template from scratch** (opens a blank draft event in template mode to configure) or **copy an existing event** as the template. The template needs at least one course and one format before you can continue. Tap **Edit template** to open the full event editor.
 
@@ -213,7 +213,7 @@ A live schedule preview fills in with the proposed events and their dates, numbe
 
 **3. Schedule (optional).** A **Add players and schedule tee times** toggle. Leave it off to create bare events (just dates, no rounds set up). Turn it on to also set a **tee-off time**, **tee interval** (minutes between tee times), how many **players per tee time**, the **grouping** method (how players are assigned to groups), and, for match-play formats, whether to **generate matches** with a chosen pairing method. You can also pre-create a number of empty **tee times per event** for later manual assignment.
 
-When you finish, the button reads **Create {number} events** (or **Create and schedule {number} events** if you set up tee times). Every generated event is created as a **draft** (hidden from members until you publish it, see the Events tab below), linked to the league. If tee times or matches are being built, a progress readout shows which event it's on, and a summary reports how many scheduled successfully.
+When you finish, the button reads **Create {number} events** (or **Create and schedule {number} events** if you set up tee times). You choose whether the generated events start as **Upcoming** (members see them right away) or as **drafts** (hidden from members until you publish them, a **League Pro** feature, see the Events tab below). Every event is linked to the league. If tee times or matches are being built, a progress readout shows which event it's on, and a summary reports how many scheduled successfully.
 
 ### The Admin Events Tab (Draft Events, Publishing, and Bulk Actions)
 
@@ -226,7 +226,7 @@ Leagues and clubs have an admin **Events** tab (in the group settings) for manag
 
 **Publishing a draft.** Tap **Publish** on the draft (or in the overflow menu). A sheet lets you choose **Notify members now** (posts a "new event" card to the league chat right away), **Schedule the announcement** (pick a date/time for the announcement to fire later), or **Publish silently** (no announcement). You can also **schedule a draft to go live automatically** at a future time so it publishes itself.
 
-**Bulk actions.** Tap **Select** to enter selection mode, tick the events you want (there's a **Select all / none**), then apply an action to all of them at once: **Publish**, **Mark completed**, **Move to draft** (hide a published event's rounds again), **Cancel**, **Restore**, **Delete**, or schedule a go-live / announcement. The selection stays active so you can chain actions. Draft events, scheduled go-live, scheduled announcements, and bulk actions are **League Pro** features.
+**Bulk actions.** Tap **Select** to enter selection mode, tick the events you want (there's a **Select all / none**), then apply an action to all of them at once: **Publish**, **Mark completed**, **Move to draft** (hide a published event's rounds again), **Cancel**, **Restore**, **Delete**, or schedule a go-live / announcement. The selection stays active so you can chain actions. Bulk actions are free for every league and club. Draft events, scheduled go-live and scheduled announcements are **League Pro** features.
 
 **Cancelling vs deleting.** Cancelling keeps the event on the schedule (marked cancelled and restorable) rather than removing it; if the event had already been published, you're asked whether to notify members of the cancellation. Deleting removes the event.
 
@@ -4985,13 +4985,13 @@ Tournament Pro is **tournament-only**: it applies to one tournament at a time. I
 
 **League Pro** is the top tier. One subscription unlocks the full season toolkit across **every league you run**, and it **includes everything in Tournament Pro** (and Player Pro) as well. On top of the tournament and player perks, League Pro unlocks these league-organizer tools:
 
-- **Schedule builder**: build a whole season of events in one go (the League Season Wizard, described in the setup guide)
 - **Draft events**: build events privately, then publish them when they're ready (draft-event rounds stay hidden from members until you publish)
 - **Scheduled announcements**: announce new events to members on your own schedule, and schedule a draft to go live automatically at a future time
-- **Bulk actions**: publish, complete, cancel, restore, move, or delete many events at once
 - **League stats**: season-long analytics with trends, records, and per-hole history
 - **League sponsors**: showcase sponsors on your league leaderboard and printed materials
 - **Multiple admins and staff roles**: add extra admins, or create and assign limited staff roles, to help run the league
+
+The season builder and bulk event actions used to be League Pro features; they are now free for every league.
 
 League Pro is **subscription only, there is no per-event or per-league one-time unlock** (a league is ongoing). The subscription is **account-wide**: one purchase covers every league you administer. It's shared per league too, once any league admin subscribes, everyone using that league gets the League Pro features.
 
