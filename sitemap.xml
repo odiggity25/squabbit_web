@@ -41,6 +41,16 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.squabbitgolf.com/blog/entries/leagueSeasons/leagueSeasons.html</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://www.squabbitgolf.com/blog/entries/holeFlyoversAndCaddie/holeFlyoversAndCaddie.html</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://www.squabbitgolf.com/blog/entries/runYourClub/runYourClub.html</loc>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VK78NGGL18"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VK78NGGL18');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hole maps, 3D flyovers and the caddie - Squabbit Help</title>
+    <meta name="description" content="Use the Squabbit hole map to fly over holes in 3D, read green slopes and get a club and aim from the caddie. See what is free and what needs Player Pro.">
+    <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/courses/articles/holeMapAndCaddie/holeMapAndCaddie.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/courses/articles/holeMapAndCaddie/holeMapAndCaddie.html" />
+    <meta property="og:title" content="Hole maps, 3D flyovers and the caddie - Squabbit Help" />
+    <meta property="og:description" content="Use the Squabbit hole map to fly over holes in 3D, read green slopes and get a club and aim from the caddie. See what is free and what needs Player Pro." />
+    <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hole maps, 3D flyovers and the caddie - Squabbit Help" />
+    <meta name="twitter:description" content="Use the Squabbit hole map to fly over holes in 3D, read green slopes and get a club and aim from the caddie. See what is free and what needs Player Pro." />
+    <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/nav.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fafbfa;
+            color: #1a1a1a;
+        }
+        .back-link-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 90px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #329543;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #28a745; text-decoration: none; }
+        .article-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .article-card {
+            background: #fff;
+            border: 1px solid #e8ede9;
+            border-radius: 18px;
+            padding: 48px 56px 56px;
+            box-shadow: 0 8px 28px rgba(50, 149, 67, .04);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .article-header .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #329543, #28a745);
+            color: #fff;
+            font-weight: 700;
+            font-size: .78rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -.02em;
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .article-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -.01em;
+            margin: 40px 0 14px;
+            padding-top: 8px;
+            position: relative;
+        }
+        .article-card h2::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, #329543, #28a745);
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 28px 0 10px;
+        }
+        .article-card p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 14px;
+        }
+        .article-card ul {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ul li { margin-bottom: 6px; }
+        .article-card a {
+            color: #329543;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card code {
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: .88em;
+            background: #f0f9f1;
+            color: #1e7a4a;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .article-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+            margin: 20px auto;
+        }
+        .nav-path {
+            display: inline-block;
+            font-size: .9rem;
+            color: #1e7a4a;
+            background: #f0f9f1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .nav-path .sep { color: #99c5a3; margin: 0 4px; }
+        .note-box {
+            background: #fffbf0;
+            border: 1px solid #f0dfa0;
+            border-left: 4px solid #e0b840;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #5a4400;
+        }
+        .note-box strong { color: #8a6d00; }
+        @media (max-width: 576px) {
+            .article-card { padding: 32px 22px 40px; border-radius: 14px; }
+            .article-header h1 { font-size: 1.8rem; }
+            .article-card h2 { font-size: 1.2rem; margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><img width="30" height="30" src="/assets/icon_transparent.png" alt="Squabbit logo">Squabbit</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/pricing.html">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/ideas.html">Ideas</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/advertise.html">Advertise</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/help.html">Help</a></li>
+            </ul>
+            <button class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" onclick="location.href='https://app.squabbitgolf.com'">
+                <span class="d-flex align-items-center">
+                    <span class="small">Try it out</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="back-link-wrap">
+    <a href="/help/groups/courses/coursesGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Courses</a>
+</div>
+
+<div class="article-wrap">
+    <article class="article-card">
+        <div class="article-header">
+            <span class="badge-pill">Courses</span>
+            <h1>Hole maps, 3D flyovers and the caddie</h1>
+        </div>
+        <p>The hole map in Squabbit does more than show distances to the green. On courses with 3D data you can fly over a hole in 3D,
+        see which way each green breaks, and get a club and target for your next shot from the caddie. This article covers what each
+        one does, where to find it, and which parts need Player Pro.</p>
+
+        <div class="note-box">
+            <strong>Which courses?</strong> 3D flyovers, green slope maps and the caddie's hole reading need 3D data for the course,
+            which is available on a select (and growing) set of courses. In course search, courses with green slope maps show a small
+            green slopes icon beside the GPS icon.
+        </div>
+
+        <h2>3D hole flyovers</h2>
+        <p>On a hole that has 3D data, a 3D button shows on the right side of the hole map (its tooltip reads <strong>See this hole in 3D</strong>).
+        Tap it to open a full-screen 3D view of the hole: the real terrain with the aerial photo on top, the trees, and a slope map on the green.</p>
+        <ul>
+            <li>The flyover starts from where you're standing during a round (or from the tee) and flies down the hole to the green,
+            following the bend on a dogleg.</li>
+            <li>Use the play button and slider at the bottom to pause, replay or scrub through the flight. While it's paused you can drag
+            to look around.</li>
+            <li>Yardages float over the hole: the front and back of hazards and fairways, and the front, middle and back of the green.
+            During a round they update as you move.</li>
+            <li>The hole header at the top works like the one on the map: use the arrows, or tap the hole name to jump to any hole. When you
+            close the 3D view, the map moves to the hole you left it on.</li>
+        </ul>
+        <img class="article-img" src="images/flyover3d.webp" alt="A hole shown in 3D partway through its flyover, with yardage markers and the fairway width" style="max-width: min(420px, 100%);">
+
+        <h2>Green slope maps</h2>
+        <p>On holes whose green has a slope map, the green on the hole map is coloured as a heat map that shows how it breaks, so you can see
+        which way putts will move before you get there. Zoom in on the green to read it.</p>
+        <p>You can turn it on or off from the map aids menu (the green button on the right of the map) with the <strong>Green slopes</strong> switch.
+        It's on by default.</p>
+        <img class="article-img" src="images/greenSlopes.webp" alt="A green coloured by its slope, with front, middle and back distances" style="max-width: min(420px, 100%);">
+
+        <h2>The caddie</h2>
+        <p>During a round, the caddie picks a club and a spot to aim at for your next shot. It shows as a small dark card on the left edge of the
+        map with the club and the shot's <a href="/blog/entries/playsLike/playsLike.html">plays-like distance</a>. Turn it on or off with the
+        <strong>Caddie</strong> switch in the map aids menu.</p>
+
+        <h3>How it picks a club</h3>
+        <p>For each club in your bag, the caddie tries a range of aim points, spreads your typical miss around each one, and checks where
+        those shots would finish: fairway, rough, sand, water, trees or green. It picks the club and aim that should leave you with the
+        lowest score on the hole, and draws the plan on the map. When the next shot wouldn't go for the green, it also draws the lay-up after it.</p>
+        <p>It uses your own numbers, so set up your bag: tap the club on the open caddie card to open your <strong>Bag</strong>. There you can set
+        each club's carry distance (it estimates any you leave blank from your driving distance) and fill in <strong>My miss</strong>:
+        <strong>How much my shots spread</strong> and <strong>Which way I usually miss</strong>.</p>
+
+        <h3>Reading the card</h3>
+        <ul>
+            <li>Tap the arrow on the card to open it. You'll see the factors behind the plays-like distance: <strong>Elevation</strong>,
+            <strong>Wind</strong>, <strong>Air</strong> and <strong>Lie</strong>. Tap any of them to see the numbers, or tap <strong>Lie</strong>
+            to change your lie.</li>
+            <li>The open card also lists the next best clubs, with how often each one finds the fairway or green and how often it ends in water,
+            sand or trees, plus a short reason (for example, "Finds the fairway most often"). Tap one to see its plan on the map.</li>
+            <li>When you're between clubs, it may suggest a <strong>Smooth swing</strong> or <strong>Hit it hard</strong>.</li>
+            <li>In a crosswind the aim spot on the map is already moved into the wind, and the card says by how much.</li>
+            <li>If trees block every club, the card says <strong>No clear shot</strong> and suggests punching out to the fairway.</li>
+            <li>Tap anywhere on the map to get a club for that spot instead. Tap <strong>Reset</strong> on the card to go back to the caddie's plan.</li>
+        </ul>
+        <p>While you walk, the card shows <strong>Walking</strong> and updates when you stop. If you're standing away from the tee shown on the
+        map, a <strong>My location</strong> button lets the caddie read the tee shot from where you are instead.</p>
+        <img class="article-img" src="images/caddieCard.webp" alt="The caddie card open on the hole map with the recommended club, the plays-like distance, and the elevation, wind, air and lie factors" style="max-width: min(420px, 100%);">
+
+        <div class="note-box">
+            <strong>Official events:</strong> the caddie uses elevation and wind data, so it's switched off in tournaments that use
+            official event mode.
+        </div>
+
+        <h2>A smarter hole map</h2>
+        <p>On holes with 3D data, the map reads the hole's fairways and hazards and adds a few extras while the caddie is on:</p>
+        <ul>
+            <li><strong>Where your drive lands.</strong> From the tee on a par 4 or 5, the map draws your tee shot (the caddie's pick, or your
+            usual drive) from the tee to where it lands and on to the green. If your usual drive would miss the fairway, it shows the widest part of the fairway instead. Once you've
+            left the tee, the map shows your next shot from where you are instead.</li>
+            <li><strong>Fairway widths.</strong> A line across the fairway where the shot lands shows how wide it is there, for example "32 wide".
+            Tap any spot on the fairway to see its width.</li>
+            <li><strong>Par 5 lay-ups.</strong> On a par 5, tap a spot well past your drive and short of the green, and the map draws all three
+            shots: tee shot, lay-up and the shot into the green, with the fairway width at both landing spots.</li>
+            <li><strong>Plays-like distance.</strong> The green's middle distance chip shows how much the green sits above or below you, and the
+            caddie card gives the full plays-like distance with elevation, wind, air and your lie included.</li>
+            <li><strong>Hazards in reach.</strong> Distance chips to hazards only show for the ones you can reach with this shot.</li>
+        </ul>
+        <p>Just looking at a course (from the course page, not in a round), you still see the hazard distances and the green's rise or drop,
+        and tapping a spot shows the shot line and fairway width there. There's no caddie pick until you start a round.</p>
+        <img class="article-img" src="images/layUp.webp" alt="A par 5 from the tee with a tapped lay-up spot: three shot lines with distances and fairway widths at both landing spots" style="max-width: min(420px, 100%);">
+
+        <h3>Getting around the course</h3>
+        <ul>
+            <li><strong>Hole picker.</strong> Tap the hole name in the header at the top of the map to open a grid of every hole with its par,
+            then tap one to jump straight there. On courses with more than two nines, the holes are grouped by nine and the header shows which
+            nine you're on.</li>
+            <li><strong>Hole numbers when zoomed out.</strong> Zoom out past a single hole and every hole's number appears at its tee, so you can
+            tell the holes apart.</li>
+        </ul>
+
+        <h2>What's free and what needs Player Pro</h2>
+        <p>The hole map itself, hole numbers, the hole picker and distances are free for everyone. Three features are part of
+        <a href="/pricing.html">Player Pro</a>, and each one gives you a few free holes to try it every round:</p>
+        <ul>
+            <li><strong>3D flyovers:</strong> free on 3 holes per round.</li>
+            <li><strong>Green slope maps:</strong> free on 5 holes per round.</li>
+            <li><strong>The caddie:</strong> free on 5 holes per round. This includes the extras that come with it on the map: your drive's
+            landing spot, fairway widths, par 5 lay-ups and the rise or drop on the green's distance chip.</li>
+        </ul>
+        <p>How the free holes work:</p>
+        <ul>
+            <li>A hole counts once you actually use the feature on it: when you open the 3D view on it, when you zoom in close enough to read
+            its green, or when the caddie first shows a club there.</li>
+            <li>Once a hole counts, it stays unlocked for the rest of that round, however many times you go back to it.</li>
+            <li>Each feature has its own free holes, and they start again with your next round. When you're just looking at a course outside a
+            round, the free holes count per course, per day.</li>
+            <li>The count is kept on your phone, not your account.</li>
+        </ul>
+        <p>After your free holes are used, the 3D view shows an unlock screen on the other holes, greens show as a plain frosted green with an
+        <strong>Unlock</strong> chip when you zoom in, and the caddie card and map distances show blurred numbers. Player Pro unlocks all three on
+        every hole, on courses that have 3D data.</p>
+        <img class="article-img" src="images/locked.webp" alt="The hole map without Player Pro after the free holes are used: blurred distances, a PRO chip on the green, and a Caddie PRO chip" style="max-width: min(420px, 100%);">
+
+    </article>
+</div>
+<div style="margin-bottom: 120px;"></div>
+<footer class="bg-black text-center py-5">
+    <div class="container px-5" style="height:100px">
+        <div class="text-white-50 small">
+            <div class="mb-1">&copy; Squabbit Inc. 2026. All Rights Reserved.</div>
+            <address class="mb-2">6959 Lundy's Lane, Niagara Falls, ON L2G 1V8, Canada</address>
+            <a href="/privacyPolicy.html">Privacy</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/api/">Developer API</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/supportSquabbit.html">Support Squabbit</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

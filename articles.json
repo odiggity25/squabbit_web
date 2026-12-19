@@ -57,7 +57,7 @@
   {
     "title": "Roles and Permissions",
     "file": "/help/groups/tournament/articles/tournamentAdmins/tournamentAdmins.html",
-    "tags": ["admin", "admins", "administrator", "role", "roles", "permissions", "permission", "custom role", "staff", "co-admin", "add admin", "owner", "transfer ownership", "ownership", "finance manager", "event staff", "event manager", "membership manager", "club", "league", "tournament", "manage", "access", "league admins", "club admins", "multiple admins", "article"]
+    "tags": ["admin", "admins", "administrator", "role", "roles", "permissions", "permission", "custom role", "staff", "co-admin", "add admin", "owner", "transfer ownership", "ownership", "finance manager", "event staff", "event manager", "membership manager", "club", "league", "tournament", "manage", "access", "league admins", "club admins", "multiple admins", "print event materials", "course staff", "print role", "pro shop", "custom groups", "article"]
   },
   {
     "title": "The admin activity log",
@@ -77,7 +77,7 @@
   {
     "title": "Collecting fees and settling up",
     "file": "/help/groups/tournament/articles/collectingFeesAndSettlingUp/collectingFeesAndSettlingUp.html",
-    "tags": ["fees", "expenses", "payments", "settle", "balances", "stripe", "venmo", "purse", "buy-in", "side", "bet", "split", "collect", "pay", "payout", "tournament", "article"]
+    "tags": ["fees", "expenses", "payments", "settle", "balances", "stripe", "venmo", "purse", "buy-in", "side", "bet", "split", "collect", "pay", "payout", "tournament", "reporting", "charged by item", "breakdown", "paid", "still owed", "charity share", "article"]
   },
   {
     "title": "Running a fundraiser auction",
@@ -92,7 +92,7 @@
   {
     "title": "Printing scorecards, cart signs, and tee sheets",
     "file": "/help/groups/tournament/articles/printingTournamentAssets/printingTournamentAssets.html",
-    "tags": ["print", "printing", "scorecards", "cart signs", "tee sheet", "assets", "sponsors", "sponsor", "logos", "logo", "pdf", "paper", "starter", "tournament", "article"]
+    "tags": ["print", "printing", "scorecards", "cart signs", "tee sheet", "assets", "sponsors", "sponsor", "logos", "logo", "pdf", "paper", "starter", "tournament", "course staff", "print role", "print event materials", "article"]
   },
   {
     "title": "Registering for a group",
@@ -412,7 +412,7 @@
   {
     "title": "Editing a course",
     "file": "/help/groups/courses/articles/editingACourse/editingACourse.html",
-    "tags": ["course", "edit", "tee", "tees", "rating", "slope", "par", "stroke index", "handicap", "yardage", "yards", "meters", "gps", "revision", "history", "delete", "article"]
+    "tags": ["course", "edit", "tee", "tees", "rating", "slope", "par", "stroke index", "handicap", "yardage", "yards", "meters", "gps", "revision", "history", "delete", "suggest a correction", "official course", "scorecard photo", "temporary change", "winter tees", "course versions", "check for updates", "refresh course data", "revision history", "article"]
   },
   {
     "title": "Rating and reviewing courses",
@@ -470,9 +470,9 @@
     "tags": ["membership", "memberships", "tier", "tiers", "dues", "fees", "subscription", "pay", "payment", "member", "club", "waitlist", "application", "applications", "review", "approve", "priority", "member limit", "queue", "priority registration", "early registration", "sign-up event", "clinic", "social", "dinner", "fundraiser", "calendar", "create event", "article"]
   },
   {
-    "title": "Member Groups and Event Visibility",
+    "title": "Custom Groups and Event Visibility",
     "file": "/help/groups/club/articles/memberGroups/memberGroups.html",
-    "tags": ["member", "members", "group", "groups", "visibility", "event", "events", "private", "restricted", "access", "club", "article"]
+    "tags": ["member", "members", "group", "groups", "visibility", "event", "events", "private", "restricted", "access", "club", "custom groups", "league groups", "tournament groups", "group chat", "message a group", "remove from group", "article"]
   },
   {
     "title": "Running a Calcutta or Pari-Mutuel Pool",
@@ -483,5 +483,20 @@
     "title": "Saved Player Lists",
     "file": "/help/groups/tournament/articles/savedPlayerLists/savedPlayerLists.html",
     "tags": ["saved lists", "player lists", "saved player lists", "custom list", "list", "lists", "regulars", "weekly game", "group", "add players", "add people", "select all", "recents", "following", "previous tournament", "pin tournament", "reorder", "drag", "chips", "already added", "roster", "players", "league", "club", "tournament", "article"]
+  },
+  {
+    "title": "League Play Modes: Set Days, Play Windows and Any Time",
+    "file": "/help/groups/league/articles/leaguePlayModes/leaguePlayModes.html",
+    "tags": ["play window", "play windows", "window", "any time", "anytime", "whole season", "season long", "flexible", "own schedule", "play when you want", "when players play", "set days", "specific dates", "league night", "tee times", "schedule", "season", "season builder", "knockout", "bracket", "elimination", "match play", "draw", "seeding", "league", "article"]
+  },
+  {
+    "title": "Your Stats: Strokes Gained, Where to Improve and Your Practice Plan",
+    "file": "/help/groups/gettingStarted/articles/profileStatsAndPracticePlan/profileStatsAndPracticePlan.html",
+    "tags": ["stats", "statistics", "profile", "profile stats", "strokes gained", "sg", "off the tee", "approach", "around the green", "putting", "where to improve", "improve", "weakness", "strengths", "compare", "comparison", "average golfer", "handicap", "summary", "scoring average", "best round", "practice", "practice plan", "drills", "ai", "ai coach", "coach", "shot tracking", "track shots", "player pro", "pro", "free", "locked", "history", "date range", "article"]
+  },
+  {
+    "title": "Hole maps, 3D flyovers and the caddie",
+    "file": "/help/groups/courses/articles/holeMapAndCaddie/holeMapAndCaddie.html",
+    "tags": ["map", "hole map", "gps", "3d", "flyover", "fly over", "flyovers", "green", "slope", "slopes", "green slopes", "break", "putt", "putting", "caddie", "ai caddie", "club", "club recommendation", "aim", "target", "bag", "miss", "dispersion", "plays like", "plays-like", "elevation", "wind", "lie", "drive", "driving distance", "landing", "lay up", "layup", "par 5", "fairway", "fairway width", "hazards", "yardage", "distances", "hole picker", "hole numbers", "zoom", "player pro", "pro", "free holes", "official event", "article"]
   }
 ]

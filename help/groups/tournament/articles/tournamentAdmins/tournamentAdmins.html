@@ -309,7 +309,7 @@
                 <tr><td>View members</td><td>See the member directory and profiles.</td></tr>
                 <tr><td>Manage members</td><td>Add, remove, and invite members.</td></tr>
                 <tr><td>Edit member details</td><td>Edit fields, handicap, and tier.</td></tr>
-                <tr><td>Manage member groups</td><td>Create and assign member groups. Clubs only.</td></tr>
+                <tr><td>Manage custom groups</td><td>Create and assign custom groups.</td></tr>
                 <tr><td colspan="2"><strong>Memberships &amp; dues</strong> (clubs only)</td></tr>
                 <tr><td>View memberships</td><td>See plans, status, and submissions.</td></tr>
                 <tr><td>Manage tiers</td><td>Create and edit membership tiers.</td></tr>
@@ -319,6 +319,7 @@
                 <tr><td>Manage events</td><td>Create and edit events. Clubs and leagues only.</td></tr>
                 <tr><td>Enter scores</td><td>Enter and edit player scores at events.</td></tr>
                 <tr><td>View live locations</td><td>See players&rsquo; live positions on the course map during a round.</td></tr>
+                <tr><td>Print event materials</td><td>Print scorecards, cart signs and tee sheets for events.</td></tr>
                 <tr><td colspan="2"><strong>Finance</strong></td></tr>
                 <tr><td>View finance</td><td>See earnings and transactions.</td></tr>
                 <tr><td>Manage payouts</td><td>Connect Stripe and manage payouts.</td></tr>
@@ -332,6 +333,14 @@
                 <tr><td>Manage roles</td><td>Create staff roles and assign them to members.</td></tr>
             </tbody>
         </table>
+
+        <h3>A print-only role for course staff</h3>
+
+        <p>The <strong>Print event materials</strong> permission lets someone print an event&rsquo;s paper without any other admin access, which suits pro shop or course staff who set out scorecards and cart signs on the day. Create a role (for example <code>Course Staff</code>) with just this permission switched on and give it to them.</p>
+
+        <p>Someone whose role has only this permission can open the event&rsquo;s settings, but all they see is a <strong>Utility</strong> tab with the <strong>Print tournament assets</strong> tile. From there they use the same print screen as admins (see <a href="/help/groups/tournament/articles/printingTournamentAssets/printingTournamentAssets.html">Printing Scorecards, Cart Signs, and Tee Sheets</a>). They can&rsquo;t see the roster, export player details, or change any other settings. The custom scorecard message and the logo on the print screen are saved on the event, so only full admins can change them, but they still appear on what course staff print.</p>
+
+        <p>Like other roles, it works at every level: give it in a club or league and it covers all of that club&rsquo;s or league&rsquo;s events. Clubs and leagues created from now on also include it in the ready-made <strong>Event Manager</strong> role. For an Event Manager role you already have, edit the role and switch it on. Printing itself is a Pro feature, so if the event isn&rsquo;t unlocked, tapping the print tile shows the unlock screen instead.</p>
 
         <h2>Assigning a role</h2>
 
