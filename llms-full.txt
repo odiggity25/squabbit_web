@@ -40,17 +40,18 @@ To create a new tournament, tap the **+** button and select **Tournament**. If y
 The wizard collects the fundamental details in this order:
 
 1. **Name your tournament**: The name players will see everywhere in the app.
-2. **Choose a cover photo**: Pick a photo from the gallery or upload your own.
-3. **Add scoring formats**: The scoring format(s) that determine how the winner is decided. You can add or remove formats now or later.
-4. **How many rounds?**: **Single round** or **Multi-round**. If you pick Multi-round, a follow-up asks for the **Number of rounds** (up to 20). Once a tournament is multi-round, you cannot change it back to single round, only the other way around (single can grow into multi by adding more rounds later). This step is skipped for league events (always one round) and for elimination formats (the bracket decides the rounds).
-5. **Choose a course**: You search for the course and pick the tees. For multi-round tournaments, you are first asked whether you are playing a **Single course**, **Multiple courses**, or **Not sure**. Choosing Multiple courses (or Not sure) shows an info note explaining that each round needs its own course assigned individually. Choosing Single course (or any single-round tournament) opens the course search.
-   - **What each search result shows**: Each course in the results lists its location (city and state, with a GPS badge when Squabbit has hole GPS for it), its holes, par, and total yardage, its star rating and review count, a **price tier** (**$** to **$$$$**), and, once your location is known, the distance to it. A thumbnail photo appears when the course has one. Distances and the distance unit (miles or kilometres) follow **where you actually are** (from your real location), not just your account region, and a course's **country** is shown on the location line when it's in a different country than you, so foreign courses are easy to spot.
+2. **Add scoring formats**: The scoring format(s) that determine how the winner is decided. You can add or remove formats now or later.
+3. **How many rounds?**: **Single round** or **Multi-round**. If you pick Multi-round, set the **number of rounds** right on the card with the **-** / **+** stepper (or type it in). Once a tournament is multi-round, you cannot change it back to single round, only the other way around (single can grow into multi by adding more rounds later). This step is skipped for league events (always one round) and for elimination formats (the bracket decides the rounds).
+4. **Choose a course**: You search for the course and pick the tees. For multi-round tournaments, the step starts with a **Use the same course for every round** toggle (on by default). Leave it on to pick one course for every round, or turn it off to pick a different course for each round.
+   - **What each search result shows**: Each course in the results lists its location (for example "Albion, Nebraska" in the US, Canada and Australia, "Town, Scotland" in the UK, or just the town elsewhere, with a GPS badge when Squabbit has hole GPS for it and a green slopes badge when it has 3D green maps), its holes, par, and total yardage, its star rating and review count, a **price tier** (**$** to **$$$$**), and, once your location is known, the distance to it. A thumbnail photo appears when the course has one. Distances and the distance unit (miles or kilometres) follow **where you actually are** (from your real location), not just your account region, and a course's **country** is shown on the location line when it's in a different country than you, so foreign courses are easy to spot.
    - **Duplicate courses are hidden**: When the same course exists more than once in the database, only the kept copy shows in search (the flagged duplicates are filtered out) so you don't accidentally pick a stray version. A course you've already played still shows up under **Recents** even if it was flagged. You can set or clear a course's price tier from the course page (tap the price tier and pick **$** through **$$$$**, or tap the current selection again to clear it).
    - **9-hole course handling**: When the chosen course only has 9 holes, a follow-up dialog asks how you want to play it: **Play 9 holes**, **Play it twice as an 18-hole loop**, or **Combine with another front/back nine** to build an 18-hole layout from two different 9-hole courses.
    - **Multi-nine courses**: When the chosen course has more than 18 holes (27, 36, 45, or 54 holes organized into named nines), a picker asks which nines you are playing and in what order. You can even pick the same nine twice.
-   - **Tees**: Each round has an optional **default tee** per course, set on the **Schedule** tab under the round's **Course(s) and tees** section. The default tee is what new players start on; if you leave it unset it falls back to the course's longest tee, so there is no true "no default" / off setting (every scorecard needs a tee). Players can still play any other tee: a player picks their own tee when they open their scorecard, and an admin can hand-pick a player's tee from the **People** tab. **A hand-picked tee always takes priority over the default and is never overwritten by it**, so to keep players on the tees they chose, hand-pick them (or let them pick on their scorecard) rather than trying to remove the default. You can also add **default tee rules** that assign a different default tee by **gender, age, or handicap range** (e.g. forward tees for seniors); these are conditional defaults, not a switch you clear to stop auto-assignment.
-6. **Who can see this?** (club events only): everyone in the club, or just certain member groups (see "Club Event Visibility").
-7. **Add players**: Add players yourself, open the tournament up for players to register, or both. You can also skip this and do it later. For a league event or a club tournament or league, this step also has an **Allow guests** card: leave it off to let only league or club members register, or turn it on to let anyone with the link register.
+   - **Tees**: Each round has an optional **default tee** per course, set in the round's settings (the **Setup** tab of the tournament settings) under its **Course(s) and tees** section. The default tee is what new players start on; if you leave it unset it falls back to the course's longest tee, so there is no true "no default" / off setting (every scorecard needs a tee). Players can still play any other tee: a player picks their own tee when they open their scorecard, and an admin can hand-pick a player's tee from the **People** tab. **A hand-picked tee always takes priority over the default and is never overwritten by it**, so to keep players on the tees they chose, hand-pick them (or let them pick on their scorecard) rather than trying to remove the default. You can also add **default tee rules** that assign a different default tee by **gender, age, or handicap range** (e.g. forward tees for seniors); these are conditional defaults, not a switch you clear to stop auto-assignment.
+5. **Choose a cover photo**: The course's photo is picked as the default cover when the course has a good one. You can pick another photo from the gallery, upload your own, or choose **No cover photo** (the event page then shows a plain bar at the top). Skipping this step also leaves the tournament with no cover. In event lists (your Events tab, a club's or league's events), an event with no cover shows as a compact row instead of a photo card.
+6. **When does it start?**: Set the first day and the start time (it defaults to tomorrow at 9:00 AM, and you can skip the step). In a multi-round tournament the later rounds move with it, one day apart. League events set their date on their own **When do players play?** step instead (see "How Players Play a League Event").
+7. **Who can see this?** (club events only): everyone in the club, or just certain custom groups (see "Club Event Visibility").
+8. **Add players**: Add players yourself, open the tournament up for players to register, or both. You can also skip this and do it later. For a league event or a club tournament or league, this step also has an **Allow guests** card: leave it off to let only league or club members register, or turn it on to let anyone with the link register.
 
 After the wizard you land on the full tournament settings page, where every detail can be adjusted before (and after) the tournament starts.
 
@@ -102,19 +103,19 @@ When creating a tournament inside a club that is flagged as a **simulator** club
 
 ## The Tournament Edit Page (Admin Settings)
 
-The tournament edit page is where admins control every aspect of how the tournament behaves. It is organized into tabs: **General**, **Formats**, **People**, **Schedule**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help** (plus **Tournament Pro** when Pro is available). On a wide screen (tablet or web) the tabs show as a left-hand menu with an icon and a short description for each.
+The tournament edit page is where admins control every aspect of how the tournament behaves. It is organized into tabs: **Setup**, **Formats**, **People**, **Schedule**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help** (plus **Tournament Pro** when Pro is available). On a wide screen (tablet or web) the tabs show as a left-hand menu with an icon and a short description for each.
 
-- **General**: Name, start date, start time, **time zone** (see "Group Time Zone" below), the tournament-completed toggle, location, public and simulator settings, and official event mode. For admins of a tournament that isn't finished, the top of this tab also shows the **Game day checklist** (see below).
-- **Formats**: The **+ Add format** chip (pinned at the **start** of the chip row so it's always in reach) followed by the format chips; the selected format is edited inline under its own chips: **Settings**, **Money** (purse, plus the Calcutta and pari-mutuel side pools), **Teams & flights**, and **Participants**. To reorder the format chips (and, likewise, round, flight, and team chips), select one and drag it by its handle.
-- **People** (was "Players"): a chip row of **Field / Register / Check in / Settings**:
-  - **Field**: The participant list (add, remove, and manage players)
+- **Setup** (was "General"): Name, start date, start time, **time zone** (see "Group Time Zone" below), the tournament-completed toggle, location, public and simulator settings, and official event mode. For admins of a tournament that isn't finished, the top of this tab also shows the **Game day checklist** (see below). The tournament rounds live here too: a single-round tournament shows its round's settings (course and tees, holes, hole competitions, and so on) right under the general settings. A multi-round tournament shows a chip row of **General**, one chip per round, and **+ Round**; tap a round's chip for its settings. Each round has a **Tee times** row that jumps to that round on the **Schedule** tab.
+- **Formats**: The **+ Add format** chip (pinned at the **start** of the chip row so it's always in reach) followed by the format chips; the selected format is edited inline under its own chips: **Settings**, **Money** (purse, plus the Calcutta and pari-mutuel side pools), **Teams & flights**, and **Participants**. A format that uses matches has a **Matches** row (at the top of Teams, or General) that opens its matches on the **Schedule** tab. When the tournament has no formats yet, the tab shows an **Add format** button instead. To reorder the format chips (and, likewise, round, flight, and team chips), select one and drag it by its handle.
+- **People** (was "Players"): a chip row of **Roster / Register / Check in / Settings**:
+  - **Roster** (was "Field"): The participant list (add, remove, and manage players)
   - **Register**: The **Players can register** master toggle (self-registration), registration tiers, registration date windows, self-unregistration, application review, waitlist / auto-promote, and max players
   - **Check in**: Arrival/check-in tracking for the field (tournaments with check-in enabled)
   - **Settings**: Player permissions, i.e. who can do what (tee time selection, course selection, match substitution by players, scorecard entry permissions, photo uploads, adding expenses, side game purses, required stats, mulligans, player messaging, scorecard markers, players customizing their team), plus **Refresh tournament handicaps on event day**
-- **Schedule**: The tournament rounds chips and **+ Add round**, plus a chip row of **Settings / Matches / Bracket / Tee times** for the selected round (course override flow and per-round configuration)
+- **Schedule**: The same schedule players see on the event's Schedule tab (tee times, each format's matches or bracket, and the pace map), with a **+** button for adding tee times and matches, so you can manage the schedule without leaving settings. Round chips sit at the top when there's more than one round.
 - **Finance**: a chip row of **Settings / Reporting / Balances / Fees**:
   - **Settings**: Currency, payout mode, and the accepted payment methods (card payments through Stripe and/or any number of manual methods)
-  - **Reporting**: Earnings and transactions
+  - **Reporting**: Earnings and transactions, plus a **Charged by item** breakdown (tournaments and leagues) that totals every fee, tier price, buy-in, discount, auction win and side pool across everyone registered. Each row shows the count times the price and a bar showing its share of the total, coloured green for the part paid and amber for the part still owed. The **Total charged** row says how much is paid and how much is still owed, so you can see, for example, how much of the entry money was the charity share. A person counts as paid on an item only once they've paid their whole bill; part-payments only show in the total.
   - **Balances**: Per-player balances (who owes and who has paid), including payment claims waiting for you to confirm
   - **Fees**: The catalog of fees and purses the event can charge (works whether or not self-registration is on), with **Expenses** (shared expenses) as its last tab
 - **Fundraise**: a chip row of **Sponsors / Charities / Auction** (leagues and clubs have Sponsors and Charities; auctions are tournament-only)
@@ -124,11 +125,11 @@ The tournament edit page is where admins control every aspect of how the tournam
 - **Display**: Branding, and which tabs and elements are visible to players (leaderboard tab, schedule tab, players on home page, balances, activity tab, activity for spectators). The **Leaderboard** display settings (show handicaps, show avatars, hide results, hide-results-after-hole, show-for-admins-when-hidden, show-when-my-rounds-complete) are nested under the "Leaderboard tab visible" toggle
 - **Help**: support, help, and the AI chat
 
-Leagues use the same layout with an **Events** tab and no Schedule tab; clubs have **General**, **People** (chips **Members / Register**), **Events**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help**. A staff member with a limited role only sees the tabs their role's permissions cover.
+Leagues use the same layout, with a **Schedule** tab (the league's events and when players play) in place of the tournament's round and tee-time tabs; clubs have **General**, **People** (chips **Roster / Register**), **Events**, **Finance**, **Fundraise**, **Utility**, **Display**, and **Help**. A staff member with a limited role only sees the tabs their role's permissions cover.
 
 ### Game Day Checklist
 
-Admins of a tournament that isn't finished see a **Game day checklist** at the top of the settings **General** tab. It shows how many items are ready (for example "4 of 6 ready") and lists what's still missing: a course for each round, a scoring format, players, teams in team formats, tee times for every player, matches for match formats, and scorecard markers when markers are on. Each missing item has a **Fix** button that jumps straight to the setting that fixes it. When everything is set up, the card reads **Ready to play**.
+Admins of a tournament that isn't finished see a **Game day checklist** at the top of the settings **Setup** tab. It shows how many items are ready (for example "4 of 6 ready") and lists what's still missing: a course for each round, a scoring format, players, teams in team formats, tee times for every player, matches for match formats, and scorecard markers when markers are on. Each missing item has a **Fix** button that jumps straight to the setting that fixes it. When everything is set up, the card reads **Ready to play**.
 
 **Where is the max hole score setting?** Max hole score is a **per-format** setting, not a tournament-wide one: go to the tournament edit page's **Formats tab, tap the format name, then tap "Max hole score"**. Because it lives on each format, different formats in the same tournament can score with different caps (for example, stroke play capped at net double bogey while skins counts every stroke). In app versions before 6.6.0 this was a single tournament-wide setting on the edit page; if you set it there in the past, re-set it on each format.
 
@@ -188,7 +189,7 @@ Every league format has an **Events that count** setting you can revisit at any 
 
 Three ways to bring tournament events into a league:
 
-1. **Create from inside the league**: Tap the green **+** button on the league's events tab. You're offered two choices: **Create single event** ("Add one event and set it up yourself") builds one event the usual way, and **Create multiple events** ("Build a schedule from a template: pick how many events, how often, and let us create them all") opens the Schedule generator described below. Either way the tournament(s) are created pre-linked to the league and inherit the league's admin access list, custom user fields, sponsors, and public website setting. If you want players to be notified that a new event has been posted, you are prompted to send a notification at creation.
+1. **Create from inside the league**: Tap the green **+** button on the league's events tab (or **Create event** at the top of the league settings' **Schedule** tab). You're offered: **Create single event** ("Add one event and set it up yourself") builds one event the usual way, **Create multiple events** ("Build a season") opens the season builder described below, and, once the league has events, **Copy an existing event** lets you pick one of the league's events (from a schedule-style list) and make a new event with its course, formats and settings. Either way the tournament(s) are created pre-linked to the league and inherit the league's admin access list, custom user fields, sponsors, and public website setting. If you want players to be notified that a new event has been posted, you are prompted to send a notification at creation.
 2. **Import an existing tournament or a CSV**: From the league settings, tap **Import tournaments** and pick your source:
    - **Existing**: Import a standalone Squabbit tournament you already created. The tournament is linked to the league and standings are recalculated if it was already marked complete.
    - **CSV**: Upload a spreadsheet of past results from a tournament that was played outside Squabbit. The CSV is converted into a tournament shell linked to the league so those scores still count in season standings.
@@ -198,45 +199,88 @@ Three ways to bring tournament events into a league:
 
 ### The League Season Wizard (Bulk Event Creation)
 
-When your league plays the same event on a regular cadence (every week, every other week, monthly), the **League Season Wizard** builds the whole run of events at once instead of making each one by hand. Reach it from the events tab's green **+** → **Create multiple events**. The season builder is free for every league; only creating the events as drafts needs **League Pro**. The wizard walks through three steps:
+When your league plays the same event on a regular cadence (every week, every other week, monthly), the **Season builder** (the League Season Wizard) builds the whole run of events at once instead of making each one by hand. Reach it from the events tab's green **+** → **Create multiple events**, or from the **Set up your season** prompt on a new league's Home and Events tabs. **The season builder is free for every league.** Only creating the events as **drafts** needs **League Pro**. The builder walks through these steps:
 
-**1. Template.** Choose the event whose full setup every generated event copies (course, formats, games, side games, purses, fees, tee rules). You can **set up a template from scratch** (opens a blank draft event in template mode to configure) or **copy an existing event** as the template. The template needs at least one course and one format before you can continue. Tap **Edit template** to open the full event editor.
+**1. Schedule.** Start with **When players play** (nothing is picked until you choose):
 
-**2. Frequency.** Set the schedule:
+- **On specific dates**: everyone plays each event on the same day. Set the **Start date**, the **Schedule frequency** (**Weekly**, **Biweekly**, **Monthly**, or **Custom**, every N days), and the **Number of events**.
+- **Any time in a window**: each event has a play window and players play their round any time in it. Set the **Start date**, the **Window length** (**1 week**, **2 weeks**, **1 month**, or a **Number of days**), and the number of events. Each window opens the day after the last one closes.
+- **Any time all season**: players can play each event at any time in the season. Set when the season opens (**Start date**) and closes (**End date**), and how many events it has.
 
-- **Start date**: The date of the first event.
-- **Schedule frequency**: **Weekly**, **Biweekly**, **Monthly**, or **Custom** (every N days).
-- **Number of events**: How many events to create.
-- **Alternate front/back nine** (when the template course is a 9-hole course): When on, generated events alternate nines, and each event in the preview is badged **Front 9** or **Back 9**.
+On a course with two nines you can also turn on **Alternate nines** (and pick which nine goes first), so events take turns between the nines; each event in the preview is badged with its nine. A live preview lists the proposed events, numbered in order. Tap an event to change its date (or, for windows, when it opens and closes), or remove one you don't want.
 
-A live schedule preview fills in with the proposed events and their dates, numbered in order. Tap any event to change its date, or remove one you don't want.
+**2. Event template.** Choose the event setup every generated event copies (course, formats, games, side games, purses, fees, tee rules). **Start from scratch** (a blank event to configure) or **Copy an existing event** from the league. Tap **Set up template** / **Edit template** to open the full event editor. The template needs to know:
 
-**3. Schedule (optional).** A **Add players and schedule tee times** toggle. Leave it off to create bare events (just dates, no rounds set up). Turn it on to also set a **tee-off time**, **tee interval** (minutes between tee times), how many **players per tee time**, the **grouping** method (how players are assigned to groups), and, for match-play formats, whether to **generate matches** with a chosen pairing method. You can also pre-create a number of empty **tee times per event** for later manual assignment.
+- **Where events are played**: **Same course every event**, **Different course each event** (events are created without a course and you set one on each event before it's played), or **Let players choose** (each group picks any course for their round).
+- **What game events play**: **Same game every event**, or **Different game each event** (events are created without a game and you set one on each before it's played). If a format still needs a game type, pick it from the **Game type** row (for every event, or set it on each event).
 
-When you finish, the button reads **Create {number} events** (or **Create and schedule {number} events** if you set up tee times). You choose whether the generated events start as **Upcoming** (members see them right away) or as **drafts** (hidden from members until you publish them, a **League Pro** feature, see the Events tab below). Every event is linked to the league. If tee times or matches are being built, a progress readout shows which event it's on, and a summary reports how many scheduled successfully.
+**3. Cover photos** (events on specific dates only): **Same photo for every event**, **Different photo for each event** (you can change any later), or **No cover photo**.
+
+**4. Tee times & matches (optional).** A **Use tee times** toggle decides whether groups play at set tee times or start their own round when they're ready. Turn on **Set them up now** to create tee times for every event (a **tee-off time**, **tee interval**, and **tee times per event**), and optionally fill them: **Add players to the tee times** (with players per tee time and the **grouping** method) and, for match formats, **generate matches** without repeat pairings across the season. Leave it off to add tee times and players to each event later. For a knockout league this step draws the bracket instead (see "League Knockout Brackets").
+
+When you finish, the button reads **Create {number} events** (or **Create & schedule {number} events**). The builder then asks **How should these events start?**:
+
+- **Draft**: set them up privately and publish them when you're ready (League Pro).
+- **Upcoming**: players can see them and sign up straight away. You choose whether to notify members now or publish quietly. When you notify, each event gets its usual new-event card, except a season of play windows, which posts one **The season schedule is out** message to the league chat instead.
+
+All the events are linked to the league. Members register for builder-made events the usual way (only knockout draws fill rosters for you). If tee times or matches are being built, a progress readout shows which event it's on, and a summary reports how many were set up.
+
+### How Players Play a League Event
+
+Each league event has its own **When players play** setting (on the new-event wizard's **When do players play?** step, and in the event's settings), so one league can mix styles:
+
+- **On a specific date**: everyone plays on the same day, usually at tee times the admin sets. This is the classic league night.
+- **Any time in a window**: players play their round any time between the **Opens** and **Closes** dates you set (the **Play window**). There are no set tee times by default; groups start their own round when they're ready.
+- **Any time all season**: players play their round any time in the league's season (the window runs from the season's start to its end).
+
+A separate **Use tee times** setting decides whether groups play at set tee times or start their own round when they're ready, whichever way the event is played.
+
+**Playing in a window (players).** While a window is open, a **{event} is open** card sits at the top of the league's leaderboard, saying **Play your round by {date}** and how many players have played. Tap **Play league round** (or **Play my round**) to open a sheet: check the course, add your **Playing with** partners (league players you add get the round counted for them too), and tap **Start round**. Squabbit makes your scorecard on the spot. Once you've started, the card offers **Open round**. In a whole-season league the card tracks **You've played {x} of {y}** across the open events. Results show on the league leaderboard, under a chip for that window, as players finish.
+
+**Registering.** Members register for (or decline) league events right from the league's Home event cards, the schedule rows, and the "now open" chat message, so play-window events don't need a page of their own.
+
+**Admin notes for play windows.**
+
+- **Refresh handicaps when a round starts** (the event's **People** tab, **Settings** chip) updates each player's handicap to their latest index right before their round, since players play on different days. It's on by default for new events.
+- **Players can create teams** (team formats) lets a registered player who isn't on a team make one with other registered players who aren't on a team, then start their round. League teams made this way go into the league's open and upcoming windows too.
+- In a match format, players in a window can pick their opponents when they start, unless the admin has set up the matches.
+
+### League Knockout Brackets
+
+A league can run a season-long **knockout**: add an **Elimination bracket** league format (individual or team), and each round of the bracket is played as one league event. The format page tells you how many events the field needs (for example, 16 players need 4 events). Knockouts can be played on set dates, in play windows, or across the whole season.
+
+- **Drawing the bracket**: draw the first-round matches from the season builder's last step or from the league leaderboard's bracket (**Draw bracket**). Choose **Random pairings**, **similar handicaps**, **lowest handicap plays the highest**, or **Seed by {format} standings** (top seed plays the lowest, byes go to the top seeds). You can also tap a slot to choose who plays there. **Redraw bracket** and **Clear bracket** work until round 1 has started.
+- **Advancing**: winners move to the next event on their own as matches finish. If a result is undone, the next round's match is pulled back (unless it has already started). A bye goes straight through to the next round. Admins can set a winner by hand from the bracket.
+- **Players**: a **Play my match** card shows your round, your opponent and the **Play by** date, and says when you've won, been knocked out, or are waiting on your opponent. Tap the play icon on a bracket match (or **Open match**) to go to it.
+- **Team knockouts**: roster changes to a league team (including moving a player) carry over to open window events automatically, and to upcoming events after asking **Update upcoming events?**. The bracket can show each team's players, and team match results post to the league's Activity.
+- Draft events show in the bracket as a draft round that members can't see until it's published.
 
 ### The Admin Events Tab (Draft Events, Publishing, and Bulk Actions)
 
-Leagues and clubs have an admin **Events** tab (in the group settings) for managing the whole schedule from one screen. It's a compact list where you draft, publish, cancel, and act on many events at once. Each event sits in one of these states:
+Leagues and clubs have an admin events tab in the group settings (called **Schedule** in a league and **Events** in a club) for managing the whole schedule from one screen. It's a compact list where you draft, publish, cancel, and act on many events at once. Each event sits in one of these states:
 
-- **Draft**: private, only admins can see it, and **its rounds are hidden from members** until it's published. Drafts sit in their own tray at the top ("only you can see these"). The season wizard creates events as drafts.
+- **Draft**: private, only admins can see it, and **its rounds are hidden from members** until it's published. Drafts sit in their own tray at the top ("only you can see these"). The season builder creates events as drafts when you pick **Draft** at the end.
 - **Upcoming**: published and visible to members.
 - **Completed**: finished.
 - **Cancelled**: kept on the schedule with a struck-through "Cancelled" badge (not deleted, and restorable).
 
 **Publishing a draft.** Tap **Publish** on the draft (or in the overflow menu). A sheet lets you choose **Notify members now** (posts a "new event" card to the league chat right away), **Schedule the announcement** (pick a date/time for the announcement to fire later), or **Publish silently** (no announcement). You can also **schedule a draft to go live automatically** at a future time so it publishes itself.
 
-**Bulk actions.** Tap **Select** to enter selection mode, tick the events you want (there's a **Select all / none**), then apply an action to all of them at once: **Publish**, **Mark completed**, **Move to draft** (hide a published event's rounds again), **Cancel**, **Restore**, **Delete**, or schedule a go-live / announcement. The selection stays active so you can chain actions. Bulk actions are free for every league and club. Draft events, scheduled go-live and scheduled announcements are **League Pro** features.
+**Bulk actions.** Tap the select button beside the search box to enter selection mode, tick the events you want (there's a **Select all / none**), then apply an action to all of them at once: **Publish**, **Mark completed**, **Move to draft** (hide a published event's rounds again), **Cancel**, **Restore**, **Delete**, or schedule a go-live / announcement. The selection stays active so you can chain actions. **Bulk actions are free** for leagues and clubs. Draft events, a scheduled go-live, and scheduled announcements need **League Pro** in a league (**Club Pro** in a club).
+
+**Editing several events together.** With two or more events selected, tap **Edit** to change them all at once. A banner reads **Editing {number} events**, and only the settings that can be changed together are shown (player settings, the course, tees and holes, formats, notifications, and leaderboard display). A setting that differs between the events shows **Varies across events**; changing it makes it the same on all of them. Course, tee and format changes skip any event that already has scores entered, and the app tells you which ones to change on their own.
 
 **Cancelling vs deleting.** Cancelling keeps the event on the schedule (marked cancelled and restorable) rather than removing it; if the event had already been published, you're asked whether to notify members of the cancellation. Deleting removes the event.
 
-**Sort and search.** A search box filters the list by event name, and a sort toggle switches between **Newest first** and **Oldest first** (this sort choice is shared with the public events page). Filter chips (**All / Drafts / Upcoming / Completed**) each show a count.
+**Sort and search.** A search box filters the list by event name, and a sort button beside it switches between **Newest** and **Oldest** first (this sort choice is shared with the public events page). Filter chips (**All / Drafts / Upcoming / Completed**) each show a count.
+
+**Copying an event.** An event's menu has **Copy** (was "Duplicate"), which creates a new event with all the same settings as the original.
 
 ### Calendar View of Events
 
-Both the members' **Events** tab and the admin **Events** tab (leagues and clubs) have a **List / Calendar** toggle. The calendar scrolls through months (opening on the current month) and previews each day's events right in the grid (event chips on wide screens, dots on phones). Tap a day to open a sheet of that day's event cards.
+Both the members' **Events** tab and the admin events tab (leagues and clubs) have a **List / Calendar** switch. It's hidden when every event runs the whole season, since those would fill every day. The calendar scrolls through months (opening on the current month) and previews each day's events right in the grid (event chips on wide screens, dots on phones). Tap a day to open a sheet of that day's event cards.
 
-In the admin Events tab, the day sheet also has **+ Create event on this date**: it starts the usual create flow with the tapped date already filled in as the new event's date (keeping the default 9:00 AM start time).
+In the admin events tab, the day sheet also has **+ Create event on this date**: it starts the usual create flow with the tapped date already filled in as the new event's date (keeping the default 9:00 AM start time).
 
 ### Removing or Moving a Tournament Out of a League
 
@@ -366,7 +410,7 @@ The **Info** tab shows the join date, tier, and the member's registration answer
 
 ### Managing Members and Dues (Admin)
 
-Open the club settings' **People** tab (**Members** chip) and tap a member to manage their membership:
+Open the club settings' **People** tab (**Roster** chip) and tap a member to manage their membership:
 
 - **Set membership / change tier**: assign the member to a tier. When you pick a paid tier, you're asked whether dues were **Already paid** or **Not yet** (so you can enroll someone who already handed you cash without billing them). Moving a member with a live Stripe subscription keeps their existing billing.
 - **Mark dues paid**: clears what a manual-tier member owes (including confirming an "I've paid" claim).
@@ -375,20 +419,23 @@ Open the club settings' **People** tab (**Members** chip) and tap a member to ma
 - **Cancel**: a cancelled membership hides the tier but the member keeps access until the current period ends.
 - **Bulk-apply a tier**: select several members and assign them all the same tier at once (and record whether dues were already collected).
 
-### Member Groups
+### Custom Groups
 
-Admins can segment the club roster into named **member groups** (for example "Men's league", "Board", "Weekend crew"). A member can belong to several groups at once. **Member groups are a Club Pro feature.** Manage them three ways:
+Admins can split a roster into named **custom groups** (renamed from "member groups"), for example "Ladies League", "Board", or "Employees". Custom groups work in **tournaments, leagues, and clubs**, and a person can belong to several groups at once. Creating custom groups needs the group's Pro tier: **Tournament Pro** for a tournament, **League Pro** for a league, and **Club Pro** for a club.
 
-- **Per group**: from the member-groups manager, create a group (**Edit group**), name it, and tick the members who belong to it.
-- **Per member**: open a member and tap **Member groups** to check the groups they're in.
-- **In bulk**: select multiple members and assign a group to all of them.
+- **Create a group**: in the settings' **People** tab roster, tap the **+ Custom group** chip at the end of the chip row (it shows a lock while Pro is locked), name it, and add people (or **Copy people from** another group).
+- **Filter by group**: each custom group gets its own chip in the roster's chip row, next to **All**, **Admins**, and the roster chips. Drag chips to reorder them. Select a group's chip to see just its people, or remove someone from the group.
+- **Per member (clubs)**: open a member and tap **Custom groups** to check the groups they're in.
+- **Message a group**: the message composer can send to a custom group (see the communication guide). Each group also gets its own chat channel.
 
 ### Club Event Visibility
 
 When an admin creates a club event, a **Who can see this?** choice controls its audience:
 
-- **Everyone in the club** (the default, always available).
-- **Just certain groups**: show the event only to members in the member groups you pick. **Restricting an event to groups is a Club Pro feature** (it relies on member groups).
+- **Everyone** (the default, always available).
+- **Just certain groups**: show the event only to people in the custom groups you pick. **Restricting a club event to groups is a Club Pro feature.**
+
+League events can be limited to the league's own custom groups the same way (from the event's **Event visibility** menu item on the league's Schedule tab), which needs League Pro.
 
 ### Removing an Event from a Club
 
@@ -487,11 +534,13 @@ Every group (tournament, league, or club) has exactly one **owner** plus zero or
 
 Tournaments, leagues, and clubs use **roles** to decide who can manage what. Each group starts with a set of default roles you can rename, edit, or delete, and you can add your own. **Admin** is itself a role (full access), and each group type also starts with staff presets: clubs get **Membership Manager**, **Finance Manager**, **Event Manager**, and **Event Staff**, leagues get **Finance Manager**, **Event Manager**, and **Event Staff**, and tournaments get **Event Staff** and **Finance Manager**.
 
-Each role is a list of **permissions**, grouped by area: **Members** (view members, manage members, edit member details, manage member groups), **Memberships & dues** (clubs only), **Events** (manage events, enter scores, view live locations), **Finance** (view finance, manage payouts), **Communications** (send in-app communications, send emails and texts, view the admin feed), and **Admin** (manage sponsors, manage settings, manage roles). A member's access always comes live from their role, so editing a role changes access for everyone who has it. Someone with a limited role only sees the settings tabs and actions their permissions cover.
+Each role is a list of **permissions**, grouped by area: **Members** (view members, manage members, edit member details, manage custom groups), **Memberships & dues** (clubs only), **Events** (manage events, enter scores, view live locations, print event materials), **Finance** (view finance, manage payouts), **Communications** (send in-app communications, send emails and texts, view the admin feed), and **Admin** (manage sponsors, manage settings, manage roles). A member's access always comes live from their role, so editing a role changes access for everyone who has it. Someone with a limited role only sees the settings tabs and actions their permissions cover.
+
+**Print event materials** lets course or pro-shop staff print scorecards, cart signs and tee sheets without any other admin access. Give it to a role on the event, or on its league or club (it carries down to every event). Someone with only this permission can open the tournament settings and sees just the **Print** section. The roster, CSV export, and the print screen's saved message and logo stay admin-only. The **Event Manager** preset includes it.
 
 **Assigning a role:**
 
-1. Open the group settings' **People** tab (**Field**, or **Members** in a club).
+1. Open the group settings' **People** tab (**Roster** chip).
 2. In the roster table, tap the person's **Role** cell (it's in the **Overview** column view; a pencil shows when they have no role).
 3. In the role sheet, tap a role to assign it, or **No role** to remove their access. Expand a role card to see its permissions, or tap **Add role** to create a new one.
 
@@ -559,7 +608,7 @@ An admin can now change a group's invite code from the invite/share dialog (tap 
 
 **Changing the code retires the old one immediately.** Squabbit warns you first: any existing links, QR codes, and printed materials using the old code stop working, so only change it when you're ready to reshare. This is a change from the previously permanent invite code, which could never be altered.
 
-The group settings also have a **Tournament link** / **League link** / **Club link** row (subtitle "Invite players and spectators") near the top of the General tab. Tapping it opens the same share dialog with the app link, QR code, and spectator link, so admins have a quick way to invite people without leaving settings.
+The group settings also have a **Tournament link** / **League link** / **Club link** row (subtitle "Invite players and spectators") near the top of the General settings (a tournament's **Setup** tab). Tapping it opens the same share dialog with the app link, QR code, and spectator link, so admins have a quick way to invite people without leaving settings.
 
 ### App Links, QR Codes, and Spectator Links
 
@@ -643,7 +692,7 @@ This is the right tool when you want, say, handicaps and tees visible to the fie
 
 ### Column Views in the Admin Roster
 
-The roster table on the settings **People** tab has a row of column-view chips: **Overview**, **Membership** (clubs) or **Registration**, **Golf**, **Financial**, **Contact**, **Fields**, and **Custom**. Each swaps in a preset set of columns (for example **Financial** shows fees, paid, owes, and winnings). Select **Custom** and tap its pencil to pick and reorder your own columns. The chips can be dragged to reorder. This only changes your admin view, not what members see.
+The roster table on the settings **People** tab (the **Roster** chip, was "Field"/"Members") is a rounded card with column-view tabs along its top: **Overview**, **Membership** (clubs) or **Registration**, **Golf**, **Financial**, **Contact**, **Fields**, and **Custom**. Each swaps in a preset set of columns (for example **Financial** shows fees, paid, owes, and winnings). Select **Custom** and tap its pencil to pick and reorder your own columns. The tabs can be dragged to reorder. This only changes your admin view, not what members see.
 
 ## Custom Registration Fields
 
@@ -964,7 +1013,7 @@ Turning the auction on adds an **Auction** card to the tournament's Home tab, wi
 
 ### Ways an Admin Can Add Players
 
-From the **People** tab of any tournament, league, or club, tap add to open the **Add players** screen. It has:
+From the **People** tab of any tournament, league, or club, tap the **+ Add people** button (it hides while you scroll down the roster) and choose **Participants** or **Spectators** to open the **Add players** screen. It has:
 
 - **Search** at the top: find anyone with a Squabbit account by name (results show under **On Squabbit**). If they aren't on Squabbit, tap the **Create "name"** row.
 - **Create user** and **From spreadsheet** actions (plus **From club** for a club event): add someone who doesn't have a Squabbit account (a placeholder profile is created), or bulk-import a spreadsheet (see "CSV Import Details" below).
@@ -1057,7 +1106,7 @@ You can switch a player's type at any time from their player dialog. Moving a pa
 
 ### Promoting a Club Spectator to a Full Member
 
-In a **club**, someone who opened the club through its public link becomes a **spectator**: they can view the club but were never formally added to the roster. To make a spectator a full participating member, an admin opens the club settings' **People** tab (**Members** chip), scrolls to the **Spectators** section below the member table, taps the spectator's name, and chooses **Add user to the club**. They move up into the member table with full member access. This is admin-only.
+In a **club**, someone who opened the club through its public link becomes a **spectator**: they can view the club but were never formally added to the roster. To make a spectator a full participating member, an admin opens the club settings' **People** tab (**Roster** chip), scrolls to the **Spectators** section below the member table, taps the spectator's name, and chooses **Add user to the club**. They move up into the member table with full member access. This is admin-only.
 
 ## Player Check-In (Arrival Tracking)
 
@@ -1078,7 +1127,7 @@ See the Score Entry and Stats guide for how to actually check players in and for
 
 ### Setting a Player Limit and Enabling the Waitlist
 
-Any tournament, league, or club can have a **maximum players** limit. Set this number in the group settings. Once the limit is reached, new players cannot be added as regular participants and instead go onto the waitlist.
+Any tournament, league, or club can have a **maximum players** limit. Set this number in the group settings. Once the limit is reached, new players cannot be added as regular participants and instead go onto the waitlist. You can set the limit to **0** to make the event waitlist only: everyone who registers joins the waitlist and no one is promoted automatically, so you add people yourself.
 
 When a player cap is set, a second toggle appears: **Auto-promote from waitlist**. With it on, whenever a spot opens up (a participant unregisters, or you raise the max players limit), the first player on the waitlist is automatically moved to the players list and notified. Promoted players still need to complete their registration, including any required fees, to lock in the spot. This setting works the same way for tournaments, leagues, and clubs.
 
@@ -1109,7 +1158,7 @@ Admins can also remove a player from the waitlist entirely without adding them t
 
 ### Self-Registration onto the Waitlist
 
-If self-registration is enabled and a player registers when the tournament is already at capacity, they land on the waitlist automatically. They see a waitlist confirmation rather than a full registration confirmation. Admins are notified of all new registrations including waitlist registrations.
+If self-registration is enabled and the tournament or league is already full, the Registration card on its Home tab says so up front: it reads **Waitlist open** ("This tournament is full. Join the waitlist and we'll let you know if a spot opens", with how many are waiting) and the button reads **Join waitlist**. Registration then opens with a notice that you'll join the waitlist when you finish. A player who registers at capacity lands on the waitlist automatically and sees a waitlist confirmation rather than a full registration confirmation. Admins are notified of all new registrations including waitlist registrations.
 
 ## No-Account Access: Spectating and Scoring as a Guest
 
@@ -1150,7 +1199,7 @@ A guest can enter scores when they are on the scorecard, the round is open for e
 
 ### Self-Unregistration
 
-A guest (or any participant) can remove themselves from the event. Doing so demotes them to a **spectator**: they can still watch the leaderboard and chat, but no longer appear as a participant or enter scores.
+A guest (or any participant) can remove themselves from the event. When unregistering is allowed, open your registration (tap the Registration card on the Home tab) and tap the red **Unregister** button at the bottom left of the page (tournaments, leagues, and clubs). Doing so demotes them to a **spectator**: they can still watch the leaderboard and chat, but no longer appear as a participant or enter scores.
 
 **Your entered scores are protected when you leave.** Switching yourself to spectator (or being moved to the waitlist) never deletes a scorecard you've already entered. A full leave that would delete an entered scorecard warns you first: Squabbit asks to confirm and explains that leaving will delete your scorecard and remove your score from the leaderboard, which can't be undone. Only when you confirm are the scores removed. The same protection applies when an organizer removes a player: an accidental removal no longer silently wipes a completed round.
 
@@ -1528,7 +1577,7 @@ Skins is a per-hole competition where each hole is worth one "skin." The player 
 - **Half strokes:** A house rule that counts each handicap stroke (a "pop") as **half a stroke** when deciding a hole. A natural birdie beats a par made with a stroke, and a player who gets two strokes on a hole gets one full stroke of help. Turning Half strokes on **replaces and turns off Gross beats net** (the two are alternative ways to handle the gross-vs-net question). When it's on, each Skins cell shows this **half-pop net score**, so a value can read with a decimal (for example "3.5", or "-0.5" in score-to-par display) where a half stroke is in play.
 - **Max strokes per hole:** Caps the handicap strokes per hole by par. Set par 3s to 0 to score them gross for all players (this replaces the old Gross on par 3s switch).
 - **Holes that count:** Skins are only contested on the holes you've selected to count. Holes outside the selection are never worth a skin, and a carry-over picks up on the next hole that does count.
-- **Validate skins:** A birdie skin is held pending until the winner plays their next hole. If they make par or better on that hole, the skin is confirmed (green checkmark). If they bogey, the skin is forfeited and carries over (red). A skin won on the final hole remains pending (orange).
+- **Validate skins:** A birdie skin is held pending until the winner plays their next hole. If they make par or better on that hole, the skin is confirmed (green checkmark). If they bogey, the skin is forfeited and carries over (red). The last hole has no following hole to validate on, so a **Last hole skin** setting decides what happens there: **Awarded without validation** (the default), **Validated on the previous hole**, or **Validated on the first hole** (the winner needs par or better, net when the skins are net, on that hole). A last-hole skin that fails validation carries over like any other.
 
 **Common questions:**
 - "Why did hole 7 not have a winner even though I had the lowest score?" Another player may have matched your score, triggering a carry-over.
@@ -1583,7 +1632,7 @@ Best Ball requires a base scoring format. With Stroke as the base, the lowest st
 
 **Key organizer settings:**
 - Number of scores to use per hole (default: 1 best score). Can be 2 or more (e.g. best 2 from a team of 4).
-- Custom score count per individual hole.
+- Custom score count per individual hole: the **Scores to use per hole** setting lets the organizer set a different count for each hole. This is how to count scores by par (e.g. best 3 on par 3s, best 2 on par 4s, all 4 on par 5s): set each hole to the count for its par. There is no single "by par" switch, so set it hole by hole.
 - All birdies count: when more team members make birdies than the configured score count, all birdies count on that hole.
 - Modified variation: when both teams tie on their best hole score, the second-best score from each team is automatically used as a tiebreaker.
 - Multiply Stableford scores: when using Stableford as the base, scores are multiplied together rather than added.
@@ -1599,6 +1648,8 @@ Best Balls is mechanically identical to Best Ball. Its name emphasizes that the 
 ### Number of Top Rounds to Use (multi-round)
 
 For any multi-round tournament format, the format edit page has a **Number of top rounds to use** tile. By default, every round counts toward the total. Set it to a number to keep only that many best rounds per player or team across the tournament — for example, in a 4-round event, keeping the **3 best** rounds drops each player's worst score automatically.
+
+When only the best rounds count, a **Final round always counts** switch keeps the format's last round in every player's total even if it's their worst; the other spots go to their best other rounds. Until the final round is played, the best rounds from the others count, and its score is added once it's in. This applies to individual, team, and FedEx Cup totals.
 
 ### Top Player Scores Per Round (team-sum formats)
 
@@ -2030,7 +2081,7 @@ Your **handicap** is the single number stored on your profile. It is your portab
 
 ### Manual
 
-You type a number and it stays fixed until you update it. Good for players who have a club handicap but do not have a GHIN or WHS number, or who just want a stable starting point. To set it: go to your profile, tap **Squabbit Handicap**, tap **Source**, choose **Manual**, then tap the displayed handicap value to edit it.
+You type a number and it stays fixed until you update it. Good for players who have a club handicap but do not have a GHIN or WHS number, or who just want a stable starting point. To set it: go to your profile, tap **Squabbit Handicap**, tap **Source**, choose **Manual**, then tap the displayed handicap value to edit it. Plus handicaps can be entered down to **+15**.
 
 ### Squabbit (Auto-calculated from Your Rounds)
 
@@ -2052,9 +2103,13 @@ To link your account:
 4. Enter your **membership or GHIN number**. For most countries this is numeric; for Chile and Spain it may contain letters.
 5. Squabbit looks up your current handicap immediately and shows a confirmation.
 
-**Countries with live automatic lookup supported:** United States (via GHIN), Canada, Chile, Spain, China, India, Mexico, UAE, and Argentina (via the AAG, Asociación Argentina de Golf — enter your AAG membership number / matrícula).
+**Countries with live automatic lookup supported:** United States (via GHIN), Canada, Spain, China, India, Mexico, UAE, and Argentina (via the AAG, Asociación Argentina de Golf; enter your AAG membership number / matrícula).
 
 **Countries listed but without live lookup:** Australia, Ireland, New Zealand, and the United Kingdom. These countries do not make handicap data publicly accessible via an API. For players in these regions, you can use Squabbit's built-in calculation or set your handicap manually.
+
+**Chile:** automatic lookup is paused. The Chilean Golf Federation changed how its handicap data can be accessed, so Squabbit can't retrieve your handicap automatically for the moment. We're working with the federation to get access again; in the meantime, set your handicap manually. (The **Refresh** button is hidden for countries without lookup.)
+
+The list of countries, and the reason a country isn't available, now comes from Squabbit's servers, so it can change without an app update. Lookups for **Canada** and **Spain** were fixed in version 26.12.4; if a Canada or Spain refresh failed before, update the app and tap **Refresh**.
 
 **South Africa:** automatic lookup is not available right now. Handicaps Network Africa (HNA) moved to a new handicap platform and no longer offers a public way to look up a player's handicap, so Squabbit can't retrieve it automatically for the moment. Set your handicap manually instead. If you'd like to help, you can contact HNA at info@handicaps.co.za.
 
@@ -2325,7 +2380,7 @@ In the handicap explanation dialog on your profile:
 
 ### Step 5: Soft Cap and Hard Cap
 
-Once you have at least 20 rounds, Squabbit limits how fast your handicap can rise. It compares your newly calculated handicap with your **low handicap**: the lowest your handicap has been in the last 365 days.
+Once you have at least 20 scores, Squabbit limits how fast your handicap can rise. It compares your newly calculated handicap with your **low handicap**: the lowest your handicap has been in the 365 days before your newest score. Squabbit reads your whole year of rounds to find that low, even if you play a lot (rounds you've turned off for handicap don't count, and two 9-hole rounds pair up into one score).
 
 - **Soft cap:** if your calculated handicap is more than 3.0 above your low, the amount over 3.0 is cut in half.
 - **Hard cap:** your handicap can never rise more than 5.0 above your low.
@@ -2406,6 +2461,8 @@ Organizers can have handicaps updated automatically on the day of play. Open the
 - The first time an admin opens the event on its date, every player's tournament handicap updates once to their latest handicap (from a linked GHIN/WHS account when available, otherwise their current Squabbit Handicap).
 - Flights re-balance to match, tee times are not changed, and a message confirms how many handicaps were updated.
 - The refresh is recorded in the admin feed.
+
+This setting is on by default for new events. In a **play-window** league event (where players play on different days) it's called **Refresh handicaps when a round starts** instead: each player's handicap is updated to their latest index right before their own round starts.
 - Leave it off to keep the handicaps players had when they registered.
 
 For multi-round tournaments, the admin can also set a **per-round handicap override** that applies only to a specific round within the tournament.
@@ -2414,7 +2471,7 @@ For multi-round tournaments, the admin can also set a **per-round handicap overr
 
 Leagues have three options for how handicaps are tracked:
 
-- **Current handicap:** Each time you are added to a new league event, your tournament handicap for that event is set to your current profile handicap. Your handicap evolves event by event.
+- **Current handicap:** Each time you are added to a new league event, your tournament handicap for that event is set to your current profile handicap. Your handicap evolves event by event. When an event's handicaps are refreshed (by an admin, or automatically on event day), each player's latest profile index is pulled into the league first, so league values stay in step with your profile.
 - **Fixed Handicap:** Your handicap is locked to what it was when you joined the league. It stays the same for every event unless the admin changes it.
 - **League Events:** Your handicap is calculated using only rounds you have played within the league (or selected league seasons). Rounds outside the league are not counted. This is useful for leagues that want a self-contained handicap system.
 
@@ -2689,6 +2746,8 @@ From the format's teams page, tap **Add team**. You'll see options depending on 
 - **Randomize teams** — shuffles all participants randomly and distributes them into teams. Useful when you want fair random pairings with no handicap bias.
 - **Balance teams (by handicap)** — sorts players by handicap and pairs the best with the worst, second-best with second-worst, and so on, to create teams of roughly equal combined handicap. This requires every participant to have a handicap on file. If any are missing, the app prompts you to add them before generating.
 
+Team results in Best Ball style formats are calculated from each player's own scorecard, so teams can be built or changed after individual scores are entered (for example, a blind draw of teams after the round using **Randomize teams**) and the team results update to the new teams.
+
 When you auto-generate, the app first asks if you want to **remove existing teams**. After confirming, it asks for a **team size** (unless the format has a fixed size like 2-person teams, or Ryder Cup which is fixed at 2 teams). The team-size field defaults to the natural size for the round's game (for example a Best Ball round starts at 4), so you rarely need to change it. Then you pick a **naming style**:
 
 - **Numbered** — teams are named "Team 1", "Team 2", etc.
@@ -2707,6 +2766,12 @@ Admins can import teams from any tournament they administer. After picking the s
 ### League teams
 
 For tournaments inside a league that has team formats, the team-add menu offers an **Add league teams** option. You can select existing league teams to assign to this tournament event. League teams keep the same identity across multiple tournaments in the league, so season scoring works correctly.
+
+When you change a league team's players (or move a player to another team), the change carries over to the league's open play-window events automatically. For upcoming events you're asked **Update upcoming events?**: choose to update them too, or **Just the league**. In unplayed matches, the team's side updates with it.
+
+### Players creating their own teams
+
+Turn on **Players can create teams** (People → Settings, shown when the tournament or league has a team format) to let a registered player who isn't on a team make one. They tap **Create team**, name it (and optionally add a logo), and pick teammates from registered players who aren't on a team yet; teammates are added right away. The team goes into every team format (and, in a league, into its open and upcoming play windows). A player in a play-window event who isn't on a team is prompted to create one before starting their round.
 
 ### Team colors
 
@@ -2744,15 +2809,15 @@ A **match** is a head-to-head competition between players or teams within a tour
 
 ### Auto-scheduler
 
-From the tournament schedule view, an admin can tap the auto-scheduler action to generate matches and tee times for the round in one pass. The **Auto Scheduler** dialog has a section per format that uses matches, plus a tee times section at the bottom.
+From the tournament schedule view, an admin can tap the auto-scheduler action to generate matches and tee times for the round in one pass. The **Auto Scheduler** opens as a bottom sheet with a section per format that uses matches, plus a tee times section at the bottom, switches for each option, and **Cancel** / **Generate** buttons fixed at the bottom. Tee times don't need a format, so you can generate them before adding any. With no players yet, the sheet says to add players first; a format with no teams says its matches can't be made yet.
 
 **Rounds to schedule (all rounds at once).** On a multi-round tournament the dialog has a **Rounds to schedule** setting at the top: **All rounds** or just the current round. It's described as "Schedule every round together, or just this one. Scheduling all rounds together keeps groups from repeating across rounds." When you pick **All rounds**, the scheduler builds every empty round in a single pass and deliberately avoids putting the same players together twice, so a golfer plays with different people each round (and it accounts for earlier rounds in the same league event too). Scheduling one round at a time still works; **All rounds** is the shortcut when you want the whole event laid out with no-repeat groupings in one go.
 
 Per format, you choose:
 
 - **Clear existing matches** (wipe the format's matches for this round before generating)
-- **Generate matches** (checkbox to actually run match generation)
-- **Team creation algorithm** (when applicable: only shown when format teams are larger than the match team size, e.g., a 4-person Best Ball team needs to be split into 2-person Matchplay teams for individual matches)
+- **Generate matches** (switch to actually run match generation)
+- **Pairings** (was "Team creation"; when applicable: only shown when format teams are larger than the match team size, e.g., a 4-person Best Ball team needs to be split into 2-person Matchplay teams for individual matches)
 - **Match algorithm** (how to pair opponents)
 
 ### Match generation algorithms
@@ -2766,9 +2831,9 @@ The auto-scheduler offers the following match algorithms (availability depends o
 - **Elimination** — uses an elimination bracket. Only winners from the previous round advance to play each other. Not available in the first round (because there are no winners yet), and requires at least two winners from the previous round. Use for knockout-style brackets; pairs with the Team Elimination or Elimination format types.
 - **Seed by standings**: fills an elimination bracket's **first round** from a standings ranking instead of a random or handicap-based draw. Only offered on the first round of an Elimination or Team Elimination format. When you pick it, a **Standings to seed from** picker appears where you choose the source: the season standings of a **league format** (shown as "{format name} (league)"), or an **earlier round's leaderboard** in the same event (for example, play round 1 as strokeplay, then seed the bracket from that leaderboard). Squabbit ranks the field by that source and lays it out in standard seed order: the top seed plays the lowest, the top two seeds stay in opposite halves, and higher seeds get a first-round bye when the field isn't a power of two. When there's only one possible source, it's selected for you. For a flighted bracket, each flight seeds its own sub-bracket from the standings restricted to that flight.
 
-### Team creation algorithms (for matches)
+### Pairings algorithms (for matches)
 
-When a format has teams larger than the match team size (e.g., a 4-person team that needs to be split into 2-person pairings each round), you also pick how teammates are chosen. This sets how players are grouped into the smaller teams that play each match; for formats with **fixed sides** (like Ryder Cup) it only sets the pairings *within* each side and never moves players between sides.
+When a format has teams larger than the match team size (e.g., a 4-person team that needs to be split into 2-person pairings each round), you also pick how teammates are paired with the **Pairings** setting. It sets how each team's players are paired up for their matches; it doesn't create the teams or move players between them (so for formats with **fixed sides** like Ryder Cup, players never change sides).
 
 - **Smart Shuffle**: shuffles players into new groups within their team each round while spreading partnerships, so the same players aren't paired together in multiple rounds. Squabbit tries several draws and keeps the one with the fewest repeat partnerships.
 - **Similar Handicaps** — teammates have similar handicaps
@@ -2787,7 +2852,7 @@ The matches view (within the tournament schedule) shows every match for the roun
 
 ### Set up teams before matches
 
-For a team-based match format, **Matches** are listed below **Teams** in the format's setup so you tackle them in the right order. If you open the matches setup before any teams exist, Squabbit shows a **Set up teams first** prompt ("You need to set up teams before you can create matches.") with a **Set up teams** shortcut, so you build the teams first and then pair them into matches.
+For a team-based match format, the format's **Matches** row sits at the top of its **Teams** settings and opens the matches on the **Schedule** tab, so you tackle them in the right order. If you open a format's matches before any teams exist, the matches view shows **No teams yet** ("Matches are played between teams, so create the teams first.") with a **Set up teams** button. If the format has no game type chosen for the round yet, the matches view asks you to **Choose game type** first.
 
 ### "Not in a match" prompt
 
@@ -2803,11 +2868,13 @@ When a tournament is marked complete, all its rounds are automatically locked. R
 
 Inside any tournament, the **Schedule** tab has a row of chips at the top so you can flip between different views of the round:
 
-- **My rounds** (participants only): A big card showing your own round at a glance: your tournament round number, course, date, tee time, starting hole, the avatars of everyone in your group, and a per-nine scorecard preview. A rounded **Scorecard** button at the bottom opens your live scorecard. Non-admin participants land on **My rounds** by default so they get straight to the part that matters to them. If you have not been added to a tee time yet the chip stays available and the card shows a hint with how to get into one.
-- **Tee times**: The full schedule of every group, used by admins setting up the event and by players browsing the field.
-- **{Format} matches** (when a format uses matches): One chip per format that pairs players or teams head-to-head, so admins and players can review pairings before the round starts.
+- **{Format} matches** (or **{Format} bracket** for elimination formats; when a format uses matches): One chip per format that pairs players or teams head-to-head, so admins and players can review pairings before the round starts.
+- **Tee times**: The full schedule of every group, used by admins setting up the event and by players browsing the field. It's always in the row whenever the row shows.
+- **Pace map** (admins, and anyone with the View live locations permission): opens the live pace map.
 
-Switch between rounds using the round chips just below.
+**Your own round.** If you're playing and on a tee time, a compact **My round** banner sits at the top of the Schedule tab: when and where you start (or your score once you've begun), who you're playing with, and a button to open your scorecard. In a play-window event, before you've played, it shows the play-by date and starts your round. If you're not on a tee time yet, the list below shows where to join.
+
+Switch between rounds using the round chips at the top (shown when there's more than one round). With no tournament rounds yet, the tab says so, and admins get an **Add tournament round** button.
 
 ## Tee times
 
@@ -2817,8 +2884,8 @@ A **tee time** (also called a scorecard slot or a group) is a group of up to 8 p
 
 In the same Auto Scheduler dialog used for matches, the tee times section lets you:
 
-- **Clear existing tee times** (remove the round's current tee times before generating new ones; only shown if scorecards already exist)
-- **Generate tee times** (checkbox to actually run generation)
+- **Clear existing tee times** (remove the round's current tee times before generating new ones; only shown if scorecards already exist). Turn this on with **Generate tee times** off to just clear the round's tee times (the button reads **Clear tee times**).
+- **Generate tee times** (switch to actually run generation)
 - **Tee time creation algorithm** (how players are distributed across tee times)
 - **Players per tee time** (group size, 1 to 8, default 4)
 - **Group by flight** (when on, groups players from the same flight together with each flight going off in order; players not in any flight go last; you select which format's flights to use if more than one format has flights)
@@ -2908,7 +2975,7 @@ This is also how you handle mixed gender groups where players use different tees
 
 ### Default tees and conditional default tee rules
 
-Each course in a round has a **Default tee**: the tee a player is assigned automatically when they're added to that round, unless they've been given a specific tee of their own. You set it in the tournament edit page under the **Schedule** tab, in the round's **Course(s) and tees** section (the row reads **Default tee**, or **Default tee for {course name}** when the round has more than one course).
+Each course in a round has a **Default tee**: the tee a player is assigned automatically when they're added to that round, unless they've been given a specific tee of their own. You set it in the tournament edit page's **Setup** tab, in the round's **Course(s) and tees** section (the row reads **Default tee**, or **Default tee for {course name}** when the round has more than one course).
 
 For fields that shouldn't all play the same tee, you can add **conditional default tee rules** that assign different tees based on who the player is. Under the default tee, tap **+ Add default tee** to open the **Default tee rule** editor. There you:
 
@@ -3018,7 +3085,11 @@ When you open a scorecard, you see a grid of all players and holes. Squabbit sup
 
 The app automatically picks a layout based on your device orientation. To lock a preferred orientation, open the scorecard's overflow menu, tap the gear icon to open **Scorecard settings**, and use the **Scorecard orientation** toggle. The setting is saved on your account and follows you across every scorecard.
 
-At the top of the scorecard, a summary header shows each player's running total and their score relative to par. Tap the small arrow icon to collapse or expand it. Game chips beneath the header let you switch between the different formats and side games active on the scorecard (for example, Gross, Net Strokeplay, Stableford, or any side game you added).
+When the round has a photo, it runs to the top of the screen behind a see-through bar, with the course name and date at its bottom left. The scorecard is a white sheet that slides up over the photo as you scroll, and the bar fills in green and takes the title. At the top of the scorecard, a summary header shows each player's running total and their score relative to par. Game chips beneath the header let you switch between the different formats and side games active on the scorecard (for example, Gross, Net Strokeplay, Stableford, or any side game you added).
+
+Each player's avatar has a small dot in the colour of the tee they're playing. Tap the tee header to preview the yardages of any tee on the course, not just the tees in play.
+
+Empty score cells show a small pencil, highlighted on each player's next hole. If you're in the tournament but tap a score on a card you're not on, Squabbit tells you that only the players on that card and admins can enter its scores, and to ask an admin to add you if you're playing in that group.
 
 A live **leaderboard** is also available from the bottom navigation. Every time a score is saved it updates immediately so everyone watching can track standings in real time.
 
@@ -3077,7 +3148,7 @@ Completed scorecards can be reopened and edited subject to the permission rules 
 
 ### Refresh Course Data
 
-If a course is edited after you've already played a casual round on it, that scorecard keeps the older par, stroke index, and rating it was played under. When this happens, a **Refresh course data** action appears in the scorecard's overflow (three-dot) menu. Tapping it shows: *"This course has been edited since this round was played. Refresh to update this scorecard's par, stroke index and rating to match the current course. This may adjust the handicap differential."* Tap **Refresh** to update the round to the current course data (you'll see **"Course data refreshed."** when it's done). The action only shows when there's newer course data to pull in.
+If a course is edited after you've already played a casual round on it, that scorecard keeps the older par, stroke index, and rating it was played under. When this happens, a **Refresh course data** action appears in the scorecard's overflow (three-dot) menu. Tapping it opens the **Course versions** sheet: a timeline of the course's saved versions, with the newest tagged **Latest** and the one your round uses tagged **This round**. Tap **Show changes** on any version to see what went into it, then tap **Use latest version**, **Use this version** on an older one, or **Keep current version**. Changing the version updates the round's par, stroke index and rating, which may adjust the handicap differential (you'll see **"Course data refreshed."** when it's done). The action only shows when there's newer course data to pull in.
 
 ### Entering Hole Competition Distances (Closest to the Pin, Longest Drive)
 
@@ -3302,14 +3373,33 @@ Every saved hole score triggers an immediate leaderboard update. In tournament r
 
 All of the scorecard map's on-course aids live in a single **Map aids** menu. On the map's button rail, tap the **sliders (tune) button** to open it. The menu lists each aid as a row with a short description and its own on/off toggle (or an action):
 
+- **Offline course maps**: shown while the course's hole maps aren't all saved on your phone yet. It shows progress ("3 of 18 holes saved"), the connection (for example **No signal, retrying** or **Slow connection**), and buttons to start, pause, or stop the download. Saved hole maps work without signal. (Not on the web.)
 - **Measure distance**: measure between two points on the hole (see below). This is an action row, not a toggle.
-- **GPS**: see your location and live distances.
-- **Shot tracking**: log every shot's distance as you play.
+- **GPS**: see your location and live distances, with a **Refresh location** button. (Not on the web.)
+- **Shot tracking**: log every shot's distance as you play. This only controls recording new shots: a round's saved shots always show on the map and stay editable.
 - **Range rings**: yardage rings around you.
-- **Plays-like**: slope- and wind-adjusted yardage plus the club to hit (a **Player Pro** feature, so this row shows a gold **PRO** badge until it's unlocked; tapping it opens the Player Pro screen).
 - **Share my location**: appears only for a tournament round whose organizer has turned on the pace map. Toggle it on to let the organizer see your group on the pace map (see "Pace Map" in the leaderboards section). You're also asked once when you start the round.
+- **Caddie** (was "Plays-like"): picks your club and where to aim (see "The Caddie" below). It's a **Player Pro** feature that's free on a few holes each round, so the row shows a **PRO** badge without Pro; the switch still turns it on or off, and tapping the rest of the row opens Player Pro.
+- **Green slopes**: a heat map of how the green breaks, on holes whose green has a slope map (see "3D Holes and Green Slopes"). Also free on a few greens each round, with a **PRO** badge.
 
-Toggle any aid on or off right from the menu. An aid that doesn't apply to the current view (for example no GPS data, or a course-only preview) simply doesn't appear. During an **official event**, distance and elevation aids aren't allowed, so the plays-like row shows a grey lock instead of a toggle.
+Toggle any aid on or off right from the menu. An aid that doesn't apply to the current view (for example no GPS data, or a course-only preview) simply doesn't appear. During an **official event**, distance and elevation aids aren't allowed, so the caddie row shows a grey lock instead of a toggle.
+
+**Downloading course maps automatically.** By default, when a round starts Squabbit saves the course's hole maps (about 10 MB) so they work without signal. Turn this off with **Download course maps automatically** in your profile settings. If a hole fails to download, it's retried rather than skipped.
+
+### Reading the Hole Map
+
+The round map shows more than distances to the green:
+
+- **Expected drive landing**: from the tee, the map shows where your drive is expected to land, with the distance from the tee to the landing spot, from the landing spot to the green, and the **fairway width** there. When the fairway is much wider somewhere else, a widest-landing-zone line shows too. The drive aids hide once GPS shows you've left the tee.
+- **Par 5 lay-ups**: on a par 5, tapping a spot that's clearly a lay-up draws the tee shot, the lay-up, and the shot to the green.
+- **Tap for distances**: tap anywhere to see the distance to that spot and on to the green; tap the fairway to see its width. Your tapped spot stays until you tap again or change holes.
+- **Hazards**: hazard distance chips and the green's front and back numbers only show for trouble within reach (about your driver plus 10%).
+- **Elevation**: distance chips show the elevation change, using the hole's detailed 1 m survey data when the course has 3D, otherwise the course's general elevation data.
+- **Hole picker**: tap the hole title to open a grid of every hole and jump straight to one. Zoomed out, every hole's number shows at its tee.
+- **Your direction**: a beam under your blue dot shows which way you're facing.
+- **Pace of play** sits in the map header when the tournament shows pace.
+
+On the course page's map, you can step through every hole of the course. On a course with more than two nines, the hole title shows which nine the hole is on and the hole picker is grouped by nine.
 
 ### Measure Distance
 
@@ -3327,34 +3417,53 @@ Tap **Start** to begin. The measured line is drawn on the aerial map with the li
 
 Squabbit includes a GPS-based shot tracking feature that records individual shots during a round. Turn it on from the map's **Map aids** menu (see above). Shot data enriches the stats available after the round and can pre-populate your score entry when tracked shots fall within a reasonable range (birdie to triple bogey relative to par). Shot tracking is a deep feature with its own dedicated experience. Stats derived from it are described below.
 
-## Plays-Like Distance and Club Recommendation
+## The Caddie (Club and Aim)
 
-On the scorecard's **map view**, Squabbit can show a **plays-like** panel: it takes the raw distance to your target and adjusts it for the conditions, then recommends a club from your bag. Plays-like is a **Player Pro** feature.
+On the scorecard's **map view**, the **caddie** picks the club to hit and where to aim, like a caddie reading the hole. For every club in your bag it tries aim points at that club's distance, spreads your typical miss around each one, and works out how often each shot finds the fairway, green, rough, sand, water, or trees. The club and aim that should leave you the lowest score wins. The caddie is a **Player Pro** feature, free on **5 holes per round** without Pro (after that the card shows a locked teaser with blurred numbers and **Unlock the caddie on every hole**).
 
 ### Turning it on
 
-- Open the map's **Map aids** menu (the sliders button on the button rail) and toggle **Plays-like** on. Your choice is remembered for next time. If you don't have Player Pro yet, the row shows a **PRO** badge and tapping it opens the Player Pro screen.
-- The panel appears automatically once your target is within range (roughly your driver distance), and you can tap the map to set a target anywhere.
-- If you have no clubs in your bag yet, the panel shows the plays-like distance with an **Edit bag** prompt instead of a recommended club. Tap the recommended club (or the distance) to open your bag.
+- Open the map's **Map aids** menu (the sliders button on the button rail) and toggle **Caddie** on. Your choice is remembered for next time.
+- The caddie card sits on the left edge of the map. Closed, it shows the club and the **plays-like** distance ("plays 168 yd"); tap it to open the details. The caddie updates automatically once you're in range of the pin, and you can tap the map for a club to any spot.
+- While you're walking it shows **Walking** and **Updates when you stop**, then reads the shot from where you stop. Tap **Refresh from here** to update it on the spot. If the mapped tee is off, a **My location** pill lets you play from where you are.
+- If you have no clubs in your bag yet, the card shows the plays-like distance with an **Edit bag** prompt instead of a club.
 
-### What it adjusts for
+### What the caddie shows
 
-The panel shows the recommended club, the **plays-like distance** ("plays 168 yd"), and a row of factor cards. Each card shows how many yards that factor adds (warm color, plays longer) or removes (cool color, plays shorter):
+- **The pick**: the club, the target on the map, and its chances (for example "86% fairway") with a plain reason, such as "Finds the fairway most often", "Best chance of finding the green", or "In the water 4% of the time, vs 12% with 5 iron".
+- **Other clubs**: close alternatives, each compared with the pick (shorter or longer approach, more or less fairway, more or less trouble). When you're between clubs it can suggest a **Smooth swing** or **Hit it hard**.
+- **Trouble by kind**: it names water, sand and trees separately, checks whether a shot can climb over trees on its path, and on par 3s goes for the green while finishing on safe ground.
+- **No clear shot**: when trees block every club, the card says to punch out to the fairway and the map shows no plan.
+- **Factor cards**: how many yards each condition adds or removes, in warm colours (plays longer) or cool colours (plays shorter):
+  - **Elevation**: uphill plays longer, downhill plays shorter.
+  - **Wind**: a headwind plays longer, a tailwind plays shorter, from live weather, with an arrow for its direction. A strong crosswind moves the aim spot into the wind.
+  - **Air**: thin air (hot, humid, or high altitude) plays shorter; dense (cold, low) air plays longer.
+  - **Lie**: off the tee the lie comes from the hole's mapped outlines. Tap the **Lie** card to pick your current lie; the pick updates instantly.
 
-- **Elevation**: uphill plays longer, downhill plays shorter, using the course's elevation data. Shows a dash when the course has no elevation data.
-- **Wind**: a headwind plays longer, a tailwind plays shorter, from live weather. A pure crosswind doesn't change the distance but shows an **aim** hint ("aim 4 yd left") when it's strong enough.
-- **Air**: thin air (hot, humid, or high altitude) lets the ball fly farther, so the shot plays shorter; dense (cold, low) air plays longer. From live temperature, humidity, and altitude.
-- **Lie**: a rough or buried lie plays longer. Tap the **Lie** card to pick your current lie from a list; the recommendation updates instantly.
+Tap any factor card for a short explanation and the arithmetic behind it. Wind and air factors show a dash until live weather loads.
 
-Tap any factor card to open a short explanation plus the exact arithmetic behind that card's yardage. Wind and air factors show a dash until live weather finishes loading.
+### Your bag and your miss
+
+The caddie works from your bag. Club distances are **carry** distances (how far the ball flies before it rolls). If you entered total distances before, they've been converted to carry, so give them a quick check. In the bag you can also set **My miss**: **How much my shots spread** (tighter than most, about average for your handicap, or wider) and **Which way I usually miss** (left, no usual side, or right). Clubs you haven't set are estimated until you do.
+
+### On your watch
+
+The watch's club pill shows the caddie's club, the yards to its target on a lay-up, and **Punch out** when no shot is clear. On the watch, the plays-like distance is measured from the watch's own GPS position.
 
 ### Where it's blocked
 
-During an **official event** (a tournament where the organizer turned on official-event mode), distance and elevation aids aren't allowed, so the **Plays-like** row in the Map aids menu shows a grey lock instead of a toggle and the panel can't be turned on. Tapping it explains why.
+During an **official event** (a tournament where the organizer turned on official-event mode), elevation and wind data aren't allowed, so the **Caddie** row in the Map aids menu shows a grey lock instead of a toggle and the card can't be turned on. Tapping it explains why.
 
 ### Wind units
 
 The wind card shows speed in mph or km/h based on your **Wind unit** preference. See the settings FAQ for where to change it.
+
+## 3D Holes and Green Slopes
+
+On **select courses** (a limited set for now), Squabbit has a detailed 3D model of each hole built from aerial survey data. Course search results and the course page show a **Green slopes** badge on these courses.
+
+- **3D hole flyover**: tap the 3D button on the map (**See this hole in 3D**) to fly the hole in 3D, with live yardages, tee markers, and where your drive lands across the fairway. The flyover starts from your spot when you're on the hole. 3D is free on **3 holes per round**; **Player Pro** unlocks every hole.
+- **Green slopes**: a coloured heat map of how the green breaks, so you can see which way putts will move. Turn it on or off with **Green slopes** in Map aids. It's free on **5 greens per round** (a green only counts once you've zoomed in on it). After that the green shows frosted with a **PRO Unlock** chip that opens Player Pro.
 
 ## Courses: Creating and Editing
 
@@ -3368,11 +3477,29 @@ You reach course search wherever you pick a course (setting up a round or tourna
 - **User created courses**: courses added by the community. Off by default.
 - **Simulator courses**: simulator and indoor courses. Off by default.
 
+Search matches a course's city, state or province, and country as well as its name, so a query like "river hills texas" finds the course (name matches rank highest). Courses with 3D slope maps of most greens show a small **Green slopes** icon beside the GPS icon.
+
 Results update live as you flip the switches, and the chip shows a badge when your filters differ from the defaults. Your choices are remembered for next time. If the course you want isn't showing, turn on the matching filter (for example **User created courses**) or add it with **Add a course**.
 
 ### The Course Editor
 
-Open a course's page (from a scorecard, round setup, or course search) and choose **Edit course** from the menu. Because courses are shared, a warning titled **"This course is shared"** explains that editing changes the course details for everyone, not just you; tap **Edit for everyone** to continue.
+Open a course's page (from a scorecard, round setup, or course search) and choose **Edit course** from the menu. Courses are shared, so you're asked who the change is for (see "Saving a Course Edit" below).
+
+**Official courses** (the verified courses everyone plays) are checked before a change is saved for everyone. Choosing **For everyone** opens a **Suggest a correction** chat instead of the editor:
+
+1. Describe what needs fixing, like "Hole 7 is a par 3 now" or "The green on 12 is in the wrong spot". For pars or ratings, attach a photo of the scorecard (up to 6 photos).
+2. Squabbit's AI drafts the change as a before-and-after card. Tap **Looks right** to confirm, or **Not quite** to say what should be different. If the fix can't be put into words (for example moving a green on the map), it hands you the editor to make the change yourself, and then checks it.
+3. The result is one of: **Updated for everyone**, **Added as a temporary change** (for example a temporary green or a closed hole, with start and end dates), **Added to the simulator version**, **Saved as your own version**, or **Sent for review** (the course stays as it is until someone reviews it). If it needs proof, you're asked to **Add a photo** or **Send for review** without one.
+
+There's a daily limit on suggested changes. Choosing **Just my tournament** on an official course opens the editor for your tournament's copy only, with a banner saying the shared course stays the same.
+
+**Temporary changes** show as a notice on the course page ("Until {date}: ..."). When a temporary change alters the scorecard, new scorecards use the temporary setup until it ends. You can tap **It's over** to end a temporary change early, and scorecards go back to the course's normal setup.
+
+**Official courses can't become simulator courses.** An official course can't be marked as a simulator course or given simulator-named tees (GSPro, E6, Trackman, and so on). Instead, choose **Create simulator copy** (offered when you try, and in the course page menu) to make your own simulator copy of the course, with any edits you'd started.
+
+**Course history.** The course page menu's **Revision history** lists every saved change to the course, including ones checked by the AI.
+
+For other courses, the editor opens straight away.
 
 The editor shows:
 
@@ -3395,10 +3522,10 @@ When you finish editing a shared course, Squabbit shows a **what changed** summa
 
 If you administer upcoming or in-progress tournaments that use this course, you're then asked how far the edit should reach:
 
-- **Update everyone**: applies the changes to the shared course record for all users and all tournaments (fixing the data once corrects it everywhere).
-- **Update this tournament**: re-snapshots only the current tournament's frozen copy of the course, leaving other tournaments on their existing snapshots.
+- **For everyone**: applies the changes to the shared course record for all users and all tournaments (fixing the data once corrects it everywhere). On an official course this goes through the AI check described above.
+- **Just my tournament**: re-snapshots only your tournament's frozen copy of the course, leaving other tournaments on their existing snapshots.
 
-If you don't administer any affected tournaments, only **Update everyone** is offered. This is how an admin corrects course data mid-event without disturbing other groups' saved snapshots. (For a casual round you already played on the course, use **Refresh course data** on that scorecard, described earlier.)
+If you don't administer any affected tournaments, only **For everyone** is offered. This is how an admin corrects course data mid-event without disturbing other groups' saved snapshots. (For a casual round you already played on the course, use **Refresh course data** on that scorecard, described earlier.)
 
 ### Course Prices, Amenities, and Tee-Time Interval
 
@@ -3452,7 +3579,7 @@ When starting a casual round from the **Play** tab, tap **Course** to pick the c
 
 - On an 18-hole (two-nine) course, the picker lists **Front 9** and **Back 9**. Tap a nine to cycle it through not played, played once, and (when it's the only nine selected) **played twice** - so you can loop one nine for a full 18 when the other is being aerated. A number on each selected nine shows the play order, and a **x2** badge marks a nine played twice. Adding a second, different nine drops the "twice" option. When you pick more than one nine, a **Starting hole** row appears so you can tee off on any hole.
 - On a **9-hole course**, you're offered **Play 9 holes**, **Play the same 9 holes twice** (loops the nine for a full 18), or **Choose a different back 9** (pairs this nine with a nine from another course).
-- On a **multi-nine course** (27, 36, 45, or 54 holes), the nines are listed (by name, or as "First 9," "Second 9," and so on). Tap to select the ones you want; a number shows the play order. You can play the same nine twice (back-to-back) when it's the only nine selected, marked with a **x2** badge.
+- On a **multi-nine course** (27, 36, 45, or 54 holes), the nines are listed (by name, or as "First 9," "Second 9," and so on). No nines are picked to start with, so if you tap play without choosing, you're asked to pick them first. Tap to select the ones you want; a number shows the play order. You can play the same nine twice (back-to-back) when it's the only nine selected, marked with a **x2** badge.
 
 When you play the same nine twice, the scorecard and map spread the stroke index across both loops (odd numbers on the first pass, even on the second) instead of repeating 1-9, so they line up with where your handicap strokes fall.
 
@@ -3472,7 +3599,7 @@ Applying the change re-snapshots the pars for the new holes and recalculates the
 
 ## Course Reviews, Photos, and Notes
 
-Opening a course (from a scorecard, round setup, or course search) shows a redesigned course page. A hero photo runs across the top (when the course has one), the star-rating summary sits just below the course name and location, and a tab bar underneath splits the page into **Scorecard**, **Reviews**, **Photos**, and **Notes**.
+Opening a course (from a scorecard, round setup, or course search) shows a redesigned course page. A hero photo runs across the top (when the course has one), the star-rating summary sits just below the course name and location (with a small directions button after the location that opens the course in **Google Maps**), tappable **GPS** and **Green slopes** chips show what map data the course has, and a tab bar underneath splits the page into **Scorecard**, **Reviews**, **Photos**, and **Notes**.
 
 ### Rating and Reviewing a Course
 
@@ -3529,12 +3656,17 @@ This is separate from the **Show Stats** toggle in the score entry dialog, which
 
 ### Where Stats Live
 
-Your personal stats are on your **Profile** page, under the **Stats** tab. Chips across the top let you switch between stat categories. Stats are calculated from your completed rounds in the selected date range.
+Your personal stats are on your **Profile** page, under the **Stats** tab. Chips across the top let you switch between stat categories: **Summary**, **Handicap**, **Scoring**, **Strokes gained**, **Driving**, **Approach**, **Short Game**, **Putting**, and **Bag**. Stats are calculated from your completed rounds in the selected date range.
+
+**Compared with golfers like you.** Most stats are shown next to the average golfer at your handicap (from Shot Scope amateur data), with a pill such as "2.2 shots worse" or "About average". Tap a pill to see your number and the average side by side.
+
+**What's free.** Summary, Handicap and Scoring are free. The other categories, and any date range longer than your **last 5 rounds**, are part of **Player Pro**; without it, locked pages show their layout with the values hidden and an **Unlock with Player Pro** button.
 
 ### Date Range Filter
 
 A filter chip at the top right shows the active date range and how many rounds are included. Tap it to choose from:
 
+- **Last 5 rounds** (the free range)
 - **6 Months**
 - **Year to Date**
 - **1 Year** (the default)
@@ -3553,6 +3685,17 @@ Pull down to refresh the stats screen at any time.
 - If you haven't logged any rounds for the year yet, it shows a short "No rounds yet this year" message instead.
 
 ## Stat Categories
+
+### Summary
+
+The **Summary** tab comes first. Its free headline shows your handicap, your scoring average against the average at your handicap, and your best round. Below it:
+
+- **Where to improve** (Player Pro): the parts of your game compared with the average golfer at your handicap, on a worse-to-better scale, so you can see where you lose the most shots.
+- **Your practice plan** (Player Pro, on your own profile): tap **Get my practice plan** and Squabbit's AI coach reads your tracked rounds, holes and shots from the last 12 months, finds the parts of your game costing you the most shots, and writes drills to fix them. You need a few rounds played first. After more rounds, tap **Update with my new rounds** to refresh it. Without Player Pro, **See my first focus free** shows the plan's first focus, with the rest locked.
+
+### Strokes Gained
+
+The **Strokes gained** tab (Player Pro) shows the shots you gain (+) or lose (-) per round in each part of the game: **Off the tee**, **Approach**, **Around the green**, and **Putting**, compared with the average golfer at your handicap (or a scratch golfer), plus your strongest and weakest area. It needs fully tracked holes: track every shot on a hole, putts included.
 
 ### Handicap
 
@@ -3618,7 +3761,7 @@ The Putting tab is one of the most detailed areas, drawing on the putt count and
 
 ### Bag
 
-The Bag tab shows your median tracked distance for each club, sorted from driver to putter. Median is used rather than average so that a handful of unusual shots do not distort the typical number.
+The Bag tab shows your typical (median) tracked distance for each club, sorted from driver to putter. Median is used rather than average so that a handful of unusual shots do not distort the typical number.
 
 - If you have set up a bag in your profile, every club appears. Clubs without enough tracked shots show a dash as a placeholder.
 - If you have not set up a bag, only clubs with at least 3 tracked shots appear.
@@ -3649,7 +3792,7 @@ At the top of every tournament leaderboard you will see a row of **format chips*
 
 Below the format chips is a second row of chips for that format:
 
-- **Overall**: the cumulative result across all rounds in this format. This is the default view.
+- **Overall**: the cumulative result across all rounds in this format. This is the default view. (It's hidden for a one-round match play format, where the round view says it all.)
 - **Round 1**, **Round 2**, etc.: the leaderboard for a single round only. Round chips switch to the per-hole hole-by-hole view, where every hole shows that player's score with par-relative coloring and a "Thru" column tracks holes completed.
 - **Bracket**: only appears for Elimination or Team Elimination formats; shows the knockout bracket instead of a table.
 - **Calcutta** / **Pari-mutuel**: appears when the format has a Calcutta or pari-mutuel side pool. It shows the pot and every team or player in current finishing order, with who owns or bet on them, what they paid, and what they are winning. Payouts are marked projected until the tournament is marked completed. See the Calcutta and pari-mutuel section in the setup guide.
@@ -3658,10 +3801,10 @@ Under the round chips is a third row of **flight chips**. If the format has flig
 
 ### Columns on the overall view
 
-The overall leaderboard is a card-style table with two locked columns on the left (position and player or team) and a horizontally scrollable area on the right that holds:
+The overall leaderboard is a card-style table with two locked columns on the left (position and player or team) and a horizontally scrollable area on the right (with **Tot** as its first column) that holds:
 
 - **Pos**: the player's place. Ties are shown as "T3" and so on. If the player is tied but resolved by a countback, a small star appears next to the position. Tap the star to open a dialog explaining exactly which tie-breaker rule decided the order. Players who did not finish show **DNF**, and missed-cut players show **CUT**.
-- **Player / Team**: avatar (unless turned off), name, and optionally handicap. Tap the name to open the player actions dialog.
+- **Player / Team**: avatar (unless turned off), name, and optionally handicap (team rows show the team handicap next to the team name when handicaps are shown). Tap the name to open the player actions dialog.
 - **R1**, **R2**, etc.: that round's total in this format. Tap a cell to jump into the round's scorecard. If the player has not started yet, the cell shows a **play icon** along with their tee time so you can launch the round directly from the leaderboard.
 - **$ column** (currency symbol): only appears when the format has a purse attached. Shows each player's or team's winnings in the format's currency.
 - **Tot**: the total to date in this format. For team rows the total appears in a brand-green color. If the player or team has any manual score modifiers (see below) the modifier total appears as a small secondary line under the total ("+5" or "-2") so it is obvious the total is not just hole scores.
@@ -3670,6 +3813,10 @@ The **Tot** column header has a sort/filter icon. Tap it to open a settings dial
 
 - Sort the overall leaderboard by a specific round instead of by cumulative total.
 - Switch your **score display preference** between total strokes and score-to-par. This preference is saved per scoring type (stroke play has its own, Stableford has its own, etc.) and follows you across every tournament.
+
+### Animated place changes
+
+When the standings change, leaderboard cards slide from their old place to their new one, like an old-school scoreboard, and a green or red pill shows how many places each entry moved up or down before fading. This happens live and when you come back to a leaderboard (your phone remembers the order it last showed you). It works on tournament overall, tournament round, and league leaderboards. Cards only slide when someone's place actually changed.
 
 ### Cut line
 
@@ -3831,7 +3978,7 @@ Three sub-options let you soften the lockdown:
 
 A player can always see their own scores. The hide rule applies only to other players' totals, so the **My round** banner at the top of the leaderboard still shows your own progress.
 
-Games and Stats chips are hidden along with the leaderboard, since those views would reveal results indirectly. While results are hidden, Squabbit also holds back anything else that would give a score away: score-revealing push notifications (like first-place-change and hole-out alerts), the activity feed, the live tournament card, matchplay result colors, the Ryder Cup projected score, and elimination-bracket winners all stay hidden until results are shown.
+Tapping a hidden player's round cell or play arrow (or a team's round cell) on the leaderboard doesn't open their scorecard either. Games and Stats chips are hidden along with the leaderboard, since those views would reveal results indirectly. While results are hidden, Squabbit also holds back anything else that would give a score away: score-revealing push notifications (like first-place-change and hole-out alerts), the activity feed, the live tournament card, matchplay result colors, the Ryder Cup projected score, and elimination-bracket winners all stay hidden until results are shown.
 
 ## Auto-Scrolling Leaderboard
 
@@ -4039,7 +4186,7 @@ Permissions:
 
 ## PDFs and Printing (admin)
 
-Squabbit can print several kinds of physical assets from any tournament. Access is the same for all of them: from **Edit Tournament** tap **Print tournament assets**, which opens the **Print assets** page. That page first shows a chooser listing the available asset types as tiles: Scorecards, Cart signs, Tee sheet, Roster, Hole competition signs, and (for elimination formats) Bracket. Tap a type to open its setup and options. Printing is a **Tournament Pro** feature (see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide).
+Squabbit can print several kinds of physical assets from any tournament. Access is the same for all of them: from **Edit Tournament** tap **Print tournament assets** (in the **Utility** tab's **Print** section), which opens the **Print assets** page. That page first shows a chooser listing the available asset types as tiles: Scorecards, Cart signs, Tee sheet, Roster, Hole competition signs, and (for elimination formats) Bracket. Tap a type to open its setup and options. Printing is a **Tournament Pro** feature (see the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide). Course or pro-shop staff who aren't admins can be given the **Print event materials** role permission, which shows them just the Print section (see Roles and Permissions in the setup guide).
 
 The bottom-right button is labeled **Preview** on mobile (it generates the PDF and opens an in-app preview where you can print or share) and **Print** on web (it triggers a direct download of the PDF, and warns you up front how long it will take based on the number of pages).
 
@@ -4224,6 +4371,7 @@ Switch back to **Preview** to see how players will see the page. Changes auto-sa
 - **Text**: rich text block with formatting. Use for welcome messages, schedules, rules, prize information, etc.
 - **Image**: a single image you upload. Tap in edit mode to swap the image.
 - **Schedule** (tournaments only): renders the tournament's rounds, dates, tee-time list, and optional weather chips. There is no per-tournament configuration; the schedule is generated from the rounds you already created. If you have not entered tee times, the widget falls back to showing just the round dates.
+- **Upcoming events** (clubs and leagues): the next **3** events, soonest first, each as an event card, followed by a **See all events** card that opens the full events list. Viewers only see events they're allowed to see (members never see drafts).
 - **Map**: an interactive map pinned to the group's location. Tapping it opens the address in the device's mapping app.
 - **Contact**: shows the contact info you entered for the group (organizer name, phone, email) as a tappable list.
 - **Documents**: a list of PDFs you upload (like club rules or a course guide), each with an optional description. Anyone can tap one to open it. Hidden from viewers until it has documents.
@@ -4428,7 +4576,17 @@ The compose sheet shows the audience at the top (tap it to see the full recipien
 
 - **In-app** (free for every group): posts the message into chat. Messaging everyone posts to the group's main chat room; messaging a hand-picked subset starts a side chat with just those members. The reach count next to the chip shows how many members will get it.
 - **Email** (a **Pro** feature for the group): sends the message as a real email to every member who has an email on file. The chip shows a **PRO** badge until the group is unlocked. Tapping it when the group isn't Pro yet opens the paywall; unlocking it there selects Email for you. Only the Email channel uses the **Subject** line (an in-app message has no subject).
-- **Text** (SMS): shown as **coming soon** and not yet available.
+- **Text** (SMS, a **Pro** feature for the group): texts the message to members' phones. Like Email, it shows a **PRO** badge until the group is unlocked; unlocking it from the paywall selects Text for you. See "Texting Members" below.
+
+You can pick several channels at once (for example In-app and Text). If the in-app message posts but the email or text fails, Squabbit says so and **Send** retries just those.
+
+### Who it goes to and how it looks
+
+When you message everyone, **people chips** above the member list (**All**, **Admins**, **Playing**, and each of your custom groups, in the players table's order) narrow the audience to just those people. Picking a custom group posts the in-app message to that group's own chat channel. Spectators count as members here too.
+
+Below the channel chips, each chosen channel gets a tab that previews the one shared message as that channel will show it (an email card with the subject, a text bubble, or a chat bubble), and you edit the message right there. Each tab says who it goes to (**Goes to all {N} members** or **Goes to {N} of {M} members**); tap **Show** to see every member and untick anyone for just that channel. If nobody has an email or mobile number yet, the tab says so with a button to add them. Photos and videos in the message go out with the email only.
+
+If you close the sheet with something written, you're asked **Keep this message?**: tap **Keep draft** to finish it later on this device, or **Discard**.
 
 ### Rich-text email editor
 
@@ -4450,9 +4608,20 @@ If you'd rather paste contacts into your own mailing tool, you can copy them str
 
 Email broadcasts go only to members who have an email address on file. Each email includes an **unsubscribe link** so a member can opt out of future broadcasts from that group. Members with no email are skipped (the compose sheet shows the reachable count up front).
 
+### Texting Members
+
+Text messages only go to members who have a phone number and have **opted in** to texts from your group.
+
+- **Opting in**: when a member registers for a tournament or league, or joins a club, they can tick **Text me updates about {group}** under their phone number (it's optional, and only shown to the person whose number it is). Players who are already registered can opt in (or out) later from their registration's **Info** tab, which shows their own phone number with the text opt-in, even when other edits are locked. Club members can do the same when they edit their membership info.
+- **Inviting members**: when Text is selected, the compose sheet shows who will get the text, who has a pending invite, and who isn't opted in yet. Tap **Invite {N}** to send those members a one-time invite text; they start getting your texts once they reply **YES**. Anyone who doesn't reply isn't texted again.
+- **Opting out**: a member can reply **STOP** to any Squabbit text to stop getting texts, and **START** to get them again. The players table shows each member's text status (**Opted in**, **Invited**, **Replied STOP**, **Not opted in**, or **No phone**).
+- **Sender name**: every text starts with "Squabbit (name):". The name is your group's name unless you set a shorter **Text sender name** (tap **Edit** next to it), which leaves more room for the message.
+
+**Text credits.** Each text to one member uses **1 credit**. A text holds 160 characters per credit; an emoji or special character drops that to 70, and longer texts use 2 or more credits (the compose sheet shows how many characters you have left and what the send will cost, for example **Send (24 credits)**). Every group gets free credits each month (**100** for a tournament, **250** for a league, **400** for a club), and they're always used first. If you need more, tap **Buy credits** (on the web) to buy packs of **500 credits for $10**. Bought credits never expire and carry over month to month. In-app messages and emails are always free. A message that needs more credits than the group has left can't be sent as a text until you buy more or shorten it.
+
 ### Sent messages history
 
-The players screen's overflow menu has a **Sent messages** entry (admin-only). It lists every broadcast you've sent, newest first, each with its date, a preview, and the delivery result (how many emails were delivered, and any that failed).
+The players screen's overflow menu has a **Sent messages** entry (admin-only). It lists every broadcast you've sent, newest first, each with its date, a preview, and the delivery result (how many emails were delivered, how many members were texted and the credits used, and any that failed).
 
 ## Admin Activity Feed and Audit Log
 
@@ -4802,7 +4971,8 @@ To edit your profile, tap your avatar on the Home tab to open your profile page,
 - **Bag**: Tap the Bag row to track the clubs you carry.
 - **Distance preference**: Toggle between yards and meters for yardage display.
 - **Temperature unit**: Toggle between Fahrenheit and Celsius for weather display.
-- **Wind unit**: Toggle between mph and km/h for wind speed (used on the plays-like club recommendation panel). When left unset, the unit is inferred from your country.
+- **Wind unit**: Toggle between mph and km/h for wind speed (used on the caddie's wind card). When left unset, the unit is inferred from your country.
+- **Download course maps automatically**: On by default. When a round starts, Squabbit saves the course's hole maps (about 10 MB) so they work without signal. Turn it off to save data or storage. (Not on the web.)
 - **Language**: Override the app language independently of your device setting.
 - **Payment methods**: Save how other people can pay you (Venmo, Zelle, PayPal, Interac, PayID, or a custom "Other" provider) with a username, phone, payment link, and/or QR code. When you win a purse or owe money in a group that settles up player-to-player, others use these handles to pay you. See the Payments section for details.
 - **Profile visibility**: Choose whether your profile is **Public** or **Private**. See the next section.
@@ -4831,13 +5001,13 @@ When your profile is private, other players see a "This profile is private" wall
 
 In Profile settings, tap **Squabbit Handicap** to configure how your handicap is maintained. You have three source options:
 
-- **WHS (World Handicap System)**: Links to an external handicap authority such as GHIN (North America), Golf Canada, Golf Spain, Golf South Africa, or Golf Chile. Enter your country or region and your official account number. Once linked, your handicap is fetched automatically each time you open the app or are added to a tournament. You can also tap **Refresh** at any time to pull the latest value.
+- **WHS (World Handicap System)**: Links to an external handicap authority such as GHIN (North America), Golf Canada, or Golf Spain. Enter your country or region and your official account number. Once linked, your handicap is fetched automatically each time you open the app or are added to a tournament. You can also tap **Refresh** at any time to pull the latest value.
 - **Squabbit Handicap**: Squabbit calculates your handicap automatically from rounds you enter in the app. It updates after every completed round that is marked as counting toward handicap.
 - **Manual**: You enter a fixed number yourself. It does not change unless you edit it again.
 
 To link a WHS account, choose "WHS" as the source, then select your country or region and enter your account number (for example, a 7-digit GHIN number for US players). If the lookup succeeds, you will see a confirmation and your handicap will update. If it fails, see the WHS error section below.
 
-Countries where automatic WHS lookup is currently supported include the United States, Canada, Mexico, Chile, Spain, South Africa, China, India, and the UAE. Australia, Ireland, the United Kingdom, and New Zealand do not have publicly accessible APIs available, so automatic lookup is not supported for those regions.
+Countries where automatic WHS lookup is currently supported include the United States, Canada, Mexico, Spain, Argentina, China, India, and the UAE. Lookup for Chile and South Africa is paused for now (set your handicap manually). Australia, Ireland, the United Kingdom, and New Zealand do not have publicly accessible APIs available, so automatic lookup is not supported for those regions.
 
 ### Followers and Following
 
@@ -4861,11 +5031,11 @@ Squabbit supports eleven languages. In Profile settings tap **Language** to choo
 
 ### Changing Your Email Address
 
-If your account uses email/password sign-in, a **Change email** row appears in Profile settings showing your current address. Tap it, enter your new address, and confirm. You will need to re-enter your password for security. A verification link is then sent to the new address. Your sign-in email updates once you tap the link.
+If your account uses email/password sign-in, a **Change email** row appears in Profile settings showing your current address. Tap it, enter your new address, and confirm. You'll need to confirm it's you first: if your account also has Google or Apple sign-in, Squabbit asks you to sign in with that; otherwise you re-enter your password. A verification link is then sent to the new address. Your sign-in email updates once you tap the link.
 
 ### Changing Your Password
 
-If your account uses email/password sign-in, tap **Change password** in Profile settings. You will be prompted to confirm your identity by entering your current password, then enter a new one. A toast confirms success.
+If your account uses email/password sign-in, tap **Change password** in Profile settings. You will be prompted to confirm your identity (with your Google or Apple sign-in if your account has one, otherwise your current password), then enter a new one. A toast confirms success.
 
 ### Forgot Password
 
@@ -4971,6 +5141,7 @@ On top of the free app, Squabbit has optional paid upgrades: **Player Pro** (for
 - **Calcutta and pari-mutuel side pools**: auction players or teams, or run a betting pool, with automatic payouts
 - **Multiple admins and staff roles**: assign co-admins or limited staff roles on the tournament
 - **Registration documents**: attach waivers, rules, or terms (PDFs or links) to registration tiers
+- **Custom groups**: sort people into groups like "Ladies League" or "Employees", then filter, message and chat with each one
 - **AI scorecard import** (snap a photo of a paper scorecard and the scores fill in)
 - **Auto-scrolling leaderboard** for clubhouse TVs
 - **Full tournament stats and the AI recap, unlocked for everyone in the tournament**
@@ -4990,8 +5161,9 @@ Tournament Pro is **tournament-only**: it applies to one tournament at a time. I
 - **League stats**: season-long analytics with trends, records, and per-hole history
 - **League sponsors**: showcase sponsors on your league leaderboard and printed materials
 - **Multiple admins and staff roles**: add extra admins, or create and assign limited staff roles, to help run the league
+- **Custom groups** for the league's roster
 
-The season builder and bulk event actions used to be League Pro features; they are now free for every league.
+The **season builder** (building a whole season of events in one go) and **bulk event actions** (publish, complete, cancel, restore, move to draft, or delete several events at once) are **free for every league**. Only creating events as drafts, and scheduling a go-live or an announcement, need League Pro.
 
 League Pro is **subscription only, there is no per-event or per-league one-time unlock** (a league is ongoing). The subscription is **account-wide**: one purchase covers every league you administer. It's shared per league too, once any league admin subscribes, everyone using that league gets the League Pro features.
 
@@ -5001,8 +5173,8 @@ League Pro is **subscription only, there is no per-event or per-league one-time 
 
 **Club Pro** is the top tier. One subscription covers your whole club and **includes everything in League Pro** (and so Tournament Pro and Player Pro as well). On top of all of those, Club Pro unlocks these club tools:
 
-- **Member groups**: segment your roster into named groups
-- **Event visibility**: restrict a club event to specific member groups (rather than everyone in the club)
+- **Custom groups**: segment your roster into named groups
+- **Event visibility**: restrict a club event to specific custom groups (rather than everyone in the club)
 - **Multiple club admins and staff roles**: add extra admins, or create and assign limited staff roles (for example a Membership Manager or Event Staff), to help run the club
 - **Priority registration**: let members on chosen membership tiers register for club events before everyone else
 - **Club branding**: your own accent color and logo across the club and its events
@@ -5023,13 +5195,16 @@ Remember that **membership tiers, dues, and both Stripe and offline dues collect
 - **Full stats history** on your profile (handicap progression, scoring averages, and more)
 - **Match history**: your complete head-to-head record against anyone you play
 - **Side-game payouts**: see every side-game payout amount on a scorecard's Payouts (Results and Summary) and settle up in the app. Without Player Pro the amounts are blurred behind an **Unlock** banner
-- **Plays-like and club tips**: slope- and wind-adjusted yardages with the recommended club to hit
+- **AI practice plan**: an AI coach reads your stats and tells you what to work on, with drills for each (a free preview shows your first focus)
+- **Caddie** (was "Plays-like & club tips"): your club and target for every shot, from your own bag and misses, with slope, wind and hazards played in (free on a few holes each round)
+- **3D holes and green slopes**: fly every hole in 3D and see how each green breaks, on courses that have 3D (free on a few holes each round)
+- **Scheduled messages**: write a chat message now and have it sent later
 - **Developer API access**: create personal access tokens to read your rounds and leaderboards over the read-only REST API (see "The Developer API")
 - **Ad-free**: no sponsored posts anywhere in the app
 
-**Price:** **Player Pro Single Event** is **$5** (unlocks one event), or the **Player Pro Subscription** is **$59.99 per year** (every event you play).
+**Price:** **Player Pro Single Event** is **$5** (unlocks one event), or the **Player Pro Subscription** is **$59.99 per year** (every tournament and round you play).
 
-The **Player Pro Single Event** ($5) one-time unlocks only that one tournament's **stats and AI recap**. The other Player Pro perks (full stats history, match history, plays-like and club tips, and the ad-free experience) come only with the **Player Pro Subscription**. On the paywall, the subscription-only perks are marked with a small gold asterisk when the one-time is offered alongside.
+The **Player Pro Single Event** ($5) one-time unlocks only that one tournament's **stats and AI recap**. The other Player Pro perks (full stats history, match history, the AI practice plan, the caddie, 3D holes and green slopes, scheduled messages, and the ad-free experience) come only with the **Player Pro Subscription**. On the paywall, the subscription-only perks are marked with a small gold asterisk when the one-time is offered alongside.
 
 ### Single Event vs. Subscription
 
@@ -5206,7 +5381,7 @@ All rounds you play in Squabbit, whether social or tournament, are stored on you
 
 There is no separate "make the round live" switch, and an admin does not have to open the round for everyone. Each player simply opens their own scorecard and starts entering scores. The most direct way, and the one that works any time (including before the round day):
 
-- Open the **Schedule** tab, tap the **My rounds** chip, and tap **Scorecard** on your round card.
+- Open the **Schedule** tab and tap the scorecard button on the **My round** banner at the top.
 
 Other ways to reach the same scorecard:
 
@@ -5231,7 +5406,7 @@ If an export fails you will see a toast such as "Failed to create tournament csv
 
 Course data lives on the **course itself**, and you can edit it directly. Open the course (tap the course name on the scorecard, or find it in course search), tap the **three-dot menu**, and choose **Edit course**. In edit mode you can tap any **par**, **stroke index (S.I.)**, or **yardage** cell to change it, and edit a tee's **name, rating, and slope** from the tee selector's menu (**Edit tee**). You can add tees here too, for example a set of ladies' tees.
 
-Because a course is **shared by everyone who plays it**, Squabbit warns you that your edits will be visible to all groups using that course before you save. Fixing the data once corrects it everywhere. If you would rather not change the shared record, create your own version of the course instead.
+Because a course is **shared by everyone who plays it**, Squabbit asks who the change is for: **For everyone** (fixing the data once corrects it everywhere) or **Just my tournament**. On an **official course**, **For everyone** opens a **Suggest a correction** chat: describe the fix (attach a scorecard photo for pars or ratings) and Squabbit's AI checks it before updating the course, or sends it for review. See "Courses: Creating and Editing" in the score entry guide.
 
 ### How do I add a course that isn't in Squabbit, or a 9, 12, or 27-hole course?
 
@@ -5255,7 +5430,7 @@ An admin can change or add a course from the round itself: on the scorecard (or 
 
 There are two separate places, and confusing them is a common snag:
 
-- **The league roster** (members for the whole season): open the **league** settings, go to the **People** tab's **Field** chip, and use the **add** button. This is where you add someone to the base league so they are available in every event.
+- **The league roster** (members for the whole season): open the **league** settings, go to the **People** tab's **Roster** chip, and use the **add** button. This is where you add someone to the base league so they are available in every event.
 - **A single event** (one tournament in the league): when you add players inside an event you pick from your existing **league members**, or use **Add guest** (a one-off player for just that event) or **Add substitute** (a fill-in for an absent member). If the only choices you see are **Add guest** and **Add substitute**, you are on the event, add the person to the league's **People** tab first and they will then appear in every event.
 
 Removed a member by mistake? Add them again from the league's **People** tab; their past results stay attached to their profile.
@@ -5311,7 +5486,7 @@ Your WHS handicap is refreshed automatically when you open the app. If you recen
 
 Two different numbers are involved, and mixing them up is the usual source of confusion:
 
-- The **tournament handicap** is the player's handicap **for this event**. An admin can **always** change it: open the event settings' **People** tab (**Field** chip), tap the player, tap their **handicap**, and enter a new value in the **Edit handicap** dialog. It is captured from the player's index when they join and stays fixed for the event unless you change or refresh it. For a multi-round tournament you can also set a **per-round handicap override** that applies to a single round.
+- The **tournament handicap** is the player's handicap **for this event**. An admin can **always** change it: open the event settings' **People** tab (**Roster** chip), tap the player, tap their **handicap**, and enter a new value in the **Edit handicap** dialog. It is captured from the player's index when they join and stays fixed for the event unless you change or refresh it. For a multi-round tournament you can also set a **per-round handicap override** that applies to a single round.
 - The player's **handicap** lives on **their own profile**. An admin can only edit that for a player **they created who has not registered yet**. Once a player registers and manages their own account, only **they** can change their handicap (from Profile settings). If you need a different number for your event, change the **tournament handicap** instead, which always works.
 
 If the player's handicap is linked to **WHS/GHIN**, tapping their handicap also offers a **Refresh** option that re-pulls their official index. If tapping seems to do nothing, make sure you are an **admin** and are opening the player from the **People** tab's roster, not the read-only leaderboard. Only admins can edit or refresh a player's tournament handicap.
