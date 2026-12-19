@@ -219,7 +219,7 @@
 
         <img class="article-img" src="images/courseMenu.webp" alt="A course page's top-right menu open, showing Share course, Request course GPS, and Edit course" style="max-width: min(440px, 100%);">
 
-        <h2>Courses are shared</h2>
+        <h2 id="shared">Courses are shared</h2>
         <p>Before you edit anything, it's important to know that Squabbit courses are <strong>shared</strong>. There is one copy of each course, and
         everyone who looks it up or plays it sees the same details. When you save your edits, Squabbit asks <strong>Who should these changes apply
         to?</strong> Choose <strong>For everyone</strong> to update the shared course for every player and tournament that uses it, or
@@ -235,14 +235,60 @@
         </div>
 
         <h2>Opening a course to edit it</h2>
-        <p>Open the course you want to change, then:</p>
+        <p>Open the course you want to change, tap the menu button in the top corner, and choose <strong>Edit course</strong>. What happens next
+        depends on the course.</p>
+        <p><strong>On an official course</strong> (one Squabbit looks after), Squabbit asks who the change is for. <strong>For everyone</strong> opens a
+        short chat where you describe the fix, and <strong>Just my tournament</strong> lets you change your tournament's copy in the editor. See
+        <a href="#official">Suggesting a fix to an official course</a>.</p>
+        <p><strong>On any other course</strong>, Squabbit asks how you want to make the change:</p>
         <ul>
-            <li>Tap the menu button in the top corner and choose <strong>Edit course</strong>.</li>
-            <li>The page switches to <strong>Edit course</strong> mode, with a <strong>Save</strong> button in the top corner. On an official course,
-            Squabbit first asks who the change is for (see <a href="#official">below</a>).</li>
+            <li><strong>Scan a scorecard</strong>: take photos of the card and Squabbit fills in the tees, yardages, pars and stroke indexes.</li>
+            <li><strong>Enter manually</strong>: change the values yourself.</li>
         </ul>
-        <p>In edit mode you can tap the course name or location to change them, edit the scorecard values, and open more options (such as fixing units,
-        viewing history, or requesting deletion) from the menu.</p>
+        <p>Either way the page switches to edit mode, with a <strong>Save</strong> button in the top corner. Tap the course name or location to change
+        them, and tap scorecard values to edit them. <strong>Edit hole locations</strong> (where <strong>Map view</strong> normally is) lets you move
+        the tees and greens on the map. The menu has more options: <strong>Fix meters and yards</strong>, <strong>Scan scorecard</strong>,
+        <strong>Swap front 9 and back 9</strong>, <strong>Change number of holes</strong>, <strong>Swap two holes</strong>,
+        <strong>Request deletion</strong>, and <strong>Exit edit mode</strong> to leave without saving.</p>
+        <p>When you tap <strong>Save</strong>, Squabbit asks who the change applies to (see <a href="#shared">Courses are shared</a>). If you choose
+        <strong>For everyone</strong>, it also asks <strong>Why the change?</strong>, for example <strong>Current data was incorrect</strong>,
+        <strong>Temporary change (construction or maintenance)</strong> or <strong>Updated after a course re-rating</strong>, which helps keep course
+        data accurate for everyone.</p>
+
+        <h2 id="official">Suggesting a fix to an official course</h2>
+        <p>Official courses are used by every golfer for real rounds and handicaps, so you don't edit them directly. Instead you tell Squabbit what's
+        wrong, and the change is checked before it's saved. Open the course, tap the menu, and choose <strong>Edit course</strong>. Squabbit asks who
+        the change is for:</p>
+        <ul>
+            <li><strong>For everyone</strong>: describe what needs fixing, and the change is checked before it's saved for every player.</li>
+            <li><strong>Just my tournament</strong>: pick one of your tournaments and edit its copy in the normal editor. The shared course stays the same,
+            so there is nothing to check.</li>
+        </ul>
+        <p>Choosing <strong>For everyone</strong> opens <strong>Suggest a correction</strong>, a short chat:</p>
+        <ol>
+            <li>Describe the fix in a sentence, like "Hole 7 is a par 3 now" or "The green on 12 is in the wrong spot".</li>
+            <li>For pars, stroke indexes or ratings, tap <strong>Add photo</strong> and attach a photo of the scorecard (up to 6 photos). For
+            conditions like winter tees, a photo of the sign at the course helps.</li>
+            <li>Squabbit shows <strong>Here's the change</strong>. Tap <strong>Looks right</strong> to go ahead, or <strong>Not quite</strong> to
+            say what should be different.</li>
+        </ol>
+        <img class="article-img" src="images/suggestCorrection.webp" alt="The Suggest a correction chat: a golfer says hole 5 is playing as a par 3 from 140 yards until April 1, and Squabbit replies with Here's the change, with Not quite and Looks right buttons" style="max-width: min(420px, 100%);">
+        <p>Squabbit then tells you what happened:</p>
+        <ul>
+            <li><strong>Updated for everyone</strong>: the course is fixed for every player.</li>
+            <li><strong>Added as a temporary change</strong>: for something short-term like construction or winter tees. The course page shows the
+            change with its dates, and new scorecards use the temporary setup until it ends. Tap <strong>It's over</strong> on the course page to end it early for everyone.</li>
+            <li><strong>Add proof to update it for everyone</strong>: a scoring change needs something to back it up. Tap <strong>Add a photo</strong>,
+            or <strong>Send for review</strong> if you don't have one.</li>
+            <li><strong>Sent for review</strong>: someone from Squabbit checks it. The course stays as it is until then.</li>
+            <li><strong>Added to the simulator version</strong> or <strong>Saved as your own version</strong>: when the change only makes sense for
+            simulator play or for you, it goes there instead and you can open it straight away.</li>
+            <li><strong>Make this change in the editor</strong>: some changes are better made by hand. Tap
+            <strong>Open the editor</strong>, make the change, then tap <strong>Save</strong>.</li>
+        </ul>
+        <p>If you make a change in the editor yourself, saving it for everyone opens the same chat titled <strong>Explain your change</strong>: say what
+        you changed and why, and add a photo of the scorecard or a sign if you have one. There is a daily limit on course changes, so if you hit it, try
+        again the next day.</p>
 
         <h2>Editing tees</h2>
         <p>A tee is a set of tee boxes (for example Gold, Blue, or White) with its own rating, slope, and per-hole yardages. In edit mode, use the tee
@@ -272,41 +318,6 @@
         allocation. Tap a stroke-index cell for a hole to open the <strong>Enter handicap for hole</strong> dialog, pick the number for that hole, and
         it's applied. Each stroke index should be used only once across the course.</p>
 
-        <h2 id="official">Suggesting a fix to an official course</h2>
-        <p>Official courses are used by every golfer for real rounds and handicaps, so you don't edit them directly. Instead you tell Squabbit what's
-        wrong, and the change is checked before it's saved. Open the course, tap the menu, and choose <strong>Edit course</strong>. Squabbit asks who
-        the change is for:</p>
-        <ul>
-            <li><strong>For everyone</strong>: describe what needs fixing, and the change is checked before it's saved for every player.</li>
-            <li><strong>Just my tournament</strong>: pick one of your tournaments and edit its copy in the normal editor. The shared course stays the same,
-            so there is nothing to check.</li>
-        </ul>
-        <p>Choosing <strong>For everyone</strong> opens <strong>Suggest a correction</strong>, a short chat:</p>
-        <ol>
-            <li>Describe the fix in a sentence, like "Hole 7 is a par 3 now" or "The green on 12 is in the wrong spot".</li>
-            <li>For pars, stroke indexes or ratings, tap <strong>Add photo</strong> and attach a photo of the scorecard (up to 6 photos). For
-            conditions like winter tees, a photo of the sign at the course helps.</li>
-            <li>Squabbit shows <strong>Here's the change</strong>. Tap <strong>Looks right</strong> to go ahead, or <strong>Not quite</strong> to
-            say what should be different.</li>
-        </ol>
-        <!-- SCREENSHOT NEEDED: Course page on an official course, Suggest a correction sheet mid-chat: the golfer's message ("Hole 7 is a par 3 now") with an attached scorecard photo, and the "Here's the change" card with Looks right / Not quite buttons. -->
-        <p>Squabbit then tells you what happened:</p>
-        <ul>
-            <li><strong>Updated for everyone</strong>: the course is fixed for every player.</li>
-            <li><strong>Added as a temporary change</strong>: for something short-term like construction or winter tees. The course page shows the
-            change with its dates, and new scorecards use the temporary setup until it ends. Tap <strong>It's over</strong> on the course page to end it early for everyone.</li>
-            <li><strong>Add proof to update it for everyone</strong>: a scoring change needs something to back it up. Tap <strong>Add a photo</strong>,
-            or <strong>Send for review</strong> if you don't have one.</li>
-            <li><strong>Sent for review</strong>: someone from Squabbit checks it. The course stays as it is until then.</li>
-            <li><strong>Added to the simulator version</strong> or <strong>Saved as your own version</strong>: when the change only makes sense for
-            simulator play or for you, it goes there instead and you can open it straight away.</li>
-            <li><strong>Make this change in the editor</strong>: some changes are better made by hand. Tap
-            <strong>Open the editor</strong>, make the change, then tap <strong>Save</strong>.</li>
-        </ul>
-        <p>If you make a change in the editor yourself, saving it for everyone opens the same chat titled <strong>Explain your change</strong>: say what
-        you changed and why, and add a photo of the scorecard or a sign if you have one. There is a daily limit on course changes, so if you hit it, try
-        again the next day.</p>
-
         <h2>Fixing yardages entered in meters vs yards</h2>
         <p>Sometimes a course is entered with distances in the wrong unit, so every hole looks too long or too short. To fix the whole card at once, open
         the menu in edit mode and choose <strong>Fix meters and yards</strong>. The dialog lets you tell Squabbit that the numbers are actually in the
@@ -319,8 +330,8 @@
         to apply the correction across every hole.</p>
 
         <h2 id="history">Viewing the edit history</h2>
-        <p>Because courses are shared, Squabbit keeps a record of edits. In edit mode, open the menu and choose <strong>Revision history</strong> to see
-        the list of prior edits. Each entry shows who made the edit and when. Tap an entry to open the revision details, where you can see exactly what
+        <p>Because courses are shared, Squabbit keeps a record of edits. Open the menu on any course page (you don't need to be editing) and choose
+        <strong>Revision history</strong> to see the list of prior edits. Each entry shows who made the edit and when. Tap an entry to open the revision details, where you can see exactly what
         changed, field by field (for example a hole's par, stroke index, yardage, or a tee's rating and slope).</p>
 
         <img class="article-img" src="images/revisionHistory.webp" alt="The Revision history list: each entry shows who edited the course and when, with a chevron to open that revision" style="max-width: min(460px, 100%);">
