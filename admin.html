@@ -162,6 +162,15 @@
                         <select class="form-select form-select-sm" id="from-blog-select" style="width: auto;">
                             <option value="">From blog post...</option>
                         </select>
+                        <button class="btn btn-outline-secondary btn-sm" id="manage-blog-btn" type="button">Manage list</button>
+                    </div>
+                    <div id="blog-manage-panel" class="border rounded p-3 mb-3 d-none">
+                        <p class="small text-muted mb-2">Hide a post to take it out of the "From blog post" list. It isn't deleted from the blog or the showcase.</p>
+                        <div id="blog-manage-list"></div>
+                        <div id="blog-hidden-section" class="mt-3 d-none">
+                            <div class="small fw-semibold mb-1">Hidden</div>
+                            <div id="blog-hidden-list"></div>
+                        </div>
                     </div>
                     <div id="showcase-result" class="alert d-none"></div>
                     <div id="showcase-list">

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, setDoc, deleteDoc, getDocs, query, orderBy, limit, startAfter, Timestamp } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+import { collection, doc, getDoc, setDoc, deleteDoc, getDocs, query, orderBy, limit, startAfter, Timestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js';
 
 const URL_TYPES = ['youtube', 'instagram', 'facebook', 'tiktok', 'blog', 'twitter', 'x', 'other'];
@@ -347,11 +347,65 @@ async function getUsedShowcaseUrls() {
     return used;
 }
 
+// Blog posts hidden from the "From blog post" list, by URL path. Kept under a parent doc that never exists, so
+// the app's squabbitShowcase collection query (the carousel) never sees it; the existing admin write rule covers it.
+function blogDropdownSettingsRef() {
+    return doc(db, 'squabbitShowcase', '_admin', 'settings', 'blogDropdown');
+}
+
+async function getHiddenBlogPaths() {
+    try {
+        const snap = await getDoc(blogDropdownSettingsRef());
+        return new Set(snap.exists() ? (snap.data().hiddenPaths || []) : []);
+    } catch (_) {
+        return new Set();
+    }
+}
+
+function blogPath(href) {
+    try {
+        return new URL(href, window.location.origin).pathname;
+    } catch (_) {
+        return href;
+    }
+}
+
+async function setBlogPostHidden(href, hidden) {
+    const path = blogPath(href);
+    try {
+        await setDoc(blogDropdownSettingsRef(), { hiddenPaths: hidden ? arrayUnion(path) : arrayRemove(path) }, { merge: true });
+    } catch (e) {
+        showcaseResult('Error updating the list: ' + e.message, false);
+        return;
+    }
+    await loadBlogPosts();
+}
+
+function renderBlogManageRow(post, hidden) {
+    const row = document.createElement('div');
+    row.className = 'd-flex align-items-center justify-content-between gap-2 py-1 border-bottom';
+    const title = document.createElement('span');
+    title.className = 'small' + (hidden ? ' text-muted' : '');
+    title.textContent = post.title;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm ' + (hidden ? 'btn-outline-primary' : 'btn-outline-secondary');
+    btn.textContent = hidden ? 'Show' : 'Hide';
+    btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        await setBlogPostHidden(post.href, !hidden);
+    });
+    row.append(title, btn);
+    return row;
+}
+
 async function loadBlogPosts() {
     const select = document.getElementById('from-blog-select');
     // Drop any previously-added blog options, keeping the placeholder.
     while (select.options.length > 1) select.remove(1);
-    const usedUrls = await getUsedShowcaseUrls();
+    const [usedUrls, hiddenPaths] = await Promise.all([getUsedShowcaseUrls(), getHiddenBlogPaths()]);
+    const shown = [];
+    const hidden = [];
     try {
         const resp = await fetch('/blog.html');
         const html = await resp.text();
@@ -362,17 +416,30 @@ async function loadBlogPosts() {
             const imgSrc = link.querySelector('.blog-image')?.getAttribute('src') || '';
             const href = link.getAttribute('href') || '';
             // Skip posts already added to the showcase.
-            if (href && usedUrls.has(normalizeUrl(href))) return;
-            if (title) {
-                const opt = document.createElement('option');
-                opt.value = JSON.stringify({ title, imgSrc, href });
-                opt.textContent = title;
-                select.appendChild(opt);
+            if (!title || (href && usedUrls.has(normalizeUrl(href)))) return;
+            const post = { title, imgSrc, href };
+            if (href && hiddenPaths.has(blogPath(href))) {
+                hidden.push(post);
+                return;
             }
+            shown.push(post);
+            const opt = document.createElement('option');
+            opt.value = JSON.stringify(post);
+            opt.textContent = title;
+            select.appendChild(opt);
         });
     } catch (_) {
         // blog.html not available — leave dropdown empty
     }
+
+    const list = document.getElementById('blog-manage-list');
+    list.innerHTML = '';
+    if (!shown.length) list.innerHTML = '<p class="small text-muted mb-0">No posts left in the list.</p>';
+    shown.forEach(post => list.appendChild(renderBlogManageRow(post, false)));
+    const hiddenList = document.getElementById('blog-hidden-list');
+    hiddenList.innerHTML = '';
+    hidden.forEach(post => hiddenList.appendChild(renderBlogManageRow(post, true)));
+    document.getElementById('blog-hidden-section').classList.toggle('d-none', !hidden.length);
 }
 
 function createFromBlogPost(data) {
@@ -429,6 +496,11 @@ export function initShowcase(fireDb, fireStorage) {
     });
 
     document.getElementById('add-showcase-btn').addEventListener('click', () => openShowcaseForm());
+    document.getElementById('manage-blog-btn').addEventListener('click', () => {
+        const panel = document.getElementById('blog-manage-panel');
+        panel.classList.toggle('d-none');
+        document.getElementById('manage-blog-btn').textContent = panel.classList.contains('d-none') ? 'Manage list' : 'Done';
+    });
     document.getElementById('cancel-showcase-btn').addEventListener('click', closeShowcaseForm);
     document.getElementById('add-url-btn').addEventListener('click', () => addUrlRow());
     document.getElementById('save-showcase-btn').addEventListener('click', saveShowcaseItem);
