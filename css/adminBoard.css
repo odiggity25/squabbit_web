@@ -239,8 +239,6 @@
 
 .sort-option:focus-visible { outline: 2px solid var(--sq-500); }
 
-/* Newest is a fixed order, so moving a card to the top or bottom means nothing there. */
-.is-newest .card-move button { visibility: hidden; }
 
 .column-add-btn {
     width: 24px;

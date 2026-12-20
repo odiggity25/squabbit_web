@@ -289,6 +289,12 @@ async function sendToEnd(cardId, end) {
     if (!card) return;
     const column = cardsInOrder(columnOf(card));
     const edge = end === 'top' ? column[0] : column[column.length - 1];
+    // A date-sorted list can't show the move, so switch Open back to the saved order.
+    if (sortsByNewest(columnOf(card))) {
+        openSort = 'order';
+        localStorage.setItem(OPEN_SORT_KEY, openSort);
+        render();
+    }
     if (!edge || edge === card) return;
     const previousPosition = card.boardPosition;
     card.boardPosition = end === 'top' ? positionBetween(null, edge) : positionBetween(edge, null);
