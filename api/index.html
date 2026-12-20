@@ -149,6 +149,7 @@
             font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
             color: #fff; background: var(--green); border-radius: 5px; padding: 3px 7px; flex: none;
         }
+        .verb.write { background: var(--gold-ink); }
         .ep-path { font-family: var(--mono); font-size: 0.96rem; font-weight: 500; color: #16211a; flex: 1; min-width: 0; word-break: break-all; }
         .ep-path .var { color: var(--var); }
         .chev { color: var(--faint); font-size: 0.9rem; transition: transform 0.18s ease; flex: none; }
@@ -174,6 +175,13 @@
         }
         .param input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(28, 124, 67, 0.12); }
         .param .hint { font-size: 0.76rem; color: var(--faint); margin-top: 5px; line-height: 1.4; }
+        .body-input {
+            width: 100%; min-height: 150px; resize: vertical; font-family: var(--mono); font-size: 0.85rem; line-height: 1.5;
+            border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
+            background: var(--surface); color: var(--ink); outline: none; transition: border-color 0.15s ease;
+        }
+        .body-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(28, 124, 67, 0.12); }
+        .body-input + .hint { font-size: 0.76rem; color: var(--faint); margin-top: 5px; line-height: 1.4; }
 
         .code {
             position: relative; background: var(--console); border-radius: 11px;
@@ -324,7 +332,13 @@
                 { path: '/tournaments/{id}/rounds', desc: 'Every player’s rounds in the event.', params: [P.idT, P.limit, P.from, P.to, P.cursor],
                   sample: '{\n  "tournamentId": "t_3Qa",\n  "rounds": [\n    { "id": "r_9bX", "userId": "u_7Qd", "courseName": "Pebble Beach",\n      "grossScore": 74, "scoreToPar": "+2" }\n  ],\n  "nextCursor": null\n}' },
                 { path: '/tournaments/{id}/players', desc: 'The event roster: each player’s id, name, and handicap. Join to rounds by userId.', params: [P.idT, P.limit, P.cursor],
-                  sample: '{\n  "tournamentId": "t_3Qa",\n  "players": [\n    { "userId": "u_7Qd", "name": "Alex Player", "role": "Organizer",\n      "participationType": "Participant", "handicap": 8.3,\n      "registeredOnSquabbit": true }\n  ],\n  "nextCursor": null\n}' }
+                  sample: '{\n  "tournamentId": "t_3Qa",\n  "players": [\n    { "userId": "u_7Qd", "name": "Alex Player", "role": "Organizer",\n      "participationType": "Participant", "handicap": 8.3,\n      "registeredOnSquabbit": true }\n  ],\n  "nextCursor": null\n}' },
+                { path: '/tournaments/{id}/players', method: 'PATCH',
+                  desc: 'Set players’ handicaps for an event, up to 200 at a time. Event admins only. If any row is invalid, nothing is changed.',
+                  params: [P.idT],
+                  bodyHint: 'Get each userId from GET /tournaments/{id}/players. Handicaps run from -15 to 70: a plus handicap is negative (+2.0 is -2.0), and values are rounded to one decimal. handicap is the only field you can set. Sending this changes real data.',
+                  body: '{\n  "players": [\n    { "userId": "u_7Qd", "handicap": 12.4 },\n    { "userId": "u_9Fk", "handicap": -2.0 }\n  ]\n}',
+                  sample: '{\n  "tournamentId": "t_3Qa",\n  "updated": 2,\n  "players": [\n    { "userId": "u_7Qd", "name": "Alex Player", "role": "Organizer",\n      "participationType": "Participant", "handicap": 12.4,\n      "registeredOnSquabbit": true },\n    { "userId": "u_9Fk", "name": "Sam Golfer", "role": null,\n      "participationType": "Participant", "handicap": -2.0,\n      "registeredOnSquabbit": false }\n  ],\n  "flightPlacements": [\n    { "formatId": "f_1", "formatName": "Stroke Play", "flightId": "fl_b",\n      "flightName": "B Flight", "userId": "u_7Qd" }\n  ],\n  "warnings": []\n}\n\nflightPlacements lists players this call placed into a flight. As in the app,\na player who had no flight joins the first flight their new handicap matches;\nplayers already in a flight are never moved. warnings lists formats where\nthat couldn\u2019t be done automatically (flights by playing handicap or by age):\nplace those players on the Teams & flights screen in the app.\n\nIf scorecards already exist and the event assigns tees by handicap range,\nreview tees in the app: the API doesn\u2019t move existing scorecards.\n\nIf any row is invalid (400, nothing written):\n{\n  "error": {\n    "code": "invalid_request",\n    "message": "1 player could not be updated. No changes were made.",\n    "details": [\n      { "index": 1, "userId": "u_9Fk", "reason": "not_in_tournament" }\n    ]\n  }\n}\n\nRow reasons: not_in_tournament, handicap_out_of_range,\nhandicap_not_a_number, duplicate_user, missing_user_id,\nfield_not_editable, nothing_to_update, invalid_row.' }
             ]
         },
         {
@@ -367,9 +381,29 @@
         return BASE + path + (query.length ? '?' + query.join('&') : '');
     }
 
-    function curlText(ep, values) {
+    function methodOf(ep) { return ep.method || 'GET'; }
+
+    // The request body as one line of JSON for curl, or the raw text if it
+    // doesn't parse yet (mid-edit), so the curl still shows what was typed.
+    function compactBody(text) {
+        try { return JSON.stringify(JSON.parse(text)); } catch (e) { return String(text || '').replace(/\s*\n\s*/g, ' '); }
+    }
+
+    function curlText(ep, values, bodyText) {
         var token = getToken() || 'YOUR_TOKEN';
-        return 'curl -H "Authorization: Bearer ' + token + '" \\\n  ' + buildUrl(ep, values);
+        if (methodOf(ep) === 'GET') {
+            return 'curl -H "Authorization: Bearer ' + token + '" \\\n  ' + buildUrl(ep, values);
+        }
+        return 'curl -X ' + methodOf(ep) + ' \\\n' +
+            '  -H "Authorization: Bearer ' + token + '" \\\n' +
+            '  -H "Content-Type: application/json" \\\n' +
+            "  -d '" + compactBody(bodyText) + "' \\\n" +
+            '  ' + buildUrl(ep, values);
+    }
+
+    function readBody(body) {
+        var input = body.querySelector('textarea[data-body]');
+        return input ? input.value : null;
     }
 
     function readValues(body) {
@@ -382,7 +416,7 @@
 
     function refreshRequest(ep, body) {
         var values = readValues(body);
-        body.querySelector('[data-curl]').textContent = curlText(ep, values);
+        body.querySelector('[data-curl]').textContent = curlText(ep, values, readBody(body));
     }
 
     function render() {
@@ -415,7 +449,7 @@
         summary.className = 'ep-head';
         summary.innerHTML =
             '<span class="ep-top">' +
-                '<span class="verb">GET</span>' +
+                '<span class="verb' + (methodOf(ep) === 'GET' ? '' : ' write') + '">' + methodOf(ep) + '</span>' +
                 '<span class="ep-path">' + pathHtml(ep.path) + '</span>' +
                 '<i class="bi bi-chevron-right chev"></i>' +
             '</span>' +
@@ -448,6 +482,24 @@
                 grid.appendChild(cell);
             });
             body.appendChild(grid);
+        }
+
+        // Request body (write endpoints only)
+        if (ep.body) {
+            var bLabel = document.createElement('div');
+            bLabel.className = 'section-label';
+            bLabel.textContent = 'Request body';
+            body.appendChild(bLabel);
+            var bodyInput = document.createElement('textarea');
+            bodyInput.className = 'body-input';
+            bodyInput.setAttribute('data-body', '');
+            bodyInput.setAttribute('spellcheck', 'false');
+            bodyInput.value = ep.body;
+            body.appendChild(bodyInput);
+            var bHint = document.createElement('div');
+            bHint.className = 'hint';
+            bHint.textContent = ep.bodyHint || '';
+            body.appendChild(bHint);
         }
 
         // Request (curl)
@@ -488,7 +540,7 @@
 
         // Wire up
         refreshRequest(ep, body);
-        body.querySelectorAll('input[data-param]').forEach(function (input) {
+        body.querySelectorAll('input[data-param], textarea[data-body]').forEach(function (input) {
             input.addEventListener('input', function () { refreshRequest(ep, body); });
         });
         reqCode.querySelector('.copy').addEventListener('click', function () {
@@ -513,11 +565,18 @@
             flashHint(body, 'Fill in the ID parameter first.'); return;
         }
         var url = buildUrl(ep, values);
+        var init = { method: methodOf(ep), headers: { 'Authorization': 'Bearer ' + token } };
+        if (methodOf(ep) !== 'GET') {
+            var bodyText = readBody(body) || '';
+            try { JSON.parse(bodyText); } catch (e) { flashHint(body, 'The request body isn’t valid JSON yet.'); return; }
+            init.headers['Content-Type'] = 'application/json';
+            init.body = bodyText;
+        }
         btn.disabled = true;
         btn.innerHTML = '<span class="spin"></span>Sending';
         respWrap.innerHTML = '';
 
-        fetch(url, { headers: { 'Authorization': 'Bearer ' + token } })
+        fetch(url, init)
             .then(function (res) {
                 return res.text().then(function (text) { return { status: res.status, ok: res.ok, text: text }; });
             })
