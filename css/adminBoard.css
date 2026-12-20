@@ -236,7 +236,7 @@
 .sort-option:focus-visible { outline: 2px solid var(--sq-500); }
 
 /* Newest is a fixed order, so moving a card to the top or bottom means nothing there. */
-.is-newest .card-move { visibility: hidden; }
+.is-newest .card-move button { visibility: hidden; }
 
 .column-add-btn {
     width: 24px;
@@ -323,6 +323,27 @@
 
 .card-move-btn:hover { background: #f1f5f9; color: var(--sq-text); }
 .card-move-btn:focus-visible { outline: 2px solid var(--sq-500); }
+
+.card-claude-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.card-claude-btn:hover { color: #c2410c; background: #fff4ed; }
+
+.card-claude-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #c2410c;
+    text-decoration: none;
+}
+
+.card-claude-link:hover { text-decoration: underline; }
 
 .card-desc {
     display: none;

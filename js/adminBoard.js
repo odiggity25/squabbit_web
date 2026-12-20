@@ -116,6 +116,16 @@ function resolveButtonsHtml(card, extraClass) {
         `<button type="button" class="resolve-btn ${extraClass} r-${resolution.status}" data-resolve="${resolution.status}" data-id="${escapeHtml(card.id)}"><i class="bi ${resolution.icon}"></i> ${resolution.label}</button>`).join('');
 }
 
+// Opens a new Claude Code session (desktop app, Orrie's Mac) in the squabbit repo with a
+// draft prompt that works this card through the /idea command. The draft isn't sent until he
+// presses send. The prompt can't start with "/" (the app refuses those from links).
+const CLAUDE_FOLDER = '/Users/orrie/code/squabbit';
+
+function claudeSessionUrl(card) {
+    const prompt = `Work on ideas-board idea ${card.id} ("${cardTitle(card)}") using the /idea command.`;
+    return `claude://code/new?${new URLSearchParams({ folder: CLAUDE_FOLDER, q: prompt }).toString()}`;
+}
+
 function cardHtml(card) {
     const marker = card.isPrivate
         ? '<span class="card-tag card-tag-private" title="Only you can see this card"><i class="bi bi-lock-fill"></i> Private</span>'
@@ -123,7 +133,7 @@ function cardHtml(card) {
     return `<li class="card" data-id="${escapeHtml(card.id)}" tabindex="0">
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
         ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
-        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}<span class="card-move"><button type="button" class="card-move-btn" data-send="top" title="Send to the top of the list" aria-label="Send to the top of the list"><i class="bi bi-arrow-up"></i></button><button type="button" class="card-move-btn" data-send="bottom" title="Send to the bottom of the list" aria-label="Send to the bottom of the list"><i class="bi bi-arrow-down"></i></button></span></span>
+        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}<span class="card-move"><a class="card-move-btn card-claude-btn" href="${claudeSessionUrl(card)}" title="Open in Claude" aria-label="Open in Claude"><i class="bi bi-stars"></i></a><button type="button" class="card-move-btn" data-send="top" title="Send to the top of the list" aria-label="Send to the top of the list"><i class="bi bi-arrow-up"></i></button><button type="button" class="card-move-btn" data-send="bottom" title="Send to the bottom of the list" aria-label="Send to the bottom of the list"><i class="bi bi-arrow-down"></i></button></span></span>
         <span class="card-resolve">${resolveButtonsHtml(card, 'resolve-btn-small')}</span>
     </li>`;
 }
@@ -241,7 +251,7 @@ function wireColumns() {
     });
     boardEl.querySelectorAll('.card').forEach((cardEl) => {
         cardEl.addEventListener('click', (event) => {
-            if (event.target.closest('.card-tag-idea')) return;
+            if (event.target.closest('.card-tag-idea, .card-claude-btn')) return;
             const moveButton = event.target.closest('[data-send]');
             if (moveButton) {
                 sendToEnd(cardEl.dataset.id, moveButton.dataset.send);
@@ -500,6 +510,7 @@ function openCard(cardId) {
     document.getElementById('card-desc').value = card.isPrivate ? card.description || '' : '';
     dupePickerEl.hidden = true;
     document.getElementById('card-resolve').innerHTML = resolveButtonsHtml(card, '');
+    document.getElementById('card-claude').href = claudeSessionUrl(card);
     const originalEl = document.getElementById('card-original');
     if (card.isPrivate) {
         originalEl.innerHTML = '';
