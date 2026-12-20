@@ -75,10 +75,28 @@ function positionOf(card) {
     return Number.MAX_SAFE_INTEGER;
 }
 
-function cardsIn(status) {
+// The Open column can show the board order or newest first. Remembered per browser.
+// Newest is a view only: it never rewrites boardPosition.
+const OPEN_SORT_KEY = 'adminBoard.openSort';
+let openSort = localStorage.getItem(OPEN_SORT_KEY) === 'newest' ? 'newest' : 'order';
+
+function createdMillis(card) {
+    return card.createdAt?.toMillis?.() || 0;
+}
+
+function cardsInOrder(status) {
     return cards
         .filter((card) => columnOf(card) === status)
         .sort((a, b) => positionOf(a) - positionOf(b) || (b.voteCount || 0) - (a.voteCount || 0));
+}
+
+function sortsByNewest(status) {
+    return status === 'open' && openSort === 'newest';
+}
+
+function cardsIn(status) {
+    const ordered = cardsInOrder(status);
+    return sortsByNewest(status) ? ordered.sort((a, b) => createdMillis(b) - createdMillis(a)) : ordered;
 }
 
 async function loadCards() {
@@ -105,7 +123,7 @@ function cardHtml(card) {
     return `<li class="card" data-id="${escapeHtml(card.id)}" tabindex="0">
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
         ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
-        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}</span>
+        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}<span class="card-move"><button type="button" class="card-move-btn" data-send="top" title="Send to the top of the list" aria-label="Send to the top of the list"><i class="bi bi-arrow-up"></i></button><button type="button" class="card-move-btn" data-send="bottom" title="Send to the bottom of the list" aria-label="Send to the bottom of the list"><i class="bi bi-arrow-down"></i></button></span></span>
         <span class="card-resolve">${resolveButtonsHtml(card, 'resolve-btn-small')}</span>
     </li>`;
 }
@@ -141,32 +159,63 @@ function render() {
     renderColumnChips();
     boardEl.innerHTML = visibleColumns.map((column) => {
         const columnCards = cardsIn(column.status);
-        const addForm = ADD_CARD_STATUSES.has(column.status)
+        const canAdd = ADD_CARD_STATUSES.has(column.status);
+        const addForm = canAdd && addingIn === column.status
             ? `<form class="add-card" data-status="${column.status}">
                     <input class="add-card-input" placeholder="Add a private card" maxlength="200" aria-label="New private card title" />
                </form>`
             : '';
-        return `<section class="column col-${column.status}">
-            <h2 class="column-head"><span>${column.label}</span><span class="column-count">${columnCards.length}</span></h2>
+        return `<section class="column col-${column.status}${sortsByNewest(column.status) ? ' is-newest' : ''}">
+            <h2 class="column-head"><span>${column.label} <span class="column-count">${columnCards.length}</span></span><span class="column-head-end">${column.status === 'open' ? openSortHtml() : ''}${canAdd ? `<button type="button" class="column-add-btn${addingIn === column.status ? ' is-on' : ''}" data-add-card="${column.status}" title="Add a private card" aria-label="Add a private card to ${column.label}"><i class="bi bi-plus-lg"></i></button>` : ''}</span></h2>
             ${addForm}
             <ul class="column-cards" data-status="${column.status}">${columnCards.map(cardHtml).join('')}</ul>
         </section>`;
     }).join('');
     subEl.textContent = `${cards.length} cards`;
     wireColumns();
+    if (addingIn) boardEl.querySelector('.add-card-input')?.focus();
 }
+
+// The add box only shows after tapping + in a column header, and stays open for adding several.
+let addingIn = null;
+
+function setAddingIn(status) {
+    addingIn = status;
+    render();
+}
+
+function openSortHtml() {
+    const option = (value, label) =>
+        `<button type="button" class="sort-option${openSort === value ? ' is-on' : ''}" data-open-sort="${value}" aria-pressed="${openSort === value}">${label}</button>`;
+    return `<span class="sort-switch" role="group" aria-label="Sort Open">${option('order', 'Order')}${option('newest', 'Newest')}</span>`;
+}
+
+boardEl.addEventListener('click', (event) => {
+    const addButton = event.target.closest('[data-add-card]');
+    if (addButton) {
+        setAddingIn(addingIn === addButton.dataset.addCard ? null : addButton.dataset.addCard);
+        return;
+    }
+    const option = event.target.closest('[data-open-sort]');
+    if (!option || option.dataset.openSort === openSort) return;
+    openSort = option.dataset.openSort;
+    localStorage.setItem(OPEN_SORT_KEY, openSort);
+    render();
+});
 
 function wireColumns() {
     boardEl.querySelectorAll('.column-cards').forEach((listEl) => {
         // eslint-disable-next-line no-undef
         Sortable.create(listEl, {
             group: 'board',
+            // Newest order is fixed, so cards can leave or join the column but not be reordered in it.
+            sort: !sortsByNewest(listEl.dataset.status),
             animation: 150,
             delay: 150,
             delayOnTouchOnly: true,
             ghostClass: 'card-ghost',
             dragClass: 'card-drag',
-            filter: '.card-tag-idea, .card-resolve',
+            filter: '.card-tag-idea, .card-resolve, .card-move',
             preventOnFilter: false,
             onEnd: (event) => onCardDropped(event),
         });
@@ -180,10 +229,24 @@ function wireColumns() {
             inputEl.value = '';
             createPrivateCard(title, formEl.dataset.status);
         });
+        const inputEl = formEl.querySelector('input');
+        inputEl.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setAddingIn(null);
+        });
+        // Leaving an empty box closes it. Wait a tick so a click on + toggles it instead of reopening it.
+        inputEl.addEventListener('blur', () => setTimeout(() => {
+            if (inputEl.isConnected && !inputEl.value.trim() && document.activeElement !== inputEl
+                && addingIn === formEl.dataset.status) setAddingIn(null);
+        }, 150));
     });
     boardEl.querySelectorAll('.card').forEach((cardEl) => {
         cardEl.addEventListener('click', (event) => {
             if (event.target.closest('.card-tag-idea')) return;
+            const moveButton = event.target.closest('[data-send]');
+            if (moveButton) {
+                sendToEnd(cardEl.dataset.id, moveButton.dataset.send);
+                return;
+            }
             const resolveButton = event.target.closest('[data-resolve]');
             if (resolveButton) {
                 resolveCard(cardEl.dataset.id, resolveButton.dataset.resolve);
@@ -210,6 +273,25 @@ function positionBetween(before, after) {
     return Date.now();
 }
 
+// Moves a card to the top or bottom ('top' | 'bottom') of its column's saved order.
+async function sendToEnd(cardId, end) {
+    const card = cards.find((candidate) => candidate.id === cardId);
+    if (!card) return;
+    const column = cardsInOrder(columnOf(card));
+    const edge = end === 'top' ? column[0] : column[column.length - 1];
+    if (!edge || edge === card) return;
+    const previousPosition = card.boardPosition;
+    card.boardPosition = end === 'top' ? positionBetween(null, edge) : positionBetween(edge, null);
+    render();
+    try {
+        await updateDoc(doc(db, 'featureRequests', cardId), { boardPosition: card.boardPosition, updatedAt: serverTimestamp() });
+    } catch (error) {
+        card.boardPosition = previousPosition;
+        render();
+        showToast(`Couldn't move the card: ${error.message}`, { error: true });
+    }
+}
+
 async function onCardDropped(event) {
     const cardId = event.item.dataset.id;
     const card = cards.find((candidate) => candidate.id === cardId);
@@ -218,8 +300,13 @@ async function onCardDropped(event) {
     const siblingIds = [...event.to.querySelectorAll('.card')].map((el) => el.dataset.id);
     const index = siblingIds.indexOf(cardId);
     const byId = (id) => cards.find((candidate) => candidate.id === id);
-    const before = index > 0 ? byId(siblingIds[index - 1]) : null;
-    const after = index < siblingIds.length - 1 ? byId(siblingIds[index + 1]) : null;
+    let before = index > 0 ? byId(siblingIds[index - 1]) : null;
+    let after = index < siblingIds.length - 1 ? byId(siblingIds[index + 1]) : null;
+    if (sortsByNewest(newColumn)) {
+        // Dropped into Open while it shows newest: put it at the top of the real order.
+        before = null;
+        after = cardsInOrder(newColumn).find((candidate) => candidate !== card) || null;
+    }
 
     const previous = { status: card.status, boardPosition: card.boardPosition, boardBlocked: card.boardBlocked || false };
     const updates = { boardPosition: positionBetween(before, after) };
