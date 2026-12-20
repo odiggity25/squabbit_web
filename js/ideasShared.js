@@ -120,8 +120,11 @@ export function categoryChip(category) {
     return `<span class="category-chip">${escapeHtml(label)}</span>`;
 }
 
+// Every public query must filter out private board cards: the Firestore rules only
+// let sysAdmins read docs with isPrivate == true, and reject a list query that
+// could return one.
 function ideaFilterConstraints(statuses, category) {
-    const constraints = [];
+    const constraints = [where('isPrivate', '==', false)];
     const allStatusKeys = Object.keys(STATUS_LABELS);
     if (Array.isArray(statuses) && statuses.length < allStatusKeys.length) {
         constraints.push(where('status', 'in', statuses));
@@ -162,8 +165,8 @@ export async function fetchIdeas({ statuses = null, category = 'all', sort = 'to
 export async function fetchIdeaStats() {
     const col = collection(db, 'featureRequests');
     const [openSnap, shippedSnap] = await Promise.all([
-        getCountFromServer(query(col, where('status', 'in', ['open', 'planned', 'in_progress']))),
-        getCountFromServer(query(col, where('status', '==', 'shipped'))),
+        getCountFromServer(query(col, where('isPrivate', '==', false), where('status', 'in', ['open', 'planned', 'in_progress']))),
+        getCountFromServer(query(col, where('isPrivate', '==', false), where('status', '==', 'shipped'))),
     ]);
     return { total: openSnap.data().count, shipped: shippedSnap.data().count };
 }

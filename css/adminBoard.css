@@ -1,0 +1,254 @@
+/* Admin board: ideas as cards in status columns. Builds on ideas.css tokens. */
+
+.board-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eef2ef;
+}
+
+.board-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 16px 24px 4px;
+}
+
+.board-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Bitter', serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--sq-800);
+    text-decoration: none;
+    align-self: center;
+}
+
+.board-sub {
+    color: var(--sq-muted);
+    font-size: 0.9rem;
+}
+
+.board-public-link {
+    margin-left: auto;
+    font-size: 0.9rem;
+}
+
+.board-gate {
+    padding: 80px 24px;
+    text-align: center;
+    color: var(--sq-muted);
+}
+
+.board-btn {
+    background: var(--sq-600);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font: 600 0.95rem 'Outfit', sans-serif;
+    cursor: pointer;
+}
+
+.board-btn:hover { background: var(--sq-700); }
+
+.board-btn-quiet {
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--sq-muted);
+    font: 500 0.95rem 'Outfit', sans-serif;
+    cursor: pointer;
+}
+
+.board-btn-quiet:hover { background: #f1f5f9; color: var(--sq-text); }
+
+/* ---------------- Columns ---------------- */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(210px, 1fr));
+    gap: 14px;
+    padding: 12px 24px 40px;
+    overflow-x: auto;
+    align-items: start;
+}
+
+.column {
+    --col-accent: #94a3b8;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    border-top: 4px solid var(--col-accent);
+    padding: 10px 8px 8px;
+    min-height: 120px;
+}
+
+/* The accent matches the status badge colour on the public ideas page. */
+.col-open { --col-accent: #94a3b8; }
+.col-planned { --col-accent: #f59e0b; }
+.col-in_progress { --col-accent: #3b82f6; }
+.col-shipped { --col-accent: var(--sq-500); }
+.col-declined { --col-accent: #cbd5e1; }
+
+.column-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 6px 10px;
+    font-family: 'Bitter', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--sq-text);
+}
+
+.column-count {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--sq-muted);
+}
+
+.column-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ---------------- Cards ---------------- */
+
+.card {
+    background: #fff;
+    border: 1px solid var(--sq-line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: grab;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    user-select: none;
+}
+
+.card:hover { border-color: var(--sq-300); }
+
+.card:focus-visible {
+    outline: 2px solid var(--sq-500);
+    outline-offset: 1px;
+}
+
+.card-title {
+    font-size: 0.93rem;
+    line-height: 1.35;
+    color: var(--sq-text);
+}
+
+.col-declined .card-title { color: var(--sq-muted); }
+
+.card-meta { display: flex; gap: 8px; }
+
+.card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--sq-muted);
+    text-decoration: none;
+}
+
+a.card-tag-idea:hover { color: var(--sq-600); }
+
+.card-tag-private { color: #7c5e10; }
+
+.card-ghost { opacity: 0.35; }
+
+.card-drag { transform: rotate(1.5deg); box-shadow: 0 6px 18px rgba(19, 64, 41, 0.18); }
+
+/* ---------------- Add card ---------------- */
+
+.add-card { margin: 0 0 8px; }
+
+.add-card-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px dashed #c4ccc8;
+    background: transparent;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font: 0.93rem 'Outfit', sans-serif;
+}
+
+.add-card-input:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--sq-500);
+    background: #fff;
+}
+
+/* ---------------- Card dialog ---------------- */
+
+.card-dialog {
+    width: min(460px, calc(100vw - 32px));
+    border: 0;
+    border-radius: 14px;
+    padding: 20px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.card-dialog::backdrop { background: rgba(13, 51, 32, 0.35); }
+
+.card-dialog-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--sq-muted);
+    margin: 0 0 4px;
+}
+
+.card-dialog-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    background: #f4f4f6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: 1rem 'Outfit', sans-serif;
+    margin-bottom: 14px;
+}
+
+.card-dialog-input:focus { outline: 2px solid var(--sq-400); }
+
+.card-original {
+    font-size: 0.88rem;
+    color: var(--sq-muted);
+    margin-bottom: 8px;
+}
+
+.card-original:empty { display: none; }
+
+.card-original-title { font-weight: 600; color: var(--sq-text); margin: 0 0 4px; }
+
+.card-original-desc {
+    margin: 0 0 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.card-dialog-actions { display: flex; align-items: center; gap: 6px; }
+
+.card-dialog-actions .spacer { flex: 1; }
+
+@media (max-width: 700px) {
+    .board-header, .board { padding-left: 12px; padding-right: 12px; }
+    .board { grid-template-columns: repeat(5, 82vw); scroll-snap-type: x mandatory; }
+    .column { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-drag { transform: none; }
+}

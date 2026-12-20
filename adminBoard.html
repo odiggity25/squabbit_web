@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Board | Squabbit admin</title>
+    <link rel="icon" type="image/x-icon" href="assets/icon_transparent.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="/css/ideas.css?v=20261220" rel="stylesheet" />
+    <link href="/css/adminBoard.css?v=20261220" rel="stylesheet" />
+</head>
+<body class="board-body">
+    <header class="board-header">
+        <a class="board-brand" href="/admin.html"><img src="/assets/icon_transparent.png" alt="" width="26" height="26" />Board</a>
+        <span class="board-sub" id="board-sub"></span>
+        <a class="board-public-link" href="/ideas.html" target="_blank" rel="noopener">Public ideas page <i class="bi bi-box-arrow-up-right"></i></a>
+    </header>
+
+    <main id="board-gate" class="board-gate">
+        <p id="board-gate-text">Loading…</p>
+        <button id="board-signin" class="board-btn" hidden>Sign in</button>
+    </main>
+
+    <main id="board" class="board" hidden></main>
+
+    <dialog id="card-dialog" class="card-dialog">
+        <form method="dialog" id="card-form">
+            <label class="card-dialog-label" for="card-title">Title</label>
+            <input id="card-title" class="card-dialog-input" maxlength="200" required />
+            <div id="card-desc-wrap">
+                <label class="card-dialog-label" for="card-desc">Notes</label>
+                <textarea id="card-desc" class="card-dialog-input" rows="6"></textarea>
+            </div>
+            <div id="card-original" class="card-original"></div>
+            <div class="card-dialog-actions">
+                <button type="button" id="card-archive" class="board-btn-quiet"><i class="bi bi-archive"></i> Archive</button>
+                <span class="spacer"></span>
+                <button type="button" id="card-cancel" class="board-btn-quiet">Cancel</button>
+                <button type="submit" id="card-save" class="board-btn">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="ideas-toast" id="ideas-toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+    <script type="module" src="/js/adminBoard.js?v=20261220"></script>
+</body>
+</html>

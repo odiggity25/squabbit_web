@@ -9,8 +9,9 @@ import {
     signInWithCustomToken,
     GoogleAuthProvider,
     sendPasswordResetEmail,
+    connectAuthEmulator,
 } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js';
-import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
 import { getStorage } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js';
 import { getFunctions } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-functions.js';
 
@@ -28,6 +29,15 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 export const functions = getFunctions(app);
+
+// Local testing only: on localhost, ?emulator=<firestorePort>,<authPort> points the
+// ideas pages at local Firebase emulators instead of production.
+const emulatorParam = new URLSearchParams(location.search).get('emulator');
+if (emulatorParam && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+    const [firestorePort, authPort] = emulatorParam.split(',').map(Number);
+    connectFirestoreEmulator(db, 'localhost', firestorePort);
+    connectAuthEmulator(auth, `http://localhost:${authPort}`, { disableWarnings: true });
+}
 
 const googleProvider = new GoogleAuthProvider();
 
