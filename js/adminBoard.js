@@ -18,6 +18,7 @@ import {
     query,
     where,
     getDocs,
+    onSnapshot,
     doc,
     updateDoc,
     addDoc,
@@ -44,7 +45,6 @@ function columnOf(card) {
     return card.boardBlocked ? BLOCKED : card.status;
 }
 // Columns with an "Add a private card" box at the top.
-const ADD_CARD_STATUSES = new Set(['open', 'planned']);
 // Ways to close out a card. Private cards only get Shipped and Declined.
 const RESOLUTIONS = [
     { status: 'shipped', label: 'Shipped', icon: 'bi-check2-circle' },
@@ -99,11 +99,79 @@ function cardsIn(status) {
     return sortsByNewest(status) ? ordered.sort((a, b) => createdMillis(b) - createdMillis(a)) : ordered;
 }
 
-async function loadCards() {
-    const snap = await getDocs(query(collection(db, 'featureRequests'), where('boardArchived', '==', false)));
-    cards = snap.docs
-        .map((snapDoc) => ({ id: snapDoc.id, ...snapDoc.data() }))
-        .filter((card) => !card.mergedIntoId && BOARD_STATUSES.has(card.status));
+// ---------------- Live updates ----------------
+// The board listens to Firestore, so a status changed anywhere else (a /idea session, a
+// script, the public page) moves the card here too. Each doc keeps ONE object for the life
+// of the page (cardsById), so undo closures and optimistic edits still point at the card
+// the listener updates. Our own writes come back through here with the same values.
+
+const cardsById = new Map();
+let unsubscribeCards = null;
+let dragging = false;
+let renderPending = false;
+
+function belongsOnBoard(card) {
+    return !card.mergedIntoId && BOARD_STATUSES.has(card.status);
+}
+
+function applySnapshot(snapshot) {
+    snapshot.docChanges().forEach((change) => {
+        const id = change.doc.id;
+        let card = cardsById.get(id);
+        if (change.type === 'removed') {
+            // Left the query (boardArchived set) or deleted.
+            if (card) cards = cards.filter((candidate) => candidate !== card);
+            return;
+        }
+        const data = change.doc.data({ serverTimestamps: 'estimate' });
+        if (card) {
+            Object.assign(card, data);
+        } else {
+            card = { id, ...data };
+            cardsById.set(id, card);
+        }
+        const onBoard = cards.includes(card);
+        if (belongsOnBoard(card) && !onBoard) cards.push(card);
+        if (!belongsOnBoard(card) && onBoard) cards = cards.filter((candidate) => candidate !== card);
+    });
+}
+
+// Redrawing mid-drag, with a card's dialog open, or while typing a new card would undo what
+// Orrie is doing, so hold the redraw until he's done (drop, dialog close, or the add box's
+// own redraw).
+function scheduleRender() {
+    const typingNewCard = !!boardEl.querySelector('.add-card-input')?.value.trim();
+    if (dragging || dialogEl.open || typingNewCard) {
+        renderPending = true;
+        return;
+    }
+    render();
+}
+
+dialogEl.addEventListener('close', () => {
+    if (renderPending) render();
+});
+
+function listenToCards() {
+    if (unsubscribeCards) unsubscribeCards();
+    let firstLoad = true;
+    return new Promise((resolve, reject) => {
+        unsubscribeCards = onSnapshot(
+            query(collection(db, 'featureRequests'), where('boardArchived', '==', false)),
+            (snapshot) => {
+                applySnapshot(snapshot);
+                if (firstLoad) {
+                    firstLoad = false;
+                    resolve();
+                } else {
+                    scheduleRender();
+                }
+            },
+            (error) => {
+                if (firstLoad) reject(error);
+                else showToast(`Live updates stopped: ${error.message}. Reload the page.`, { error: true });
+            });
+    });
 }
 
 function resolutionsFor(card) {
@@ -172,19 +240,19 @@ chipsEl.addEventListener('click', (event) => {
 });
 
 function render() {
+    renderPending = false;
     const visibleColumns = COLUMNS.filter((column) => !hiddenColumns.has(column.status));
     boardEl.style.gridTemplateColumns = `repeat(${visibleColumns.length}, minmax(190px, 1fr))`;
     renderColumnChips();
     boardEl.innerHTML = visibleColumns.map((column) => {
         const columnCards = cardsIn(column.status);
-        const canAdd = ADD_CARD_STATUSES.has(column.status);
-        const addForm = canAdd && addingIn === column.status
+        const addForm = addingIn === column.status
             ? `<form class="add-card" data-status="${column.status}">
                     <input class="add-card-input" placeholder="Add a private card" maxlength="200" aria-label="New private card title" />
                </form>`
             : '';
         return `<section class="column col-${column.status}${sortsByNewest(column.status) ? ' is-newest' : ''}">
-            <h2 class="column-head"><span>${column.label} <span class="column-count">${columnCards.length}</span></span><span class="column-head-end">${column.status === 'open' ? openSortHtml() : ''}${canAdd ? `<button type="button" class="column-add-btn${addingIn === column.status ? ' is-on' : ''}" data-add-card="${column.status}" title="Add a private card" aria-label="Add a private card to ${column.label}"><i class="bi bi-plus-lg"></i></button>` : ''}</span></h2>
+            <h2 class="column-head"><span>${column.label} <span class="column-count">${columnCards.length}</span></span><span class="column-head-end">${column.status === 'open' ? openSortHtml() : ''}${`<button type="button" class="column-add-btn${addingIn === column.status ? ' is-on' : ''}" data-add-card="${column.status}" title="Add a private card" aria-label="Add a private card to ${column.label}"><i class="bi bi-plus-lg"></i></button>`}</span></h2>
             ${addForm}
             <ul class="column-cards" data-status="${column.status}">${columnCards.map(cardHtml).join('')}</ul>
         </section>`;
@@ -235,7 +303,11 @@ function wireColumns() {
             dragClass: 'card-drag',
             filter: '.card-tag-idea, .card-resolve, .card-move',
             preventOnFilter: false,
-            onEnd: (event) => onCardDropped(event),
+            onStart: () => { dragging = true; },
+            onEnd: (event) => {
+                dragging = false;
+                onCardDropped(event);
+            },
         });
     });
     boardEl.querySelectorAll('.add-card').forEach((formEl) => {
@@ -473,10 +545,9 @@ async function mergeInto(targetId) {
     cards = cards.filter((candidate) => candidate !== source);
     render();
     try {
-        const result = await mergeRequests({ sourceId: source.id, targetId });
+        await mergeRequests({ sourceId: source.id, targetId });
         await updateDoc(doc(db, 'featureRequests', source.id), { status: 'duplicate', updatedAt: serverTimestamp() });
-        target.voteCount = (target.voteCount || 0) + (result.data?.votesMerged || 0);
-        render();
+        // The listener brings in the target's new vote count.
         showToast(`Merged into "${cardTitle(target)}".`);
     } catch (error) {
         cards.push(source);
@@ -485,8 +556,11 @@ async function mergeInto(targetId) {
     }
 }
 
-async function createPrivateCard(title, status) {
-    const topCard = cardsIn(status)[0];
+// A card added in Blocked is an Open card with boardBlocked set (Blocked isn't a status).
+async function createPrivateCard(title, column) {
+    const topCard = cardsInOrder(column)[0];
+    const blocked = column === BLOCKED;
+    const status = blocked ? 'open' : column;
     const data = {
         title,
         description: '',
@@ -494,6 +568,7 @@ async function createPrivateCard(title, status) {
         status,
         isPrivate: true,
         boardArchived: false,
+        boardBlocked: blocked,
         boardPosition: topCard ? positionBetween(null, topCard) : Date.now(),
         authorUserId: myUserDocId,
         authorName: '',
@@ -507,8 +582,8 @@ async function createPrivateCard(title, status) {
         updatedAt: serverTimestamp(),
     };
     try {
-        const ref = await addDoc(collection(db, 'featureRequests'), data);
-        cards.push({ id: ref.id, ...data });
+        // The listener adds the card (it fires as soon as the write is made locally).
+        await addDoc(collection(db, 'featureRequests'), data);
         render();
     } catch (error) {
         showToast(`Couldn't add the card: ${error.message}`, { error: true });
@@ -632,6 +707,8 @@ signInButton.addEventListener('click', () => requireUser());
 
 async function start(user) {
     if (!user) {
+        if (unsubscribeCards) unsubscribeCards();
+        unsubscribeCards = null;
         showGate('Sign in with your Squabbit admin account.', { showSignIn: true });
         return;
     }
@@ -641,7 +718,7 @@ async function start(user) {
         return;
     }
     try {
-        await loadCards();
+        await listenToCards();
     } catch (error) {
         showGate(`Couldn't load the board: ${error.message}`);
         return;
