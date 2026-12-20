@@ -31,10 +31,18 @@ const COLUMNS = [
     { status: 'open', label: 'Open' },
     { status: 'planned', label: 'Planned' },
     { status: 'in_progress', label: 'In progress' },
+    { status: 'blocked', label: 'Blocked' },
     { status: 'shipped', label: 'Shipped' },
     { status: 'declined', label: 'Declined' },
 ];
-const BOARD_STATUSES = new Set(COLUMNS.map((column) => column.status));
+// Blocked is a board-only column: a blocked card keeps its public status (shown as before
+// on the ideas page) and carries boardBlocked: true. Every other column is a public status.
+const BLOCKED = 'blocked';
+const BOARD_STATUSES = new Set(COLUMNS.map((column) => column.status).filter((status) => status !== BLOCKED));
+
+function columnOf(card) {
+    return card.boardBlocked ? BLOCKED : card.status;
+}
 // Columns with an "Add a private card" box at the top.
 const ADD_CARD_STATUSES = new Set(['open', 'planned']);
 // Ways to close out a card. Private cards only get Shipped and Declined.
@@ -69,7 +77,7 @@ function positionOf(card) {
 
 function cardsIn(status) {
     return cards
-        .filter((card) => card.status === status)
+        .filter((card) => columnOf(card) === status)
         .sort((a, b) => positionOf(a) - positionOf(b) || (b.voteCount || 0) - (a.voteCount || 0));
 }
 
@@ -97,13 +105,41 @@ function cardHtml(card) {
     return `<li class="card" data-id="${escapeHtml(card.id)}" tabindex="0">
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
         ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
-        <span class="card-meta">${marker}</span>
+        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}</span>
         <span class="card-resolve">${resolveButtonsHtml(card, 'resolve-btn-small')}</span>
     </li>`;
 }
 
+// Columns can be hidden from the header chips. Remembered per browser.
+const HIDDEN_COLUMNS_KEY = 'adminBoard.hiddenColumns';
+const hiddenColumns = new Set(JSON.parse(localStorage.getItem(HIDDEN_COLUMNS_KEY) || '[]'));
+const chipsEl = document.getElementById('column-chips');
+
+function renderColumnChips() {
+    chipsEl.innerHTML = COLUMNS.map((column) => {
+        const shown = !hiddenColumns.has(column.status);
+        const count = cards.filter((card) => columnOf(card) === column.status).length;
+        return `<button type="button" class="column-chip chip-${column.status}${shown ? ' is-on' : ''}" data-status="${column.status}" aria-pressed="${shown}">
+            ${column.label} <span class="column-chip-count">${count}</span>
+        </button>`;
+    }).join('');
+}
+
+chipsEl.addEventListener('click', (event) => {
+    const chip = event.target.closest('[data-status]');
+    if (!chip) return;
+    const status = chip.dataset.status;
+    if (hiddenColumns.has(status)) hiddenColumns.delete(status);
+    else if (hiddenColumns.size < COLUMNS.length - 1) hiddenColumns.add(status);
+    localStorage.setItem(HIDDEN_COLUMNS_KEY, JSON.stringify([...hiddenColumns]));
+    render();
+});
+
 function render() {
-    boardEl.innerHTML = COLUMNS.map((column) => {
+    const visibleColumns = COLUMNS.filter((column) => !hiddenColumns.has(column.status));
+    boardEl.style.gridTemplateColumns = `repeat(${visibleColumns.length}, minmax(190px, 1fr))`;
+    renderColumnChips();
+    boardEl.innerHTML = visibleColumns.map((column) => {
         const columnCards = cardsIn(column.status);
         const addForm = ADD_CARD_STATUSES.has(column.status)
             ? `<form class="add-card" data-status="${column.status}">
@@ -178,22 +214,27 @@ async function onCardDropped(event) {
     const cardId = event.item.dataset.id;
     const card = cards.find((candidate) => candidate.id === cardId);
     if (!card) return;
-    const newStatus = event.to.dataset.status;
+    const newColumn = event.to.dataset.status;
     const siblingIds = [...event.to.querySelectorAll('.card')].map((el) => el.dataset.id);
     const index = siblingIds.indexOf(cardId);
     const byId = (id) => cards.find((candidate) => candidate.id === id);
     const before = index > 0 ? byId(siblingIds[index - 1]) : null;
     const after = index < siblingIds.length - 1 ? byId(siblingIds[index + 1]) : null;
 
-    const previous = { status: card.status, boardPosition: card.boardPosition };
+    const previous = { status: card.status, boardPosition: card.boardPosition, boardBlocked: card.boardBlocked || false };
     const updates = { boardPosition: positionBetween(before, after) };
-    if (newStatus !== card.status) updates.status = newStatus;
+    if (newColumn === BLOCKED) {
+        updates.boardBlocked = true;
+    } else {
+        if (card.boardBlocked) updates.boardBlocked = false;
+        if (newColumn !== card.status) updates.status = newColumn;
+    }
     Object.assign(card, updates);
     render();
     try {
         await updateDoc(doc(db, 'featureRequests', cardId), { ...updates, updatedAt: serverTimestamp() });
         if (updates.status && !card.isPrivate) {
-            const label = COLUMNS.find((column) => column.status === newStatus).label;
+            const label = COLUMNS.find((column) => column.status === newColumn).label;
             showToast(`Moved to ${label}. The public idea now shows ${label}.`);
         }
     } catch (error) {
@@ -250,20 +291,25 @@ async function resolveCard(cardId, status) {
     }
     if (dialogEl.open) dialogEl.close();
     const previousStatus = card.status;
-    await setStatus(card, status);
-    showUndoToast(`Marked ${resolutionLabel(status)}.`, () => setStatus(card, previousStatus));
+    const wasBlocked = card.boardBlocked || false;
+    await setStatus(card, status, false);
+    showUndoToast(`Marked ${resolutionLabel(status)}.`, () => setStatus(card, previousStatus, wasBlocked));
 }
 
-async function setStatus(card, status) {
+// Resolving also clears Blocked, so the card lands in its status column.
+async function setStatus(card, status, blocked) {
     const previousStatus = card.status;
+    const previousBlocked = card.boardBlocked || false;
     card.status = status;
+    card.boardBlocked = blocked;
     if (!cards.includes(card) && BOARD_STATUSES.has(status)) cards.push(card);
     if (!BOARD_STATUSES.has(status)) cards = cards.filter((candidate) => candidate !== card);
     render();
     try {
-        await updateDoc(doc(db, 'featureRequests', card.id), { status, updatedAt: serverTimestamp() });
+        await updateDoc(doc(db, 'featureRequests', card.id), { status, boardBlocked: blocked, updatedAt: serverTimestamp() });
     } catch (error) {
         card.status = previousStatus;
+        card.boardBlocked = previousBlocked;
         if (!cards.includes(card)) cards.push(card);
         render();
         showToast(`Couldn't update the card: ${error.message}`, { error: true });
