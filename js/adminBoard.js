@@ -126,6 +126,14 @@ function claudeSessionUrl(card) {
     return `claude://code/new?${new URLSearchParams({ folder: CLAUDE_FOLDER, q: prompt }).toString()}`;
 }
 
+// "3w ago" with the full date on hover. Private cards count from when Orrie added them.
+function postedHtml(card) {
+    const when = relativeTime(card.createdAt);
+    if (!when) return '';
+    const date = card.createdAt.toDate ? card.createdAt.toDate() : new Date(card.createdAt);
+    return `<span class="card-tag card-age" title="${date.toLocaleDateString(undefined, { dateStyle: 'medium' })}"><i class="bi bi-clock"></i> ${when}</span>`;
+}
+
 function cardHtml(card) {
     const marker = card.isPrivate
         ? '<span class="card-tag card-tag-private" title="Only you can see this card"><i class="bi bi-lock-fill"></i> Private</span>'
@@ -133,7 +141,7 @@ function cardHtml(card) {
     return `<li class="card" data-id="${escapeHtml(card.id)}" tabindex="0">
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
         ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
-        <span class="card-meta">${marker}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}<span class="card-move"><a class="card-move-btn card-claude-btn" href="${claudeSessionUrl(card)}" title="Open in Claude" aria-label="Open in Claude"><i class="bi bi-stars"></i></a><button type="button" class="card-move-btn" data-send="top" title="Send to the top of the list" aria-label="Send to the top of the list"><i class="bi bi-arrow-up"></i></button><button type="button" class="card-move-btn" data-send="bottom" title="Send to the bottom of the list" aria-label="Send to the bottom of the list"><i class="bi bi-arrow-down"></i></button></span></span>
+        <span class="card-meta">${marker}${postedHtml(card)}${card.boardBlocked && !card.isPrivate ? `<span class="card-tag" title="What the public ideas page shows">Public: ${COLUMNS.find((column) => column.status === card.status)?.label || card.status}</span>` : ''}<span class="card-move"><a class="card-move-btn card-claude-btn" href="${claudeSessionUrl(card)}" title="Open in Claude" aria-label="Open in Claude"><i class="bi bi-stars"></i></a><button type="button" class="card-move-btn" data-send="top" title="Send to the top of the list" aria-label="Send to the top of the list"><i class="bi bi-arrow-up"></i></button><button type="button" class="card-move-btn" data-send="bottom" title="Send to the bottom of the list" aria-label="Send to the bottom of the list"><i class="bi bi-arrow-down"></i></button></span></span>
         <span class="card-resolve">${resolveButtonsHtml(card, 'resolve-btn-small')}</span>
     </li>`;
 }
@@ -519,15 +527,50 @@ function openCard(cardId) {
     document.getElementById('card-claude').href = claudeSessionUrl(card);
     const originalEl = document.getElementById('card-original');
     if (card.isPrivate) {
-        originalEl.innerHTML = '';
+        const added = relativeTime(card.createdAt);
+        originalEl.innerHTML = added ? `<p class="card-posted">Added ${added}</p>` : '';
     } else {
-        originalEl.innerHTML = `<p class="card-original-title">${escapeHtml(card.title || '')}</p>
+        const author = card.authorName ? ` by ${escapeHtml(card.authorName)}` : '';
+        const posted = relativeTime(card.createdAt);
+        originalEl.innerHTML = `${posted ? `<p class="card-posted">Posted ${posted}${author}</p>` : ''}<p class="card-original-title">${escapeHtml(card.title || '')}</p>
             <p class="card-original-desc">${escapeHtml(card.description || '')}</p>
-            <a href="/idea.html?id=${encodeURIComponent(card.id)}" target="_blank" rel="noopener">Open the public idea (${card.voteCount || 0} votes)</a>
+            <div class="card-original-links">
+                <a href="/idea.html?id=${encodeURIComponent(card.id)}" target="_blank" rel="noopener">Open the public idea (${card.voteCount || 0} votes)</a>
+                <button type="button" class="card-copy-link" data-copy-link="${escapeHtml(card.id)}"><i class="bi bi-link-45deg"></i> Copy link</button>
+            </div>
             <div class="card-comments" id="card-comments"></div>`;
         loadComments(card);
     }
     dialogEl.showModal();
+}
+
+document.getElementById('card-original').addEventListener('click', async (event) => {
+    const copyButton = event.target.closest('[data-copy-link]');
+    if (!copyButton) return;
+    const url = `${location.origin}/idea.html?id=${encodeURIComponent(copyButton.dataset.copyLink)}`;
+    if (await copyText(url, copyButton)) showToast('Link copied.');
+    else showToast("Couldn't copy the link. Use Open the public idea and copy it from the address bar.", { error: true });
+});
+
+// The clipboard API can be refused (no permission, embedded frames), so fall back to a
+// selected textarea + the older copy command. Kept inside the dialog so the modal allows focus.
+async function copyText(text, nearEl) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        nearEl.parentElement.appendChild(area);
+        area.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+        area.remove();
+        return copied;
+    }
 }
 
 // Read-only, oldest first, so the thread reads top to bottom. Reply on the public idea page.

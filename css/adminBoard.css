@@ -542,6 +542,33 @@ a.card-tag-idea:hover { color: var(--sq-600); }
 
 .card-original:empty { display: none; }
 
+.card-age { white-space: nowrap; }
+
+.card-original-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.card-copy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--sq-muted);
+    cursor: pointer;
+}
+
+.card-copy-link:hover { color: var(--sq-text); text-decoration: underline; }
+.card-copy-link:focus-visible { outline: 2px solid var(--sq-500); outline-offset: 2px; }
+
+.card-posted { margin: 0 0 6px; font-size: 0.8rem; color: var(--sq-muted); }
+
 .card-original-title { font-weight: 600; color: var(--sq-text); margin: 0 0 4px; }
 
 .card-original-desc {
