@@ -72,6 +72,7 @@ function cardHtml(card) {
         : `<a class="card-tag card-tag-idea" href="/idea.html?id=${encodeURIComponent(card.id)}" target="_blank" rel="noopener" title="Open the public idea"><i class="bi bi-hand-thumbs-up"></i> ${card.voteCount || 0}</a>`;
     return `<li class="card" data-id="${escapeHtml(card.id)}" tabindex="0">
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
+        ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
         <span class="card-meta">${marker}</span>
     </li>`;
 }
@@ -171,6 +172,16 @@ async function onCardDropped(event) {
         showToast(`Couldn't move the card: ${error.message}`, { error: true });
     }
 }
+
+// "Show descriptions" adds each card's description under its title. Remembered per browser.
+const DESCRIPTIONS_KEY = 'adminBoard.showDescriptions';
+const descriptionsToggle = document.getElementById('toggle-descriptions');
+descriptionsToggle.checked = localStorage.getItem(DESCRIPTIONS_KEY) === '1';
+document.body.classList.toggle('show-descriptions', descriptionsToggle.checked);
+descriptionsToggle.addEventListener('change', () => {
+    localStorage.setItem(DESCRIPTIONS_KEY, descriptionsToggle.checked ? '1' : '0');
+    document.body.classList.toggle('show-descriptions', descriptionsToggle.checked);
+});
 
 async function createPrivateCard(title, status) {
     const topCard = cardsIn(status)[0];
