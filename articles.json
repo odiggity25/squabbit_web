@@ -177,12 +177,12 @@
   {
     "title": "Nines golf game",
     "file": "/help/groups/gamesAndFormats/articles/nines/nines.html",
-    "tags": ["nines", "baseball", "4-3-1", "5-3-1", "three player", "game"]
+    "tags": ["nines", "baseball", "4-3-1", "5-3-1", "three player", "3 player nines", "game"]
   },
   {
     "title": "Twelves golf game",
     "file": "/help/groups/gamesAndFormats/articles/twelves/twelves.html",
-    "tags": ["twelves", "four player nines", "4 player nines", "twelve points", "6-4-2-0", "5-4-2-1", "four player", "game"]
+    "tags": ["twelves", "four player nines", "4 player nines", "nines for 4", "twelve points", "sixteens", "16 point game", "6-4-2-0", "5-4-2-1", "7-5-3-1", "custom points", "four player", "game"]
   },
   {
     "title": "Sixes golf game",
