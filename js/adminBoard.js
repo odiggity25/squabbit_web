@@ -7,7 +7,12 @@
 //
 // Board-only fields on each doc: boardTitle (Orrie's short title, falls back to the
 // idea's own title), boardPosition (order within a column, lowest first) and
-// boardArchived (hidden from the board without changing the public status).
+// boardArchived (hidden from the board; set by the 2026-12 Trello backfill, no longer
+// set from the board, which resolves cards with a public status instead).
+//
+// Resolving a card (Shipped / Declined / Duplicate / Already exists) sets the public
+// status. Already exists and Duplicate leave the board; Duplicate also merges the idea
+// into another one, moving its votes, like the public page's "Merge into".
 import {
     collection,
     query,
@@ -20,7 +25,7 @@ import {
     serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
 import { db, authReady, onUserChange, requireUser } from './ideasAuth.js';
-import { escapeHtml, linkify, relativeTime, getUserDocId, getCallerIsSysAdmin, showToast } from './ideasShared.js';
+import { escapeHtml, linkify, relativeTime, getUserDocId, getCallerIsSysAdmin, showToast, callable } from './ideasShared.js';
 
 const COLUMNS = [
     { status: 'open', label: 'Open' },
@@ -32,6 +37,15 @@ const COLUMNS = [
 const BOARD_STATUSES = new Set(COLUMNS.map((column) => column.status));
 // Columns with an "Add a private card" box at the top.
 const ADD_CARD_STATUSES = new Set(['open', 'planned']);
+// Ways to close out a card. Private cards only get Shipped and Declined.
+const RESOLUTIONS = [
+    { status: 'shipped', label: 'Shipped', icon: 'bi-check2-circle' },
+    { status: 'declined', label: 'Declined', icon: 'bi-x-circle' },
+    { status: 'duplicate', label: 'Duplicate', icon: 'bi-files' },
+    { status: 'already_exists', label: 'Exists', icon: 'bi-box-seam' },
+];
+const PRIVATE_RESOLUTIONS = new Set(['shipped', 'declined']);
+const mergeRequests = callable('adminMergeRequests');
 
 const boardEl = document.getElementById('board');
 const gateEl = document.getElementById('board-gate');
@@ -66,6 +80,16 @@ async function loadCards() {
         .filter((card) => !card.mergedIntoId && BOARD_STATUSES.has(card.status));
 }
 
+function resolutionsFor(card) {
+    return RESOLUTIONS.filter((resolution) => resolution.status !== card.status
+        && (!card.isPrivate || PRIVATE_RESOLUTIONS.has(resolution.status)));
+}
+
+function resolveButtonsHtml(card, extraClass) {
+    return resolutionsFor(card).map((resolution) =>
+        `<button type="button" class="resolve-btn ${extraClass} r-${resolution.status}" data-resolve="${resolution.status}" data-id="${escapeHtml(card.id)}"><i class="bi ${resolution.icon}"></i> ${resolution.label}</button>`).join('');
+}
+
 function cardHtml(card) {
     const marker = card.isPrivate
         ? '<span class="card-tag card-tag-private" title="Only you can see this card"><i class="bi bi-lock-fill"></i> Private</span>'
@@ -74,6 +98,7 @@ function cardHtml(card) {
         <span class="card-title">${escapeHtml(cardTitle(card))}</span>
         ${card.description ? `<span class="card-desc">${escapeHtml(card.description)}</span>` : ''}
         <span class="card-meta">${marker}</span>
+        <span class="card-resolve">${resolveButtonsHtml(card, 'resolve-btn-small')}</span>
     </li>`;
 }
 
@@ -105,7 +130,7 @@ function wireColumns() {
             delayOnTouchOnly: true,
             ghostClass: 'card-ghost',
             dragClass: 'card-drag',
-            filter: '.card-tag-idea',
+            filter: '.card-tag-idea, .card-resolve',
             preventOnFilter: false,
             onEnd: (event) => onCardDropped(event),
         });
@@ -123,6 +148,11 @@ function wireColumns() {
     boardEl.querySelectorAll('.card').forEach((cardEl) => {
         cardEl.addEventListener('click', (event) => {
             if (event.target.closest('.card-tag-idea')) return;
+            const resolveButton = event.target.closest('[data-resolve]');
+            if (resolveButton) {
+                resolveCard(cardEl.dataset.id, resolveButton.dataset.resolve);
+                return;
+            }
             openCard(cardEl.dataset.id);
         });
         cardEl.addEventListener('keydown', (event) => {
@@ -173,15 +203,130 @@ async function onCardDropped(event) {
     }
 }
 
-// "Show descriptions" adds each card's description under its title. Remembered per browser.
-const DESCRIPTIONS_KEY = 'adminBoard.showDescriptions';
-const descriptionsToggle = document.getElementById('toggle-descriptions');
-descriptionsToggle.checked = localStorage.getItem(DESCRIPTIONS_KEY) === '1';
-document.body.classList.toggle('show-descriptions', descriptionsToggle.checked);
-descriptionsToggle.addEventListener('change', () => {
-    localStorage.setItem(DESCRIPTIONS_KEY, descriptionsToggle.checked ? '1' : '0');
-    document.body.classList.toggle('show-descriptions', descriptionsToggle.checked);
+// Verbose mode shows each card's description and its resolve buttons. Remembered per browser.
+const VERBOSE_KEY = 'adminBoard.verbose';
+const verboseToggle = document.getElementById('toggle-verbose');
+verboseToggle.checked = (localStorage.getItem(VERBOSE_KEY) ?? localStorage.getItem('adminBoard.showDescriptions')) === '1';
+document.body.classList.toggle('verbose', verboseToggle.checked);
+verboseToggle.addEventListener('change', () => {
+    localStorage.setItem(VERBOSE_KEY, verboseToggle.checked ? '1' : '0');
+    document.body.classList.toggle('verbose', verboseToggle.checked);
 });
+
+// ---------------- Resolving ----------------
+
+const toastEl = document.getElementById('board-toast');
+const toastTextEl = document.getElementById('board-toast-text');
+let toastUndo = null;
+let toastTimer = null;
+
+function showUndoToast(message, undo) {
+    toastTextEl.textContent = message;
+    toastUndo = undo;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; toastUndo = null; }, 7000);
+}
+
+document.getElementById('board-toast-undo').addEventListener('click', () => {
+    toastEl.hidden = true;
+    const undo = toastUndo;
+    toastUndo = null;
+    if (undo) undo();
+});
+
+function resolutionLabel(status) {
+    return RESOLUTIONS.find((resolution) => resolution.status === status)?.label || status;
+}
+
+// Sets a public status from a resolve button. Duplicate first asks which idea it duplicates.
+async function resolveCard(cardId, status) {
+    const card = cards.find((candidate) => candidate.id === cardId);
+    if (!card) return;
+    if (status === 'duplicate') {
+        if (!dialogEl.open || editingCardId !== cardId) openCard(cardId);
+        openDupePicker();
+        return;
+    }
+    if (dialogEl.open) dialogEl.close();
+    const previousStatus = card.status;
+    await setStatus(card, status);
+    showUndoToast(`Marked ${resolutionLabel(status)}.`, () => setStatus(card, previousStatus));
+}
+
+async function setStatus(card, status) {
+    const previousStatus = card.status;
+    card.status = status;
+    if (!cards.includes(card) && BOARD_STATUSES.has(status)) cards.push(card);
+    if (!BOARD_STATUSES.has(status)) cards = cards.filter((candidate) => candidate !== card);
+    render();
+    try {
+        await updateDoc(doc(db, 'featureRequests', card.id), { status, updatedAt: serverTimestamp() });
+    } catch (error) {
+        card.status = previousStatus;
+        if (!cards.includes(card)) cards.push(card);
+        render();
+        showToast(`Couldn't update the card: ${error.message}`, { error: true });
+    }
+}
+
+const dupePickerEl = document.getElementById('dupe-picker');
+const dupeSearchEl = document.getElementById('dupe-search');
+const dupeResultsEl = document.getElementById('dupe-results');
+
+function openDupePicker() {
+    dupePickerEl.hidden = false;
+    dupeSearchEl.value = '';
+    renderDupeResults();
+    dupeSearchEl.focus();
+}
+
+// Candidates are the other public cards on the board, best word match first.
+function renderDupeResults() {
+    const words = dupeSearchEl.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const scored = cards
+        .filter((card) => card.id !== editingCardId && !card.isPrivate)
+        .map((card) => {
+            const text = `${cardTitle(card)} ${card.title || ''}`.toLowerCase();
+            return { card, score: words.filter((word) => text.includes(word)).length };
+        })
+        .filter((entry) => words.length === 0 || entry.score > 0)
+        .sort((a, b) => b.score - a.score || (b.card.voteCount || 0) - (a.card.voteCount || 0))
+        .slice(0, 8);
+    dupeResultsEl.innerHTML = scored.map(({ card }) => `<li><button type="button" data-target="${escapeHtml(card.id)}">
+            <span>${escapeHtml(cardTitle(card))}</span><span class="dupe-votes">${card.voteCount || 0} votes</span>
+        </button></li>`).join('') || '<li class="dupe-empty">No matching cards</li>';
+}
+
+dupeSearchEl.addEventListener('input', renderDupeResults);
+dupeSearchEl.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') event.preventDefault();
+});
+dupeResultsEl.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-target]');
+    if (button) mergeInto(button.dataset.target);
+});
+
+async function mergeInto(targetId) {
+    const source = cards.find((candidate) => candidate.id === editingCardId);
+    const target = cards.find((candidate) => candidate.id === targetId);
+    if (!source || !target) return;
+    if (!confirm(`Merge "${cardTitle(source)}" into "${cardTitle(target)}"? Its votes move over and it's marked Duplicate. This can't be undone.`)) return;
+    dialogEl.close();
+    cards = cards.filter((candidate) => candidate !== source);
+    render();
+    try {
+        const result = await mergeRequests({ sourceId: source.id, targetId });
+        await updateDoc(doc(db, 'featureRequests', source.id), { status: 'duplicate', updatedAt: serverTimestamp() });
+        target.voteCount = (target.voteCount || 0) + (result.data?.votesMerged || 0);
+        render();
+        showToast(`Merged into "${cardTitle(target)}".`);
+    } catch (error) {
+        cards.push(source);
+        render();
+        showToast(`Couldn't merge: ${error.message}`, { error: true });
+    }
+}
 
 async function createPrivateCard(title, status) {
     const topCard = cardsIn(status)[0];
@@ -220,6 +365,8 @@ function openCard(cardId) {
     document.getElementById('card-title').value = cardTitle(card);
     document.getElementById('card-desc-wrap').hidden = !card.isPrivate;
     document.getElementById('card-desc').value = card.isPrivate ? card.description || '' : '';
+    dupePickerEl.hidden = true;
+    document.getElementById('card-resolve').innerHTML = resolveButtonsHtml(card, '');
     const originalEl = document.getElementById('card-original');
     if (card.isPrivate) {
         originalEl.innerHTML = '';
@@ -274,25 +421,12 @@ async function saveCard() {
     }
 }
 
-async function archiveCard() {
-    const card = cards.find((candidate) => candidate.id === editingCardId);
-    if (!card) return;
-    dialogEl.close();
-    cards = cards.filter((candidate) => candidate.id !== card.id);
-    render();
-    try {
-        await updateDoc(doc(db, 'featureRequests', card.id), { boardArchived: true, updatedAt: serverTimestamp() });
-        showToast('Archived.');
-    } catch (error) {
-        cards.push(card);
-        render();
-        showToast(`Couldn't archive the card: ${error.message}`, { error: true });
-    }
-}
-
 document.getElementById('card-form').addEventListener('submit', () => saveCard());
 document.getElementById('card-cancel').addEventListener('click', () => dialogEl.close());
-document.getElementById('card-archive').addEventListener('click', () => archiveCard());
+document.getElementById('card-resolve').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-resolve]');
+    if (button) resolveCard(editingCardId, button.dataset.resolve);
+});
 
 function showGate(text, { showSignIn = false } = {}) {
     gateEl.hidden = false;
