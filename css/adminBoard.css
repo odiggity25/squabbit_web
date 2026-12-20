@@ -192,7 +192,9 @@ a.card-tag-idea:hover { color: var(--sq-600); }
 /* ---------------- Card dialog ---------------- */
 
 .card-dialog {
-    width: min(460px, calc(100vw - 32px));
+    width: min(500px, calc(100vw - 32px));
+    max-height: 86vh;
+    overflow-y: auto;
     border: 0;
     border-radius: 14px;
     padding: 20px;
@@ -238,6 +240,36 @@ a.card-tag-idea:hover { color: var(--sq-600); }
     overflow-y: auto;
     white-space: pre-wrap;
 }
+
+.card-comments:empty { display: none; }
+
+.card-comments {
+    margin-top: 12px;
+    border-top: 1px solid var(--sq-line);
+    padding-top: 10px;
+}
+
+.card-comments-head {
+    margin: 0 0 6px;
+    font-weight: 600;
+    color: var(--sq-text);
+}
+
+.card-comment {
+    padding: 6px 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+}
+
+.card-comment + .card-comment { border-top: 1px dashed var(--sq-line); }
+
+.card-comment-who { font-weight: 600; color: var(--sq-text); }
+
+.card-comment.is-admin .card-comment-who { color: var(--sq-700); }
+
+.card-comment-when { margin-left: 6px; font-size: 0.78rem; }
+
+.card-comment-body { color: #475569; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .card-dialog-actions { display: flex; align-items: center; gap: 6px; }
 

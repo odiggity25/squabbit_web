@@ -16,10 +16,11 @@ import {
     doc,
     updateDoc,
     addDoc,
+    orderBy,
     serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
 import { db, authReady, onUserChange, requireUser } from './ideasAuth.js';
-import { escapeHtml, getUserDocId, getCallerIsSysAdmin, showToast } from './ideasShared.js';
+import { escapeHtml, linkify, relativeTime, getUserDocId, getCallerIsSysAdmin, showToast } from './ideasShared.js';
 
 const COLUMNS = [
     { status: 'open', label: 'Open' },
@@ -29,6 +30,8 @@ const COLUMNS = [
     { status: 'declined', label: 'Declined' },
 ];
 const BOARD_STATUSES = new Set(COLUMNS.map((column) => column.status));
+// Columns with an "Add a private card" box at the top.
+const ADD_CARD_STATUSES = new Set(['open', 'planned']);
 
 const boardEl = document.getElementById('board');
 const gateEl = document.getElementById('board-gate');
@@ -76,8 +79,8 @@ function cardHtml(card) {
 function render() {
     boardEl.innerHTML = COLUMNS.map((column) => {
         const columnCards = cardsIn(column.status);
-        const addForm = column.status === 'open'
-            ? `<form class="add-card" data-status="open">
+        const addForm = ADD_CARD_STATUSES.has(column.status)
+            ? `<form class="add-card" data-status="${column.status}">
                     <input class="add-card-input" placeholder="Add a private card" maxlength="200" aria-label="New private card title" />
                </form>`
             : '';
@@ -212,9 +215,31 @@ function openCard(cardId) {
     } else {
         originalEl.innerHTML = `<p class="card-original-title">${escapeHtml(card.title || '')}</p>
             <p class="card-original-desc">${escapeHtml(card.description || '')}</p>
-            <a href="/idea.html?id=${encodeURIComponent(card.id)}" target="_blank" rel="noopener">Open the public idea (${card.voteCount || 0} votes)</a>`;
+            <a href="/idea.html?id=${encodeURIComponent(card.id)}" target="_blank" rel="noopener">Open the public idea (${card.voteCount || 0} votes)</a>
+            <div class="card-comments" id="card-comments"></div>`;
+        loadComments(card);
     }
     dialogEl.showModal();
+}
+
+// Read-only, oldest first, so the thread reads top to bottom. Reply on the public idea page.
+async function loadComments(card) {
+    const listEl = document.getElementById('card-comments');
+    if (!listEl || !card.commentCount) return;
+    listEl.innerHTML = '<p class="card-comments-head">Loading comments…</p>';
+    try {
+        const snap = await getDocs(query(collection(db, `featureRequests/${card.id}/comments`), orderBy('createdAt', 'asc')));
+        if (editingCardId !== card.id) return;
+        const comments = snap.docs.map((snapDoc) => snapDoc.data());
+        listEl.innerHTML = `<p class="card-comments-head">${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}</p>
+            ${comments.map((comment) => `<div class="card-comment${comment.isAdminReply ? ' is-admin' : ''}">
+                <span class="card-comment-who">${escapeHtml(comment.authorName || 'Anonymous')}${comment.isAdminReply ? ' (you)' : ''}</span>
+                <span class="card-comment-when">${relativeTime(comment.createdAt)}</span>
+                <div class="card-comment-body">${linkify(comment.body || '')}</div>
+            </div>`).join('')}`;
+    } catch (error) {
+        listEl.innerHTML = `<p class="card-comments-head">Couldn't load comments: ${escapeHtml(error.message)}</p>`;
+    }
 }
 
 async function saveCard() {
