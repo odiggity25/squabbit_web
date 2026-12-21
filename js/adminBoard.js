@@ -76,9 +76,10 @@ function positionOf(card) {
 }
 
 // The Open column can show the board order or newest first. Remembered per browser.
-// Newest is a view only: it never rewrites boardPosition.
+// Newest and Votes are views only: they never rewrite boardPosition.
 const OPEN_SORT_KEY = 'adminBoard.openSort';
-let openSort = localStorage.getItem(OPEN_SORT_KEY) === 'newest' ? 'newest' : 'order';
+const OPEN_SORTS = ['order', 'newest', 'votes'];
+let openSort = OPEN_SORTS.includes(localStorage.getItem(OPEN_SORT_KEY)) ? localStorage.getItem(OPEN_SORT_KEY) : 'order';
 
 function createdMillis(card) {
     return card.createdAt?.toMillis?.() || 0;
@@ -90,13 +91,16 @@ function cardsInOrder(status) {
         .sort((a, b) => positionOf(a) - positionOf(b) || (b.voteCount || 0) - (a.voteCount || 0));
 }
 
-function sortsByNewest(status) {
-    return status === 'open' && openSort === 'newest';
+// True when Open shows a computed order (Newest or Votes) instead of the saved one.
+function usesViewSort(status) {
+    return status === 'open' && openSort !== 'order';
 }
 
 function cardsIn(status) {
     const ordered = cardsInOrder(status);
-    return sortsByNewest(status) ? ordered.sort((a, b) => createdMillis(b) - createdMillis(a)) : ordered;
+    if (!usesViewSort(status)) return ordered;
+    if (openSort === 'votes') return ordered.sort((a, b) => (b.voteCount || 0) - (a.voteCount || 0) || createdMillis(b) - createdMillis(a));
+    return ordered.sort((a, b) => createdMillis(b) - createdMillis(a));
 }
 
 // ---------------- Live updates ----------------
@@ -147,6 +151,12 @@ function scheduleRender() {
     }
     render();
 }
+
+document.getElementById('card-claude').addEventListener('click', () => {
+    const cardId = editingCardId;
+    dialogEl.close();
+    startInClaude(cardId);
+});
 
 dialogEl.addEventListener('close', () => {
     if (renderPending) render();
@@ -251,7 +261,7 @@ function render() {
                     <input class="add-card-input" placeholder="Add a private card" maxlength="200" aria-label="New private card title" />
                </form>`
             : '';
-        return `<section class="column col-${column.status}${sortsByNewest(column.status) ? ' is-newest' : ''}">
+        return `<section class="column col-${column.status}${usesViewSort(column.status) ? ' is-view-sorted' : ''}">
             <h2 class="column-head"><span>${column.label} <span class="column-count">${columnCards.length}</span></span><span class="column-head-end">${column.status === 'open' ? openSortHtml() : ''}${`<button type="button" class="column-add-btn${addingIn === column.status ? ' is-on' : ''}" data-add-card="${column.status}" title="Add a private card" aria-label="Add a private card to ${column.label}"><i class="bi bi-plus-lg"></i></button>`}</span></h2>
             ${addForm}
             <ul class="column-cards" data-status="${column.status}">${columnCards.map(cardHtml).join('')}</ul>
@@ -273,7 +283,7 @@ function setAddingIn(status) {
 function openSortHtml() {
     const option = (value, label) =>
         `<button type="button" class="sort-option${openSort === value ? ' is-on' : ''}" data-open-sort="${value}" aria-pressed="${openSort === value}">${label}</button>`;
-    return `<span class="sort-switch" role="group" aria-label="Sort Open">${option('order', 'Order')}${option('newest', 'Newest')}</span>`;
+    return `<span class="sort-switch" role="group" aria-label="Sort Open">${option('order', 'Order')}${option('newest', 'Newest')}${option('votes', 'Votes')}</span>`;
 }
 
 boardEl.addEventListener('click', (event) => {
@@ -294,8 +304,8 @@ function wireColumns() {
         // eslint-disable-next-line no-undef
         Sortable.create(listEl, {
             group: 'board',
-            // Newest order is fixed, so cards can leave or join the column but not be reordered in it.
-            sort: !sortsByNewest(listEl.dataset.status),
+            // A computed order is fixed, so cards can leave or join the column but not be reordered in it.
+            sort: !usesViewSort(listEl.dataset.status),
             animation: 150,
             delay: 150,
             delayOnTouchOnly: true,
@@ -331,7 +341,12 @@ function wireColumns() {
     });
     boardEl.querySelectorAll('.card').forEach((cardEl) => {
         cardEl.addEventListener('click', (event) => {
-            if (event.target.closest('.card-tag-idea, .card-claude-btn')) return;
+            if (event.target.closest('.card-tag-idea')) return;
+            if (event.target.closest('.card-claude-btn')) {
+                // Let the link open the session; move the card as it goes.
+                startInClaude(cardEl.dataset.id);
+                return;
+            }
             const moveButton = event.target.closest('[data-send]');
             if (moveButton) {
                 sendToEnd(cardEl.dataset.id, moveButton.dataset.send);
@@ -369,8 +384,8 @@ async function sendToEnd(cardId, end) {
     if (!card) return;
     const column = cardsInOrder(columnOf(card));
     const edge = end === 'top' ? column[0] : column[column.length - 1];
-    // A date-sorted list can't show the move, so switch Open back to the saved order.
-    if (sortsByNewest(columnOf(card))) {
+    // A list sorted by date or votes can't show the move, so switch Open back to the saved order.
+    if (usesViewSort(columnOf(card))) {
         openSort = 'order';
         localStorage.setItem(OPEN_SORT_KEY, openSort);
         render();
@@ -398,8 +413,8 @@ async function onCardDropped(event) {
     const byId = (id) => cards.find((candidate) => candidate.id === id);
     let before = index > 0 ? byId(siblingIds[index - 1]) : null;
     let after = index < siblingIds.length - 1 ? byId(siblingIds[index + 1]) : null;
-    if (sortsByNewest(newColumn)) {
-        // Dropped into Open while it shows newest: put it at the top of the real order.
+    if (usesViewSort(newColumn)) {
+        // Dropped into Open while it's sorted by date or votes: put it at the top of the real order.
         before = null;
         after = cardsInOrder(newColumn).find((candidate) => candidate !== card) || null;
     }
@@ -464,6 +479,20 @@ function resolutionLabel(status) {
 }
 
 // Sets a public status from a resolve button. Duplicate first asks which idea it duplicates.
+// Opening a card in Claude means work is starting, so move it to In progress right away
+// (an open or planned idea, or one sitting in Blocked). Closed ideas are left alone.
+const STARTABLE_STATUSES = new Set(['open', 'planned']);
+
+async function startInClaude(cardId) {
+    const card = cards.find((candidate) => candidate.id === cardId);
+    if (!card) return;
+    if (!STARTABLE_STATUSES.has(card.status) && !card.boardBlocked) return;
+    const previousStatus = card.status;
+    const wasBlocked = card.boardBlocked || false;
+    await setStatus(card, 'in_progress', false);
+    showUndoToast('Moved to In progress.', () => setStatus(card, previousStatus, wasBlocked));
+}
+
 async function resolveCard(cardId, status) {
     const card = cards.find((candidate) => candidate.id === cardId);
     if (!card) return;
