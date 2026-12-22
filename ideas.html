@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="/css/ideas.css?v=20261114" rel="stylesheet" />
+    <link href="/css/ideas.css?v=20261221" rel="stylesheet" />
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
@@ -153,8 +153,9 @@
     <div class="submit-backdrop" id="submit-backdrop">
         <div class="submit-modal" role="dialog" aria-modal="true" aria-label="Submit an idea">
             <button class="submit-close" id="submit-close" aria-label="Close">&times;</button>
+            <div id="submit-form-step">
             <h3>Submit an idea</h3>
-            <p class="sub-tag">Tell us what would make Squabbit better. Be specific — examples and use cases help.</p>
+            <p class="sub-tag">Tell us what would make Squabbit better. Be specific: examples and use cases help.</p>
             <div class="submit-error" id="submit-error" hidden></div>
             <div class="submit-field">
                 <label for="f-title">Title</label>
@@ -188,6 +189,24 @@
             <div class="submit-actions">
                 <button class="btn-sq-ghost" id="submit-cancel">Cancel</button>
                 <button class="btn-sq-primary" id="submit-confirm">Post idea</button>
+            </div>
+            </div>
+            <!-- Shown when the AI check finds a matching idea or an existing feature. -->
+            <div id="submit-check-step" hidden>
+                <h3 id="check-heading">Is this already here?</h3>
+                <p class="sub-tag" id="check-lead"></p>
+                <div class="check-exists" id="check-exists" hidden>
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <div>
+                        <strong>Squabbit may already do this</strong>
+                        <p id="check-exists-answer"></p>
+                    </div>
+                </div>
+                <div class="check-matches" id="check-matches"></div>
+                <div class="submit-actions">
+                    <button class="btn-sq-link" id="check-back"><i class="bi bi-arrow-left"></i> Back to edit</button>
+                    <button class="btn-sq-ghost" id="check-post-anyway">Post my idea anyway</button>
+                </div>
             </div>
         </div>
     </div>

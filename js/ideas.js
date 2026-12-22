@@ -68,6 +68,7 @@ const els = {
 
 const callables = {
     submit: callable('submitFeatureRequest'),
+    check: callable('checkFeatureRequest'),
     vote: callable('voteFeatureRequest'),
 };
 
@@ -318,7 +319,15 @@ els.attachUploader.addEventListener('drop', (e) => {
     handleFiles(e.dataTransfer.files);
 });
 
-els.submitConfirm.addEventListener('click', submitIdea);
+els.submitConfirm.addEventListener('click', () => submitIdea());
+document.getElementById('check-back').addEventListener('click', () => showSubmitStep('form'));
+document.getElementById('check-post-anyway').addEventListener('click', async (event) => {
+    const btn = event.currentTarget;
+    btn.disabled = true;
+    showSubmitStep('form');
+    await submitIdea({ skipCheck: true });
+    btn.disabled = false;
+});
 
 onUserChange(async (user) => {
     state.user = user;
@@ -580,6 +589,7 @@ function renderUserBadge() {
 }
 
 function openSubmit() {
+    showSubmitStep('form');
     els.submitError.hidden = true;
     els.fTitle.value = '';
     els.fDescription.value = '';
@@ -658,7 +668,82 @@ function renderAttachments() {
     });
 }
 
-async function submitIdea() {
+// The modal has two steps: the form, and the "is this already here?" check
+// shown when the AI finds a matching idea or a feature that already exists.
+function showSubmitStep(step) {
+    document.getElementById('submit-form-step').hidden = step !== 'form';
+    document.getElementById('submit-check-step').hidden = step !== 'check';
+}
+
+// Asks the AI whether the idea is already on the board or already in Squabbit.
+// Returns null when there's nothing to show (or the check failed), so posting goes ahead.
+async function checkIdea(title, description) {
+    try {
+        const res = await callables.check({ title, description });
+        const matches = res.data?.matches || [];
+        const alreadyExists = res.data?.alreadyExists || null;
+        return matches.length || alreadyExists ? { matches, alreadyExists } : null;
+    } catch (err) {
+        console.warn('Idea check failed; posting without it.', err);
+        return null;
+    }
+}
+
+async function renderCheck({ matches, alreadyExists }) {
+    const voted = await fetchOwnVotes(state.userDocId, matches.map((m) => m.id)).catch(() => new Set());
+    document.getElementById('check-heading').textContent = matches.length
+        ? 'Is this already here?'
+        : 'Squabbit may already do this';
+    document.getElementById('check-lead').textContent = matches.length
+        ? (matches.length === 1
+            ? 'This idea looks like yours. Voting for it adds your support instead of splitting votes.'
+            : 'These ideas look like yours. Voting for one adds your support instead of splitting votes.')
+        : 'Before you post, check whether this already does what you need.';
+    const existsBox = document.getElementById('check-exists');
+    existsBox.hidden = !alreadyExists || !matches.length;
+    document.getElementById('check-exists-answer').textContent = alreadyExists?.answer || '';
+    const list = document.getElementById('check-matches');
+    list.innerHTML = matches.map((match) => {
+        const hasVoted = voted.has(match.id);
+        const votes = `${match.voteCount} vote${match.voteCount === 1 ? '' : 's'}`;
+        return `<div class="check-match" data-id="${escapeHtml(match.id)}">
+            <div class="check-match-body">
+                <button type="button" class="check-match-title" data-check-open="${escapeHtml(match.id)}">${escapeHtml(match.title)}</button>
+                <div class="check-match-meta">${statusBadge(match.status)}<span>${votes}</span></div>
+            </div>
+            ${hasVoted
+                ? '<button type="button" class="check-vote-btn is-voted" disabled><i class="bi bi-check2"></i> Voted</button>'
+                : `<button type="button" class="check-vote-btn" data-check-vote="${escapeHtml(match.id)}"><i class="bi bi-hand-thumbs-up"></i> Vote</button>`}
+        </div>`;
+    }).join('');
+    // With no matching ideas, the existing-feature answer is the whole step.
+    if (!matches.length && alreadyExists) {
+        list.innerHTML = `<div class="check-exists"><i class="bi bi-check2-circle" aria-hidden="true"></i><div><p>${escapeHtml(alreadyExists.answer)}</p></div></div>`;
+    }
+    list.querySelectorAll('[data-check-open]').forEach((btn) => btn.addEventListener('click', () => {
+        closeSubmit();
+        openIdea(btn.dataset.checkOpen, { push: true });
+    }));
+    list.querySelectorAll('[data-check-vote]').forEach((btn) => btn.addEventListener('click', () => voteForMatch(btn)));
+    showSubmitStep('check');
+}
+
+async function voteForMatch(btn) {
+    const id = btn.dataset.checkVote;
+    btn.disabled = true;
+    try {
+        const res = await callables.vote({ requestId: id });
+        syncCard(id, { voted: res.data.voted, voteCount: res.data.voteCount });
+        closeSubmit();
+        showToast('Vote added.');
+        openIdea(id, { push: true });
+    } catch (err) {
+        btn.disabled = false;
+        showToast(err.message || 'Vote failed.', { error: true });
+    }
+}
+
+async function submitIdea({ skipCheck = false } = {}) {
     const title = els.fTitle.value.trim();
     const description = els.fDescription.value.trim();
     const category = els.fCategory.value;
@@ -675,8 +760,18 @@ async function submitIdea() {
     }
     const attachments = state.pendingAttachments.map((a) => a.uploaded);
     els.submitConfirm.disabled = true;
-    els.submitConfirm.textContent = 'Posting...';
     els.submitError.hidden = true;
+    if (!skipCheck) {
+        els.submitConfirm.textContent = 'Checking for similar ideas...';
+        const found = await checkIdea(title, description);
+        if (found) {
+            els.submitConfirm.disabled = false;
+            els.submitConfirm.textContent = 'Post idea';
+            await renderCheck(found);
+            return;
+        }
+    }
+    els.submitConfirm.textContent = 'Posting...';
     try {
         const res = await callables.submit({ title, description, category, attachments });
         closeSubmit();
