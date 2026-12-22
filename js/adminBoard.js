@@ -152,7 +152,8 @@ function scheduleRender() {
     render();
 }
 
-document.getElementById('card-claude').addEventListener('click', () => {
+document.getElementById('card-claude').addEventListener('click', (event) => {
+    event.preventDefault();
     const cardId = editingCardId;
     dialogEl.close();
     startInClaude(cardId);
@@ -200,7 +201,7 @@ function resolveButtonsHtml(card, extraClass) {
 const CLAUDE_FOLDER = '/Users/orrie/code/squabbit';
 
 function claudeSessionUrl(card) {
-    const prompt = `Work on ideas-board idea ${card.id} ("${cardTitle(card)}") using the /idea command.`;
+    const prompt = `Work on ideas-board idea ${card.id} ("${cardTitle(card)}") using the /idea command, in a worktree.`;
     return `claude://code/new?${new URLSearchParams({ folder: CLAUDE_FOLDER, q: prompt }).toString()}`;
 }
 
@@ -343,7 +344,7 @@ function wireColumns() {
         cardEl.addEventListener('click', (event) => {
             if (event.target.closest('.card-tag-idea')) return;
             if (event.target.closest('.card-claude-btn')) {
-                // Let the link open the session; move the card as it goes.
+                event.preventDefault();
                 startInClaude(cardEl.dataset.id);
                 return;
             }
@@ -481,16 +482,25 @@ function resolutionLabel(status) {
 // Sets a public status from a resolve button. Duplicate first asks which idea it duplicates.
 // Opening a card in Claude means work is starting, so move it to In progress right away
 // (an open or planned idea, or one sitting in Blocked). Closed ideas are left alone.
+// The Claude link opens only after the save lands (or after a short wait), because handing
+// the page to the claude:// link first can drop the save and leave the card where it was.
 const STARTABLE_STATUSES = new Set(['open', 'planned']);
+const CLAUDE_OPEN_WAIT_MS = 2500;
 
 async function startInClaude(cardId) {
     const card = cards.find((candidate) => candidate.id === cardId);
     if (!card) return;
-    if (!STARTABLE_STATUSES.has(card.status) && !card.boardBlocked) return;
-    const previousStatus = card.status;
-    const wasBlocked = card.boardBlocked || false;
-    await setStatus(card, 'in_progress', false);
-    showUndoToast('Moved to In progress.', () => setStatus(card, previousStatus, wasBlocked));
+    const sessionUrl = claudeSessionUrl(card);
+    if (STARTABLE_STATUSES.has(card.status) || card.boardBlocked) {
+        const previousStatus = card.status;
+        const wasBlocked = card.boardBlocked || false;
+        await Promise.race([
+            setStatus(card, 'in_progress', false),
+            new Promise((resolve) => setTimeout(resolve, CLAUDE_OPEN_WAIT_MS)),
+        ]);
+        showUndoToast('Moved to In progress.', () => setStatus(card, previousStatus, wasBlocked));
+    }
+    window.location.href = sessionUrl;
 }
 
 async function resolveCard(cardId, status) {
