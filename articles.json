@@ -2,12 +2,12 @@
   {
     "title": "Creating a tournament",
     "file": "/help/groups/tournament/articles/creatingATournament/creatingATournament.html",
-    "tags": ["create", "tournament", "new", "article"]
+    "tags": ["create", "tournament", "new", "article", "auto scheduler", "walkers", "tees together", "round robin", "low vs low"]
   },
   {
     "title": "Adding a team tournament format",
     "file": "/help/groups/tournament/articles/addingATeamFormat/addingATeamTournamentFormat.html",
-    "tags": ["create", "tournament", "new", "team", "scramble", "ryder", "cup", "Teams & flights", "flights", "team logo", "team name", "rename team", "customize team", "tied handicaps", "auto generate flights", "delete flight", "article"]
+    "tags": ["create", "tournament", "new", "team", "scramble", "ryder", "cup", "Teams & flights", "flights", "team logo", "team name", "rename team", "customize team", "tied handicaps", "auto generate flights", "delete flight", "article", "balance teams", "course handicap", "randomize teams"]
   },
   {
     "title": "Creating a league",
@@ -32,7 +32,7 @@
   {
     "title": "How handicaps work in Squabbit",
     "file": "/help/groups/handicaps/articles/howHandicapsWork/howHandicapsWork.html",
-    "tags": ["handicaps", "index", "SI", "S.I", "playing handicap", "index", "ghin", "whs", "strokes", "pops", "soft cap", "hard cap", "handicap cap", "low handicap", "net double bogey", "course handicap", "shin peoria", "new peoria", "peoria", "secret holes", "japan handicap", "stroke cap", "max strokes per hole", "strokes per hole", "par 3 strokes", "gross scores on par 3", "article"]
+    "tags": ["handicaps", "index", "SI", "S.I", "playing handicap", "index", "ghin", "whs", "strokes", "pops", "soft cap", "hard cap", "handicap cap", "low handicap", "net double bogey", "course handicap", "shin peoria", "new peoria", "peoria", "secret holes", "japan handicap", "stroke cap", "max strokes per hole", "strokes per hole", "par 3 strokes", "gross scores on par 3", "article", "exceptional round", "handicap ID", "UK", "Australia", "Ireland", "New Zealand"]
   },
   {
     "title": "Inviting players to your tournament",
@@ -137,7 +137,7 @@
   {
     "title": "Skins golf game",
     "file": "/help/groups/gamesAndFormats/articles/skins/skins.html",
-    "tags": ["skins", "team skins", "carryover", "game"]
+    "tags": ["skins", "team skins", "carryover", "game", "validate", "tied skin", "natural birdies", "par 3"]
   },
   {
     "title": "Snake golf game",
@@ -232,7 +232,7 @@
   {
     "title": "Low ball high ball golf game",
     "file": "/help/groups/gamesAndFormats/articles/lowBallHighBall/lowBallHighBall.html",
-    "tags": ["low ball", "high ball", "low ball high ball", "team", "game"]
+    "tags": ["low ball", "high ball", "low ball high ball", "team", "game", "split points", "half point", "tie"]
   },
   {
     "title": "Fewest putts golf game",
@@ -262,7 +262,7 @@
   {
     "title": "Low ball low total golf game",
     "file": "/help/groups/gamesAndFormats/articles/lowBallLowTotal/lowBallLowTotal.html",
-    "tags": ["low ball", "low total", "indiana skins", "team", "game"]
+    "tags": ["low ball", "low total", "indiana skins", "team", "game", "split points", "half point", "tie", "best 2 balls"]
   },
   {
     "title": "Lone Ranger golf game",
@@ -352,7 +352,7 @@
   {
     "title": "Team sum golf format",
     "file": "/help/groups/gamesAndFormats/articles/teamSum/teamSum.html",
-    "tags": ["team sum", "total scores", "team total", "stableford", "strokes", "team", "format"]
+    "tags": ["team sum", "total scores", "team total", "stableford", "strokes", "team", "format", "tie break", "countback"]
   },
   {
     "title": "Mixed team golf format",
@@ -392,7 +392,7 @@
   {
     "title": "Tournament settings",
     "file": "/help/groups/tournament/articles/tournamentSettings/tournamentSettings.html",
-    "tags": ["settings", "tabs", "general", "players", "formats", "schedule", "display", "notifications", "actions", "search", "configure", "options", "tournament", "refresh handicaps", "event day", "auto refresh", "latest handicap", "GHIN", "People tab", "Utility", "Fundraise", "unrated tee", "no course rating", "Add rating", "article"]
+    "tags": ["settings", "tabs", "general", "players", "formats", "schedule", "display", "notifications", "actions", "search", "configure", "options", "tournament", "refresh handicaps", "event day", "auto refresh", "latest handicap", "GHIN", "People tab", "Utility", "Fundraise", "unrated tee", "no course rating", "Add rating", "article", "hide leaderboard", "hide results", "hide skins", "secret results", "reveal winners"]
   },
   {
     "title": "Default and conditional tees",
@@ -503,5 +503,20 @@
     "title": "Hole maps, 3D flyovers and the caddie",
     "file": "/help/groups/courses/articles/holeMapAndCaddie/holeMapAndCaddie.html",
     "tags": ["map", "hole map", "gps", "3d", "flyover", "fly over", "flyovers", "green", "slope", "slopes", "green slopes", "break", "putt", "putting", "caddie", "ai caddie", "club", "club recommendation", "aim", "target", "bag", "miss", "dispersion", "plays like", "plays-like", "elevation", "wind", "lie", "drive", "driving distance", "landing", "lay up", "layup", "par 5", "fairway", "fairway width", "hazards", "yardage", "distances", "hole picker", "hole numbers", "zoom", "player pro", "pro", "free holes", "official event", "article"]
+  },
+  {
+    "title": "Entering scores and stats",
+    "file": "/help/groups/gettingStarted/articles/enteringScores/enteringScores.html",
+    "tags": ["score", "scores", "enter score", "enter scores", "entering scores", "add score", "scoring", "score entry", "score pad", "scorecard", "keep score", "edit score", "change score", "wrong score", "fix score", "clear score", "delete score", "remove score", "pick up", "picked up", "high score", "10+", "stats", "statistics", "track stats", "putts", "putting", "putt miss", "fairway", "fairways", "FIR", "fairways in regulation", "green", "greens", "GIR", "greens in regulation", "bunker", "sand", "chips", "penalty", "penalties", "penalty areas", "lost balls", "arrange stats", "hide stats", "required stats", "missing fields", "next player", "next hole", "switch player", "auto advance", "map", "hole map", "score from map", "auto score entry", "hole note", "marker", "scorecard markers", "unofficial", "scorekeeper", "can't enter score", "locked", "article"]
+  },
+  {
+    "title": "Subscribing to your league's calendar",
+    "file": "/help/groups/league/articles/leagueCalendar/leagueCalendar.html",
+    "tags": ["calendar", "subscribe", "subscription", "ical", "ics", "icalendar", "webcal", "calendar feed", "calendar link", "sync", "sync calendar", "add to calendar", "export calendar", "apple calendar", "iphone calendar", "google calendar", "gmail calendar", "outlook", "schedule", "events", "season schedule", "prefix", "unsubscribe", "remove calendar", "league", "article"]
+  },
+  {
+    "title": "Customizing your group's home page",
+    "file": "/help/groups/tournament/articles/groupHomePage/groupHomePage.html",
+    "tags": ["home page", "home tab", "homepage", "about", "customize", "layout", "widget", "widgets", "add widget", "section", "sections", "add section", "custom tab", "edit home", "reorder", "remove widget", "table", "grid", "draft order", "ryder cup draft", "team picks", "spreadsheet", "paste", "text", "rules", "image", "photo", "documents", "pdf", "map", "contact", "announcements", "row", "tournament", "league", "club", "article"]
   }
 ]

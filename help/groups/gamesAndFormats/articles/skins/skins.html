@@ -441,7 +441,7 @@
                     <li>Each hole is worth one skin.</li>
                     <li>Every player plays the hole using their own ball (standard stroke play or Stableford scoring).</li>
                     <li>The player with the lowest score on the hole wins the skin for that hole.</li>
-                    <li>If two or more players tie for the lowest score, <strong>no one wins the skin</strong>. It carries over and is added to the next hole&rsquo;s skin (see <a href="#carryover">Carryover Explained</a>).</li>
+                    <li>If two or more players tie for the lowest score, <strong>no one wins the skin</strong>. It carries over and is added to the next hole&rsquo;s skin (see <a href="#carryover">Carryover Explained</a>). You can change what happens to ties in <a href="#settings">Skins Settings</a>.</li>
                     <li>The player with the most skins at the end of the round wins.</li>
                 </ol>
 
@@ -553,7 +553,11 @@
                         </tr>
                         <tr>
                             <td><strong>Natural birdies</strong></td>
-                            <td>When net scores tie on a hole, the skin normally carries over. Natural birdies is the exception: a player who made a natural birdie (a birdie made without receiving a handicap stroke) wins the tied hole outright instead of it carrying over. <span class="calc">On by default</span></td>
+                            <td>When net scores tie on a hole, the skin normally carries over. Natural birdies is the exception: a player who made a natural birdie (a birdie made without receiving a handicap stroke) wins the tied hole outright instead of it carrying over. Only available for net skins. <span class="calc">Off by default</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Natural birdies apply on</strong></td>
+                            <td>Appears under Natural birdies once it&rsquo;s on. Choose <strong>All holes</strong>, <strong>Par 3s only</strong>, <strong>Par 4s only</strong> or <strong>Par 5s only</strong>. On any other hole, a natural birdie doesn&rsquo;t break the tie. <span class="calc">All holes by default</span></td>
                         </tr>
                         <tr>
                             <td><strong>Gross birdie wins ties</strong></td>
@@ -569,10 +573,22 @@
                         </tr>
                         <tr>
                             <td><strong>Validate skins</strong></td>
-                            <td>A skin winner must score par or better on the following hole to confirm the skin. If they fail, the skin carries over instead.</td>
+                            <td>A skin winner must score par or better on the following hole to confirm the skin (net par or better in net skins). If they fail, the skin carries over instead. <span class="calc">Off by default</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ties go to whoever validates</strong></td>
+                            <td>Appears under Validate skins once it&rsquo;s on. When players tie a hole, the skin waits for the next hole. If exactly one of the tied players makes par or better there (net par in net skins), they win it. If more than one of them does, or none do, it carries over like any other tie. <span class="calc">Off by default</span></td>
                         </tr>
                     </tbody>
                 </table>
+
+                <p>
+                    For example, with <strong>Ties go to whoever validates</strong> on, Alice and Bob tie for the low score on Hole 1. On Hole 2, Alice makes par and Bob makes bogey, so Alice wins the Hole 1 skin and nothing carries over from it. If they had both made par, the skin would have carried into Hole 2 as usual.
+                </p>
+
+                <div class="note-box">
+                    <strong>Ties on the last hole:</strong> There is no next hole to validate on, so a tie on the last hole normally stays a tie. To let it be settled too, set <strong>Last hole skin</strong> (also under Validate skins) to be validated on the previous hole or the first hole.
+                </div>
             </div>
         </details>
 

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VK78NGGL18"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VK78NGGL18');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customizing your group's home page - Squabbit Help</title>
+    <meta name="description" content="Choose what's on your tournament, league or club home page in Squabbit. Add text, photos, documents and tables for draft orders or team picks, then reorder them.">
+    <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/tournament/articles/groupHomePage/groupHomePage.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/tournament/articles/groupHomePage/groupHomePage.html" />
+    <meta property="og:title" content="Customizing your group's home page - Squabbit Help" />
+    <meta property="og:description" content="Choose what's on your tournament, league or club home page in Squabbit. Add text, photos, documents and tables for draft orders or team picks, then reorder them." />
+    <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Customizing your group's home page - Squabbit Help" />
+    <meta name="twitter:description" content="Choose what's on your tournament, league or club home page in Squabbit. Add text, photos, documents and tables for draft orders or team picks, then reorder them." />
+    <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/nav.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fafbfa;
+            color: #1a1a1a;
+        }
+        .back-link-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 90px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #329543;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #28a745; text-decoration: none; }
+        .article-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .article-card {
+            background: #fff;
+            border: 1px solid #e8ede9;
+            border-radius: 18px;
+            padding: 48px 56px 56px;
+            box-shadow: 0 8px 28px rgba(50, 149, 67, .04);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .article-header .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #329543, #28a745);
+            color: #fff;
+            font-weight: 700;
+            font-size: .78rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -.02em;
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .article-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -.01em;
+            margin: 40px 0 14px;
+            padding-top: 8px;
+            position: relative;
+        }
+        .article-card h2::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, #329543, #28a745);
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 28px 0 10px;
+        }
+        .article-card p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 14px;
+        }
+        .article-card ul {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ul li { margin-bottom: 6px; }
+        .article-card ol {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ol li { margin-bottom: 8px; }
+        .article-card a {
+            color: #329543;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card code {
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: .88em;
+            background: #f0f9f1;
+            color: #1e7a4a;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .article-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+            margin: 20px auto;
+        }
+        .nav-path {
+            display: inline-block;
+            font-size: .9rem;
+            color: #1e7a4a;
+            background: #f0f9f1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .nav-path .sep { color: #99c5a3; margin: 0 4px; }
+        .note-box {
+            background: #fffbf0;
+            border: 1px solid #f0dfa0;
+            border-left: 4px solid #e0b840;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #5a4400;
+        }
+        .note-box strong { color: #8a6d00; }
+        @media (max-width: 576px) {
+            .article-card { padding: 32px 22px 40px; border-radius: 14px; }
+            .article-header h1 { font-size: 1.8rem; }
+            .article-card h2 { font-size: 1.2rem; margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><img width="30" height="30" src="/assets/icon_transparent.png" alt="Squabbit logo">Squabbit</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/pricing.html">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/ideas.html">Ideas</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/advertise.html">Advertise</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/help.html">Help</a></li>
+            </ul>
+            <button class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" onclick="location.href='https://app.squabbitgolf.com'">
+                <span class="d-flex align-items-center">
+                    <span class="small">Try it out</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="back-link-wrap">
+    <a href="/help/groups/tournament/tournamentsGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Tournaments</a>
+</div>
+
+<div class="article-wrap">
+    <article class="article-card">
+        <div class="article-header">
+            <span class="badge-pill">Tournament, League and Club</span>
+            <h1>Customizing your group's home page</h1>
+        </div>
+
+        <p>The <strong>Home</strong> tab is the first thing people see when they open your tournament, league or club. As an admin you can decide
+        what's on it: add your rules, a photo, a map or a draft order, and put everything in the order you like. It works the same way for
+        tournaments, leagues and clubs, and editing the page is free.</p>
+
+        <img class="article-img" src="images/editHomePage.webp" alt="A tournament's Home tab while editing: the About button, Add section, the eye icon, Add Widget, and widgets with drag handles and trash icons" style="max-width: min(360px, 100%);">
+
+        <h2>Start editing</h2>
+        <ol>
+            <li>Open your tournament, league or club and stay on the <strong>Home</strong> tab.</li>
+            <li>Tap the pencil icon near the top right of the page.</li>
+            <li>Make your changes. They save on their own, so there's no save button for the page.</li>
+            <li>Tap the eye icon, in the same spot, to stop editing and see the finished page.</li>
+        </ol>
+        <p>Only admins with full access see the pencil. Helpers with a limited role don't.
+        See <a href="/help/groups/tournament/articles/tournamentAdmins/tournamentAdmins.html">Roles and permissions</a>.</p>
+
+        <h2>Add, edit, move and remove</h2>
+        <p>The building blocks on the page are called widgets.</p>
+        <ul>
+            <li><strong>Add:</strong> tap <strong>Add Widget</strong> and pick one. It goes near the top of the page, below your sponsors and
+            registration if those come first. You can have up to 30.</li>
+            <li><strong>Edit:</strong> tap a text, image or table widget's content to fill it in or change it. The donations, auction and
+            sponsors widgets have a gear icon that opens the matching settings.</li>
+            <li><strong>Move:</strong> drag a widget by the handle (the two lines) in its top right corner.</li>
+            <li><strong>Remove:</strong> tap the red trash icon, then <strong>Delete</strong>.</li>
+        </ul>
+        <p>Registration is always on the page. You can move it, but you can't remove it. In tournaments and leagues with registration turned on,
+        you can choose how much it shows: <strong>Minimal</strong>, <strong>Standard</strong> or <strong>Detailed</strong>.</p>
+
+        <h2>What you can add</h2>
+        <ul>
+            <li><strong>Text:</strong> rules, prizes, directions or anything else, with formatting.</li>
+            <li><strong>Image:</strong> a full-width photo or logo. You can set its height and make it open a link.</li>
+            <li><strong>Documents:</strong> PDFs people can open, like club rules or a course guide.</li>
+            <li><strong>Table:</strong> rows and columns, like a draft order or team picks.</li>
+            <li><strong>Schedule</strong> (tournaments only): your tournament rounds with dates and courses.</li>
+            <li><strong>Upcoming events</strong> (leagues and clubs only): the next few events.</li>
+            <li><strong>Map:</strong> where the course is, or another place you choose.</li>
+            <li><strong>Contact:</strong> your admins, each with a button to message them.</li>
+            <li><strong>Announcements:</strong> your current pinned announcements.</li>
+            <li><strong>Sponsors:</strong> your sponsors' logos and links.</li>
+            <li><strong>Donations:</strong> a charity's progress and a Donate button.</li>
+            <li><strong>Auction</strong> (tournaments only): your auction items, ready for bids.</li>
+            <li><strong>Row:</strong> two widgets side by side. You need a wide screen to add one, so use a computer or tablet at
+            <a href="https://app.squabbitgolf.com">app.squabbitgolf.com</a>. On phones the two show one above the other.</li>
+        </ul>
+        <p>Adding these widgets is free, but <a href="/help/groups/tournament/articles/sponsorLogosAndBanners/sponsorLogosAndBanners.html">adding sponsors</a>
+        and <a href="/help/groups/tournament/articles/runningAnAuction/runningAnAuction.html">running an auction</a> are Pro features.
+        See <a href="/pricing.html">pricing</a>.</p>
+
+        <h2>Adding a table</h2>
+        <p>A table is handy for anything that lines up in rows and columns: a Ryder Cup draft order, team picks, results or a price list.</p>
+        <ol>
+            <li>While editing, tap <strong>Add Widget</strong>, then <strong>Table</strong>.</li>
+            <li>Tap <strong>Tap to fill in the table</strong> to open <strong>Edit table</strong>.</li>
+            <li>Give it a <strong>Title</strong> if you want one. It shows in a dark bar above the table.</li>
+            <li>Leave <strong>Column headings</strong> on to show the first row in bold as headings, or turn it off if every row is regular text.</li>
+            <li>Fill in the cells. Use <strong>Add row</strong> and <strong>Add column</strong> for more space, and the X beside a row or above
+            a column to remove it.</li>
+            <li>Tap <strong>Save</strong>.</li>
+        </ol>
+
+        <img class="article-img" src="images/editTable.webp" alt="The Edit table sheet with the title Ryder Cup draft order, Pick, Team and Player headings, and four rows filled in" style="max-width: min(360px, 100%);">
+
+        <h3>Pasting from a spreadsheet</h3>
+        <p>Already have it in a spreadsheet? Copy the cells there, then paste them into one cell of the table. They fill the grid from that cell,
+        and the table grows to fit.</p>
+
+        <h3>Good to know</h3>
+        <ul>
+            <li>A table can have up to 60 rows and 10 columns, with up to 100 characters in each cell.</li>
+            <li>If the columns don't fit on the screen, people can scroll the table sideways.</li>
+            <li>The table holds only what you type. It doesn't update from scores or teams, so edit it when something changes.</li>
+            <li>Tables arrived in the 26.12.22 update. People on an older version of the app won't see them, and every admin should
+            update before editing the page: saving it from an older version can erase the table.</li>
+        </ul>
+
+        <img class="article-img" src="images/finishedTable.webp" alt="The finished Ryder Cup draft order table on the Home tab, with a dark title bar, bold headings and four picks" style="max-width: min(360px, 100%);">
+
+        <h2>Adding more sections</h2>
+        <p>If the page is getting long, split it up. Each section is a separate page of widgets with its own button at the top of
+        <strong>Home</strong>, beside <strong>About</strong>.</p>
+        <ol>
+            <li>While editing, tap <strong>Add section</strong> at the top and give it a name, like "Club rules".</li>
+            <li>With the new section selected, tap <strong>Add Widget</strong> to fill it, just like the main page.</li>
+        </ol>
+        <p>To change the order, select a section and drag its button. To rename or delete it, use the menu beside its name.
+        Deleting a section removes all of its widgets for everyone, and it can't be undone. You can add up to 10 sections.</p>
+
+        <h2>What members see</h2>
+        <p>Members see the finished page without any of the editing buttons. Widgets with nothing in them yet, such as a blank text or table,
+        an empty documents list or an image without a photo, stay hidden from members until you fill them in. Announcements are
+        hidden from members when none are active, but admins always see that widget so they can post one.</p>
+        <p>An empty section is different: its button still shows, with the message "Nothing here yet". Fill it soon after you add it.</p>
+        <p>If you share your event's <a href="/help/groups/tournament/articles/tournamentWebsite/tournamentWebsite.html">public website</a>,
+        your tables show there too. Extra sections and documents don't, so people need to open Squabbit to see those.</p>
+    </article>
+</div>
+<div style="margin-bottom: 120px;"></div>
+<footer class="bg-black text-center py-5">
+    <div class="container px-5" style="height:100px">
+        <div class="text-white-50 small">
+            <div class="mb-1">&copy; Squabbit Inc. 2026. All Rights Reserved.</div>
+            <address class="mb-2">6959 Lundy's Lane, Niagara Falls, ON L2G 1V8, Canada</address>
+            <a href="/privacyPolicy.html">Privacy</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/api/">Developer API</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/supportSquabbit.html">Support Squabbit</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

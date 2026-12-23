@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VK78NGGL18"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VK78NGGL18');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entering scores and stats - Squabbit Help</title>
+    <meta name="description" content="Enter golf scores in one tap in Squabbit: use the score pad, track putts, fairways and greens, switch between players, and score straight from the hole map.">
+    <link rel="canonical" href="https://www.squabbitgolf.com/help/groups/gettingStarted/articles/enteringScores/enteringScores.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.squabbitgolf.com/help/groups/gettingStarted/articles/enteringScores/enteringScores.html" />
+    <meta property="og:title" content="Entering scores and stats - Squabbit Help" />
+    <meta property="og:description" content="Enter golf scores in one tap in Squabbit: use the score pad, track putts, fairways and greens, switch between players, and score straight from the hole map." />
+    <meta property="og:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Entering scores and stats - Squabbit Help" />
+    <meta name="twitter:description" content="Enter golf scores in one tap in Squabbit: use the score pad, track putts, fairways and greens, switch between players, and score straight from the hole map." />
+    <meta name="twitter:image" content="https://www.squabbitgolf.com/assets/squabbit_wordmark.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/nav.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fafbfa;
+            color: #1a1a1a;
+        }
+        .back-link-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 90px 16px 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #329543;
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #28a745; text-decoration: none; }
+        .article-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .article-card {
+            background: #fff;
+            border: 1px solid #e8ede9;
+            border-radius: 18px;
+            padding: 48px 56px 56px;
+            box-shadow: 0 8px 28px rgba(50, 149, 67, .04);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .article-header .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #329543, #28a745);
+            color: #fff;
+            font-weight: 700;
+            font-size: .78rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -.02em;
+            margin: 0 0 12px;
+            line-height: 1.15;
+        }
+        .article-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -.01em;
+            margin: 40px 0 14px;
+            padding-top: 8px;
+            position: relative;
+        }
+        .article-card h2::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, #329543, #28a745);
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 28px 0 10px;
+        }
+        .article-card p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 14px;
+        }
+        .article-card ul {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #333;
+            padding-left: 22px;
+            margin: 0 0 16px;
+        }
+        .article-card ul li { margin-bottom: 6px; }
+        .article-card a {
+            color: #329543;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card code {
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: .88em;
+            background: #f0f9f1;
+            color: #1e7a4a;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .article-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+            margin: 20px auto;
+        }
+        .nav-path {
+            display: inline-block;
+            font-size: .9rem;
+            color: #1e7a4a;
+            background: #f0f9f1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .nav-path .sep { color: #99c5a3; margin: 0 4px; }
+        .note-box {
+            background: #fffbf0;
+            border: 1px solid #f0dfa0;
+            border-left: 4px solid #e0b840;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #5a4400;
+        }
+        .note-box strong { color: #8a6d00; }
+        @media (max-width: 576px) {
+            .article-card { padding: 32px 22px 40px; border-radius: 14px; }
+            .article-header h1 { font-size: 1.8rem; }
+            .article-card h2 { font-size: 1.2rem; margin-top: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><img width="30" height="30" src="/assets/icon_transparent.png" alt="Squabbit logo">Squabbit</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/pricing.html">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/ideas.html">Ideas</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/advertise.html">Advertise</a></li>
+                <li class="nav-item"><a class="nav-link me-lg-3" href="/help.html">Help</a></li>
+            </ul>
+            <button class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" onclick="location.href='https://app.squabbitgolf.com'">
+                <span class="d-flex align-items-center">
+                    <span class="small">Try it out</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="back-link-wrap">
+    <a href="/help/groups/gettingStarted/gettingStartedGroup.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Getting Started</a>
+</div>
+
+<div class="article-wrap">
+    <article class="article-card">
+        <div class="article-header">
+            <span class="badge-pill">Getting Started</span>
+            <h1>Entering scores and stats</h1>
+        </div>
+        <p>Tap a hole, tap a score, done. This article covers the score pad, adding stats like putts and fairways, moving between
+        players and holes, and scoring without leaving the hole map.</p>
+        <img class="article-img" src="images/scorePad.webp" alt="The score pad for hole 1, a par 4, with arrows either side of the player's name, score tiles 1 to 9 and 10+, and the Stats switch off" style="max-width: min(360px, 100%);">
+
+        <h2>Enter a score</h2>
+        <ul>
+            <li>Open the scorecard and tap the box for the player and hole you want. Boxes you can fill in show a small pencil.</li>
+            <li>Tap the score. With <strong>Stats</strong> off, that one tap usually saves it and closes the score pad.</li>
+            <li>If there's a <strong>Save</strong> button at the bottom, tap it when you're finished. You'll see it when Stats is on, or when
+            a game or event asks for something extra on the hole, such as a Wolf role or your putts.</li>
+        </ul>
+        <p>On the pad, a circle marks a birdie and a square marks a bogey. Doubled shapes mark an eagle and a double bogey.</p>
+
+        <h3>High scores</h3>
+        <p>Tap <strong>10+</strong> to open a row of higher scores (it reads <strong>9+</strong> when the pad has a Pick up button). For
+        anything higher still, tap the last button in that row and type the score, up to 25.</p>
+
+        <h3>Picking up</h3>
+        <p>If there's a Stableford or match play game on the scorecard, the pad also has a <strong>Pick up</strong> button for a hole you
+        didn't finish.</p>
+
+        <h3>Changing or clearing a score</h3>
+        <p>Tap the hole again and pick a different score. To remove it, tap <strong>Clear</strong> at the bottom. That clears the
+        player's stats for the hole too.</p>
+
+        <h2>Track your stats</h2>
+        <p>Turn on the <strong>Stats</strong> switch at the bottom left of the score pad. The stats appear under the scores:</p>
+        <ul>
+            <li><strong>Fairway</strong> and <strong>Green</strong>: tap <strong>Hit</strong>, or tap the side you missed on:
+            <strong>Left</strong>, <strong>Right</strong>, <strong>Long</strong> or <strong>Short</strong>. Fairway doesn't show on par 3s.</li>
+            <li><strong>Putts</strong>: tap the number. Use <strong>5+</strong> to type a higher one.</li>
+            <li><strong>Putt miss</strong>: the side you missed your putt on. You can use it once you've entered two or more putts.</li>
+            <li><strong>Bunker shots</strong>, <strong>Chips</strong>, <strong>Penalty areas</strong> and <strong>Lost balls</strong>: tap how
+            many you had.</li>
+        </ul>
+        <p>Tap a selected stat again to clear it, then tap <strong>Save</strong> when the hole is done. You need a score to save, and stats
+        you leave blank are fine unless the event or game requires them.</p>
+        <p>Your phone remembers whether you had Stats on for your own scores. For other players it starts off, and you can turn it on for each one.</p>
+        <img class="article-img" src="images/scorePadStats.webp" alt="The score pad with Stats on: a score of 4 and 2 putts are selected, and Green shows Hit with &quot;auto from putts&quot; beside its title" style="max-width: min(360px, 100%);">
+
+        <h3>Greens fill in from your putts</h3>
+        <p>Enter your score and putts, and Squabbit works out whether you hit the green in regulation. The Green card then says
+        <strong>auto from putts</strong>. For example, a 4 with 2 putts on a par 4 counts as a hit.</p>
+        <p>You can still tap Green yourself, for example to add which side you missed on, and your choice is kept. If you come back later to
+        change a score or putts, check Green as well, because it won't update again once it's saved.</p>
+
+        <h3>Choose and arrange your stats</h3>
+        <ul>
+            <li>With Stats on, tap the pencil beside the <strong>Stats</strong> switch.</li>
+            <li>Drag a card onto another to move it there.</li>
+            <li>Tap the trash icon to hide a stat you don't track. To bring it back, tap it under <strong>Add stats</strong>.</li>
+            <li>Tap <strong>Done</strong>.</li>
+        </ul>
+        <p>Your layout is saved on your phone. Hiding a stat doesn't delete anything you've already entered.</p>
+        <img class="article-img" src="images/arrangeStats.webp" alt="Arranging stats: each card has a drag handle and a trash icon, Lost balls is waiting under Add stats, and Done is at the bottom" style="max-width: min(360px, 100%);">
+
+        <div class="note-box">
+            <strong>Required stats:</strong> some events and games need certain stats, such as putts. Those show even when Stats is off, and have
+            a lock instead of a trash icon. If you see <strong>Missing fields</strong> when you save, fill in the ones it lists.
+        </div>
+
+        <h2>Move to the next player or hole</h2>
+        <p>Tap the arrows beside the player's name to go to the previous or next player on the same hole. If you've made changes and entered a
+        score, it saves them first.</p>
+        <p>Squabbit can also open the next score for you. From the scorecard's menu, go to
+        <span class="nav-path">Scorecard settings <span class="sep">&rarr;</span> Auto advance</span> and choose:</p>
+        <ul>
+            <li><strong>Next player</strong>: after you save, opens the next player who still needs a score on this hole. This is the normal setting.</li>
+            <li><strong>Next hole</strong>: opens the next hole for the same player. Handy for copying in a paper scorecard one player at a time.</li>
+            <li><strong>Off</strong>: goes back to the scorecard after each score.</li>
+        </ul>
+
+        <h2>Score from the hole map</h2>
+        <p>On the <a href="/help/groups/courses/articles/holeMapAndCaddie/holeMapAndCaddie.html">hole map</a>, tap the button with a pencil in a
+        square at the bottom left. It opens the score pad for the hole you're looking at, starting with your own score. Use the arrows beside your name
+        to score the rest of your group.</p>
+        <p>The score pad can also open by itself when you reach the green with the map open. It does this once per hole, only if you
+        haven't entered your score, and only when shot tracking is off. To stop it, turn off
+        <strong>Auto score entry at the green</strong> in <strong>Scorecard settings</strong>.</p>
+        <img class="article-img" src="images/mapScoreButton.webp" alt="The hole map during a round, with the score button (a pencil in a square) at the bottom left" style="max-width: min(360px, 100%);">
+
+        <h2>Hole notes</h2>
+        <p>Tap <strong>Hole note</strong> near the bottom of the score pad to read or add tips for the hole. Hole notes are part of
+        <a href="/pricing.html">Player Pro</a>. See <a href="/help/groups/courses/articles/addingHoleNotes.html">Adding hole notes</a> for more.</p>
+
+        <h2>Who can enter scores</h2>
+        <ul>
+            <li><strong>In your own round:</strong> anyone on the scorecard can enter scores for everyone on it. So can the person who created the round.</li>
+            <li><strong>In a tournament round:</strong> players can normally enter scores for everyone on their scorecard. Admins who are allowed to enter
+            scores can do it for any group.</li>
+            <li><strong>With scorecard markers on:</strong> you can enter your own scores and the scores of the player you're marking. Your own
+            entries show as unofficial, and your marker or an admin enters the official ones.</li>
+        </ul>
+        <p>If you can't enter a score in a tournament round, tap the box and Squabbit tells you why. For example, the round may be locked, it may not
+        be the day of the round, or the organizer may have chosen to let only admins enter scores.</p>
+
+        <h2>What's free</h2>
+        <p>The score pad, entering stats, arranging them and scoring from the map don't need Player Pro. Hole notes do. To see what your stats can
+        tell you, read <a href="/help/groups/gettingStarted/articles/profileStatsAndPracticePlan/profileStatsAndPracticePlan.html">Your stats and practice plan</a>.</p>
+
+    </article>
+</div>
+<div style="margin-bottom: 120px;"></div>
+<footer class="bg-black text-center py-5">
+    <div class="container px-5" style="height:100px">
+        <div class="text-white-50 small">
+            <div class="mb-1">&copy; Squabbit Inc. 2026. All Rights Reserved.</div>
+            <address class="mb-2">6959 Lundy's Lane, Niagara Falls, ON L2G 1V8, Canada</address>
+            <a href="/privacyPolicy.html">Privacy</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/api/">Developer API</a>
+            <span class="mx-2">&middot;</span>
+            <a href="/supportSquabbit.html">Support Squabbit</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

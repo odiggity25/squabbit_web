@@ -516,7 +516,7 @@
 
         <img class="article-img" src="images/image12.png" alt="GHIN account link" style="max-width: min(420px, 100%);">
 
-        <p>Once your account is linked, your official handicap will be refreshed every time you open the app.</p>
+        <p>If your country is supported, your official handicap will be refreshed every time you open the app once your account is linked.</p>
 
         <div class="note-box">
             <strong>Note:</strong> Squabbit is not able to post scores to your official handicap source, it can only retrieve your latest handicap. This is because most handicap programs are extremely limited in who they allow access to their APIs and Squabbit is not eligible.
@@ -524,7 +524,15 @@
 
         <h3>Supported Countries</h3>
         <p>
-            There are several supported countries in the app, including the USA, Canada, Mexico and all of Africa. Some countries, like England and Australia, do not have public access to player handicap data and cannot be supported in Squabbit. If you would like your country to be added, please reach out to your country&rsquo;s governing body to see if they have a public website or API that can be used.
+            Squabbit can look up handicaps in several countries, including the USA, Canada, Mexico, Argentina and Spain. Some countries, like the UK, Ireland, Australia and New Zealand, do not have public access to player handicap data, so Squabbit can&rsquo;t look up handicaps there. Lookup is also unavailable for Africa and Chile at the moment. If you would like your country to be added, please reach out to your country&rsquo;s governing body to see if they have a public website or API that can be used.
+        </p>
+
+        <h3>Saving your ID in a country without lookup</h3>
+        <p>
+            If your country is in the list but has no lookup, you can still save your handicap ID. Set your handicap source to <strong>GHIN or WHS</strong>, choose your country, then tap <strong>Account id</strong> and enter it. The ID is optional, and organizers of your events can see it.
+        </p>
+        <p>
+            Squabbit doesn&rsquo;t check the ID or pull a handicap from it, so enter your handicap yourself when asked. To change it later, tap <strong>Handicap</strong> on the same screen. If lookup becomes available for your country, your handicap will start updating from your saved ID automatically.
         </p>
 
         <h2>Squabbit Handicap</h2>
@@ -577,9 +585,24 @@
             Using the raw handicap of 18 would have given only one stroke on that hole, so a score of 8 would have been cut down to 7.
         </p>
 
+        <h3>Exceptional rounds</h3>
+        <p>
+            When you play far better than your handicap, Squabbit lowers your handicap faster than one good round normally would. Each round gets a <strong>handicap differential</strong>, a number for how well you scored once the difficulty of the tees is taken into account. An 18 hole round is exceptional if its differential is at least 7.0 below your handicap at the time:
+        </p>
+        <ul>
+            <li><strong>7.0 to 9.9 below:</strong> the differential of that round, and of the 19 scores before it, is lowered by 1.</li>
+            <li><strong>10.0 or more below:</strong> they are all lowered by 2.</li>
+        </ul>
+        <p>
+            For example, if your handicap is 15.0 and you play a round with a differential of 7.5, that is 7.5 below your handicap. The round counts as 6.5, and each of the 19 scores before it is lowered by 1 as well. Any 9 hole rounds among them are lowered by half as much, because two of them make up one score.
+        </p>
+        <p>
+            In the handicap breakdown, an exceptional round is marked with <strong>**</strong> and the earlier rounds it lowered are marked with <strong>*</strong>.
+        </p>
+
         <h3>Soft cap and hard cap</h3>
         <p>
-            To stop your handicap from shooting up too quickly after a run of bad rounds, the Squabbit Handicap limits how far it can rise above your <strong>low</strong>: the lowest your handicap has been in the 365 days before your most recent round.
+            To stop your handicap from shooting up too quickly after a run of bad rounds, the Squabbit Handicap limits how far it can rise above your <strong>low</strong>: the lowest your handicap has been in the 365 days before your most recent round. Squabbit looks back over that full year, no matter how many rounds you&rsquo;ve played.
         </p>
         <ul>
             <li><strong>Soft cap:</strong> if your calculated handicap is more than 3.0 above your low, the amount over 3.0 is cut in half.</li>
