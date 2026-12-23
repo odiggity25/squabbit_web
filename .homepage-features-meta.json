@@ -1,5 +1,5 @@
 {
-  "lastSyncedSha": "ab3ba364d",
-  "lastSyncedDate": "2026-12-19",
-  "lastSyncedNote": "Release 26.12.18 (261218): Leagues card: season builder with set days, play windows or any time (replaces schedule generator), knockout brackets, bulk event actions. Casual Rounds card: 3D flyovers and green slopes (PRO), AI caddie (PRO), smarter hole map (PRO), strokes gained and AI practice plan (PRO). Tournaments card: charged by item with paid and owed."
+  "lastSyncedSha": "225e952d5",
+  "lastSyncedDate": "2026-12-23",
+  "lastSyncedNote": "Release 26.12.22 (261222): Tournaments card: per-format secret results. Leagues card: calendar subscription. Casual Rounds card: fast score entry. Left out: Twelves, home page tables, skins and tie options, tee time grouping."
 }
