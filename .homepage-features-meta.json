@@ -1,5 +1,5 @@
 {
-  "lastSyncedSha": "225e952d5",
-  "lastSyncedDate": "2026-12-23",
-  "lastSyncedNote": "Release 26.12.22 (261222): Tournaments card: per-format secret results. Leagues card: calendar subscription. Casual Rounds card: fast score entry. Left out: Twelves, home page tables, skins and tie options, tee time grouping."
+  "lastSyncedSha": "604a7125f",
+  "lastSyncedDate": "2026-12-27",
+  "lastSyncedNote": "Release 26.12.27 (261227): Clubs card: club handicaps from the club's own events. Tournaments and Leagues cards: choose what goes in the CSV export. Left out: drawing teams after the round, 20-Ball options, flight import, putting stats, contents list, quota settings, course edits (kept out of marketing on purpose)."
 }
