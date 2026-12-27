@@ -235,7 +235,7 @@ Each league event has its own **When players play** setting (on the new-event wi
 - **Any time in a window**: players play their round any time between the **Opens** and **Closes** dates you set (the **Play window**). There are no set tee times by default; groups start their own round when they're ready.
 - **Any time all season**: players play their round any time in the league's season (the window runs from the season's start to its end).
 
-A separate **Use tee times** setting decides whether groups play at set tee times or start their own round when they're ready, whichever way the event is played.
+A separate **Use tee times** setting decides whether groups play at set tee times or start their own round when they're ready, whichever way the event is played. If you turn it off on an event that already has tee times, the app asks first: the tee times stay on the **Schedule** tab, but the **Tee times** and add (**+**) buttons are hidden until you turn it back on.
 
 **Playing in a window (players).** While a window is open, a **{event} is open** card sits at the top of the league's leaderboard, saying **Play your round by {date}** and how many players have played. Tap **Play league round** (or **Play my round**) to open a sheet: check the course, add your **Playing with** partners (league players you add get the round counted for them too), and tap **Start round**. Squabbit makes your scorecard on the spot. Once you've started, the card offers **Open round**. In a whole-season league the card tracks **You've played {x} of {y}** across the open events. Results show on the league leaderboard, under a chip for that window, as players finish.
 
@@ -322,6 +322,7 @@ The league's handicap setting determines what handicap each player uses when the
 - **Current handicap** (default): Each player's handicap for a given event is set to their current handicap on the day they are added to that event. The handicap is pulled from WHS/GHIN if set up, or calculated from Squabbit round history otherwise.
 - **Fixed handicap**: Each player's handicap is set when they first join the league and stays constant for every event in the season. An admin can manually adjust individual fixed handicaps at any time. This option is useful when you want to lock handicaps at the start of a season.
 - **League events**: Handicaps are calculated purely from rounds played within the league. Players start without a handicap until they complete enough events for a handicap to be calculated. You choose which seasons' data to include in the calculation.
+- **Club handicap** (for leagues in a club that works out its own handicaps): Each player uses the handicap their club works out from the club's events. Players without one use their profile handicap. See "Club Handicaps" in the handicaps guide.
 
 ### League Leaderboard Settings
 
@@ -761,7 +762,7 @@ The money tools are spread across these places in the group settings:
 
 A group can offer **card payments and manual methods together**, set up on the **Finance** tab's **Settings** chip under **Payment methods**. It shows two cards, **Card payments** (Automatic) and **Manual methods** (You verify), and players choose how to pay at checkout:
 
-- **Automatic (Stripe / credit card)**: The app charges players by card through **Stripe** and records every payment automatically, so balances update instantly with no manual confirmation. Set it up by tapping the Stripe card and completing Stripe's account onboarding in your browser; Squabbit returns with the account linked. **Collecting card payments is a Pro feature** (Tournament Pro, League Pro, or Club Pro for dues) — the Stripe card shows a Pro badge until the group is unlocked, and tapping it opens the paywall. You can also choose whether players cover the card processing fee or you absorb it.
+- **Automatic (Stripe / credit card)**: The app charges players by card through **Stripe** and records every payment automatically, so balances update instantly with no manual confirmation. Set it up by tapping the Stripe card and completing Stripe's account onboarding in your browser; Squabbit returns with the account linked. **Collecting card payments is a Pro feature** (Tournament Pro, League Pro, or Club Pro for dues) — the Stripe card shows a Pro badge until the group is unlocked, and tapping it opens the paywall. You can also choose whether players cover the card processing fee or you absorb it. If Squabbit loses its connection to the Stripe account, card payments won't go through. Admins see a warning in the registration and money settings with a **Reconnect** button, and the game day checklist lists it too.
 - **Manual methods (peer-to-peer handles)**: Any number of handles for paying outside Squabbit, such as **Venmo**, **Zelle**, **PayPal**, **Interac**, **PayID**, cash, or a custom one. Tap **Add Venmo, Zelle, cash, or other** to add one (pick from your saved methods or add a new one). Each method's menu offers **Edit details** or **Remove payment method**. Players see the handle and pay you directly; because Squabbit can't see the money move, whoever gets paid confirms they received it before a balance updates (the claim/confirm flow described below). The manual method is free (no Pro required).
 
 Players also save their own personal payment methods on their profile (**Profile settings → Payment methods**) so that when settlement happens, others know how to pay them. If a group settles up directly between players, Squabbit prompts a player to add a payment method to their profile so they can be paid.
@@ -1057,13 +1058,13 @@ The importer expects a header row followed by one player per row. Column matchin
 
 **Required columns:** First, Last
 
-**Optional columns:** Email, Phone, Gender, WHS ID, Handicap, Team, Tee, Registered, Transport
+**Optional columns:** Email, Phone, Gender, WHS ID, Handicap, Team, Flight, Tee, Registered, Transport
 
 If your file has columns that do not match any of the above (for instance, a "Home Club" column), you are asked to either cancel the import or proceed. If you proceed, each unrecognized column is automatically created as a new custom **Text** field on the group, and the imported values populate that field for each player. Importing the same header more than once **reuses the existing custom field** instead of stacking up duplicate columns. A progress bar shows how far along a large import is, so it no longer looks like it's hanging.
 
 To get started quickly, download the blank template CSV from the import screen, fill it in, and upload it. The import is limited to **500 players per file**; for larger rosters, split into multiple files.
 
-The import can also create teams: if the Team column is populated, players sharing the same team name are grouped onto a team in each team format on the tournament.
+The import can also create teams: if the Team column is populated, players sharing the same team name are grouped onto a team in each team format on the tournament. Add a **Flight** column (like "Flight A") to put each team in a flight. You only need the flight on one player per team, and flights that don't exist yet are created. If the import says no teams were found, check that the column is named **Team**. If it says the format doesn't use flights, remove the Flight column and import again.
 
 ### Inviting Players Who Don't Have a Squabbit Account
 
@@ -1502,12 +1503,12 @@ Quota is a points-based format where each player has a **target** (their quota) 
 
 Note that Quota scores holes on your **gross** score. Your handicap affects only the quota target, not per-hole scoring. This differs from Stableford, which uses net scores per hole.
 
-Each player's **quota target** is shown on the leaderboard (in a **Q** column beside each round) and on the public event page, so everyone can see the number they were shooting at alongside their result.
+Each player's **quota target** is shown on the leaderboard (in a **Q** column beside each round) and on the public event page, so everyone can see the number they were shooting at alongside their result. To hide it, tap the **gear icon**, go to **Display**, and turn off **Show quotas in leaderboard** (on by default). Turning it off also hides playing handicaps on Quota leaderboards. It applies to individual Quota.
 
 **Key organizer settings:**
 - Chicago format toggle (adds 3 to all quotas)
 - Configurable point values per score type
-- Manual quota override for individual players
+- Manual quota override for individual players (the **Edit quotas** page shows the playing handicap each player's quota is based on)
 - Tiebreaker method
 
 **Common questions:**
@@ -1872,12 +1873,14 @@ Tiebreakers for these formats are restricted to the relevant 9-hole window.
 
 ## 20-Ball (Tractor Pull)
 
-20-Ball (also called **Tractor Pull**) is a two-person team **net** game built around a budget. Across the 18 holes, your team must count **exactly 20 net balls**, and you decide how many count on each hole: **0, 1, or 2**. When you count 2 on a hole, your two lowest net scores there are added; count 1 and only the single lowest counts; count 0 and the hole is skipped entirely. Your team's score is the sum of all 20 counted net balls, and the **lowest total wins**.
+20-Ball (also called **Tractor Pull**) is a team **net** game built around a budget, classically played in pairs. Across the 18 holes, your team must count **exactly 20 net balls**, and you decide how many count on each hole: **0, 1, or 2** in the standard game. When you count 2 on a hole, your two lowest net scores there are added; count 1 and only the single lowest counts; count 0 and the hole is skipped entirely. Your team's score is the sum of all 20 counted net balls, and the **lowest total wins**.
 
 The strategy is spending your 20 balls where they help most: double up on your great holes and skip your blow-up holes. The app enforces the budget as you score. You can't count more than are left in your 20, and once only enough holes remain to spend the rest of the budget, the remaining choices lock in automatically. On the leaderboard, a net score that was one of your counted balls is marked so you can see which balls were used.
 
 - **Scoring is net** (100% of handicap by default).
-- **Classic team size is two**, with up to 2 balls counting per hole, but the "max balls per hole" is capped at your team size.
+- **Classic team size is two**, with up to 2 balls counting per hole, but **Max scores per hole** is capped at your team size.
+- **Min scores per hole**: the fewest of the team's net scores that must count on every hole. It's **0** by default, so a team can skip a bad hole. Set it to **1** so every hole counts at least one score.
+- **Balls counting**: 20 is the standard game, but organizers can set a higher target, as far as the team size allows. For example, a 40-ball game over 18 holes needs teams of three or more. If the target can't be reached with the current **Max scores per hole**, the maximum goes up to fit.
 - **Inside team formats:** 20-Ball can also be chosen as the game in **Ryder Cup** and other team formats (Team Matchplay, Team Elimination, Mixed, and Team Sum), not just as its own standalone format.
 
 ## FedEx Cup (Individual and Team)
@@ -2528,11 +2531,30 @@ For multi-round tournaments, the admin can also set a **per-round handicap overr
 
 ### League Handicap
 
-Leagues have three options for how handicaps are tracked:
+Leagues have these options for how handicaps are tracked:
 
 - **Current handicap:** Each time you are added to a new league event, your tournament handicap for that event is set to your current profile handicap. Your handicap evolves event by event. When an event's handicaps are refreshed (by an admin, or automatically on event day), each player's latest profile index is pulled into the league first, so league values stay in step with your profile.
 - **Fixed Handicap:** Your handicap is locked to what it was when you joined the league. It stays the same for every event unless the admin changes it.
 - **League Events:** Your handicap is calculated using only rounds you have played within the league (or selected league seasons). Rounds outside the league are not counted. This is useful for leagues that want a self-contained handicap system.
+- **Club handicap** (for leagues in a club whose **Handicap usage** is **Club events**): Each player's handicap is the one their club works out from the club's events. See "Club Handicaps" below.
+
+### Club Handicaps
+
+A club can give its members a handicap that only counts the club's own events, so social rounds don't affect it. A club admin sets it up:
+
+1. Open the club, tap the **gear icon**, go to **General**, and tap **Handicap usage**.
+2. Choose where members' club handicaps come from:
+   - **Profile handicap**: uses the handicap on each member's profile, including their social rounds.
+   - **Club events**: works out each member's handicap only from rounds in the club's tournaments and its leagues' events, including past ones.
+3. With **Club events**, two more settings appear: **Handicap formula** and **9 hole rounds**. They work the same way as the league settings described below.
+
+How club handicaps are used:
+
+- **Club tournaments** use them when members are added.
+- **The club's leagues** only use them when the league's own **Handicap usage** is set to **Club handicap**. New leagues created in a club that uses **Club events** start with that option.
+- **Profile handicaps don't change.** The club handicap is separate.
+- Members without a club round yet keep their current handicap as a starting value. Guests and other players without a club handicap use the handicap on their profile.
+- Simulator and real handicaps never mix: a simulator club's handicaps are only used in its simulator events.
 
 ### Use WHS/GHIN Handicap When Available
 
@@ -2796,8 +2818,18 @@ From the format's teams page, tap **Add team**. You'll see options depending on 
 - **Auto generate teams**: auto-generation (see below)
 - **Copy teams from another format**: clones the team roster from a different team format in the same tournament (e.g., copy your Best Ball teams over to your Scramble format)
 - **Import teams from another tournament**: copies teams from another tournament you administer (shown when you have other tournaments)
-- **Import teams from a spreadsheet**: imports players with a team column and builds the teams
+- **Import teams from a spreadsheet**: imports players with a **Team** column and builds the teams. Add a **Flight** column to put each team in a flight too (see "CSV Import Details" in the setup guide)
 - **Add league teams**: for tournaments inside a league, choose to add existing league teams to this tournament
+
+### Deleting several teams at once
+
+On the **Teams & flights** page, tap the **checklist icon** or long-press a team to start selecting. Pick the teams (or **Select all**) and tap **Delete**. The teams are removed from that format and its flights. Their players stay in the event. This works for tournaments and leagues.
+
+### Drawing teams after the round
+
+In formats where everyone plays their own ball, like **Best Ball** and **Shamble**, you don't need teams before play. You can set tee times and players can enter scores first, then you draw the teams afterward (for example with **Randomize teams**) and the results update. Until then, admins see a reminder on the **Schedule** tab with a **Set up teams** button.
+
+Teams must be set before scoring when a team shares one score (like a **Scramble**) or when teams play each other in matches. You can still set the tee times first.
 
 ### Auto-generating teams
 
@@ -2809,7 +2841,7 @@ From the format's teams page, tap **Add team**. You'll see options depending on 
 
 Both balance methods need every participant to have a handicap on file. If any are missing, the app prompts you to add them before generating.
 
-Team results in Best Ball style formats are calculated from each player's own scorecard, so teams can be built or changed after individual scores are entered (for example, a blind draw of teams after the round using **Randomize teams**) and the team results update to the new teams.
+Team results in Best Ball style formats are calculated from each player's own scorecard, so teams can also be changed after scores are entered and the team results update to the new teams.
 
 When you auto-generate, the app first asks if you want to **remove existing teams**. After confirming, it asks for a **team size** (unless the format has a fixed size like 2-person teams, or Ryder Cup which is fixed at 2 teams). The team-size field defaults to the natural size for the round's game (for example a Best Ball round starts at 4), so you rarely need to change it. Then you pick a **naming style**:
 
@@ -3564,27 +3596,38 @@ Results update live as you flip the switches, and the chip shows a badge when yo
 
 ### The Course Editor
 
-Open a course's page (from a scorecard, round setup, or course search) and choose **Edit course** from the menu. Courses are shared, so you're asked who the change is for (see "Saving a Course Edit" below).
+Open a course's page (from a scorecard, round setup, or course search) and choose **Edit course** from the menu. This opens a chat where you say what needs changing. Pick a starting point or type it in your own words, like "Blue's slope is 112":
 
-**Official courses** (the verified courses everyone plays) are checked before a change is saved for everyone. Choosing **For everyone** opens a **Suggest a correction** chat instead of the editor:
+- **Update from a scorecard**: add photos of every side of the scorecard that shows holes. A screenshot from the club's website works too.
+- **Fix a tee or hole**: say which one and what it should be.
+- **Add a tee**: add a photo of the scorecard that shows it, or type the tee's name, rating, slope, and yardages.
+- **Move tees or greens on the map**: for moving or placing hole locations.
+- **Photo, amenities or course info**: for the course's details.
+- **Make this an official course**: shown on courses added by golfers.
 
-1. Describe what needs fixing, like "Hole 7 is a par 3 now" or "The green on 12 is in the wrong spot". For pars or ratings, attach a photo of the scorecard (up to 6 photos).
-2. Squabbit's AI drafts the change as a before-and-after card. Tap **Looks right** to confirm, or **Not quite** to say what should be different. If the fix can't be put into words (for example moving a green on the map), it hands you the editor to make the change yourself, and then checks it.
+Squabbit's AI drafts the change as a before-and-after card. Tap **Looks right** to confirm, or **Not quite** to say what should be different. If the change is easier to make by hand, the chat opens the part of the editor you need.
+
+**Only for your tournament?** Say so in the chat. The change is saved to your tournament's copy and the course stays the same for everyone else.
+
+**Courses added by golfers** update as soon as you confirm. You can also tap **Edit it myself** in the chat to open the full editor.
+
+**Official courses** (the verified courses everyone plays) are checked before a change is saved for everyone:
+
+1. Describe what needs fixing. For pars or ratings, attach a photo of the scorecard (up to 6 photos).
+2. Confirm the drafted change. If it can't be put into words (for example moving a green on the map), the chat hands you the editor to make the change yourself, and then checks it.
 3. The result is one of: **Updated for everyone**, **Added as a temporary change** (for example a temporary green or a closed hole, with start and end dates), **Added to the simulator version**, **Saved as your own version**, **Sent for review** (the course stays as it is until someone reviews it), or **Not changed for everyone**.
 4. If it needs proof, tap **Add proof** and choose **Photo or screenshot** (of the scorecard, or a sign at the course) or **Link** (to the scorecard, ideally on the club's website). No proof? Tap **Send for review**.
-5. If the change isn't made for everyone, nothing is saved until you choose. **Send for review** asks a person to look at it, or **Make my own version** saves a copy only you can see, which you can pick when you set up a round or event.
+5. If the change isn't made for everyone, nothing is saved until you choose. **Send for review** asks a person to look at it, or **Make my own version** saves a copy only you can see, which you can pick when you set up a round or event. If you run a tournament on the course, **Use it just for my tournament** saves the change to that tournament only.
 
-There's a daily limit on suggested changes. Choosing **Just my tournament** on an official course opens the editor for your tournament's copy only, with a banner saying the shared course stays the same.
+There's a daily limit on course changes.
 
 **Temporary changes** show as a notice on the course page ("Until {date}: ..."). When a temporary change alters the scorecard, new scorecards use the temporary setup until it ends. You can tap **It's over** to end a temporary change early, and scorecards go back to the course's normal setup.
 
 **Official courses can't become simulator courses.** An official course can't be marked as a simulator course or given simulator-named tees (GSPro, E6, Trackman, and so on). Instead, choose **Create simulator copy** (offered when you try, and in the course page menu) to make your own simulator copy of the course, with any edits you'd started.
 
-**Course history.** The course page menu's **Revision history** lists every saved change to the course, including ones checked by the AI.
+**Course history.** The course page menu's **Revision history** lists every saved change to the course, including ones checked by the AI. To undo a change, open it and tap **Go back to before this edit**, then say why. That edit and any later ones are undone, but stay in the history. On an official course the reason is checked first.
 
-For other courses, the editor opens straight away.
-
-The editor shows:
+The full editor shows:
 
 - A **photo banner** at the top.
 - The **course name** and **location** (tap to edit).
@@ -3599,24 +3642,20 @@ The editor's overflow menu (three-dot icon on the map view) also has:
 - **Change number of holes**: opens a chooser with **Add a hole**, **Remove a hole**, **Add a 9**, and **Remove a 9**. Adding a hole asks where to insert it; removing a hole or a nine warns you first that its pars, stroke indexes, yardages, GPS positions (and, for a nine, its ratings) are deleted and can't be undone after you save. **Remove a 9** is disabled when the course has only one nine.
 - **Swap two holes**: pick one hole, then the hole to swap it with. The two holes trade places wholesale, carrying their pars, stroke indexes, yardages, and GPS with them.
 
-### Saving a Course Edit: What Changed and Who It Applies To
+### Who a Course Edit Applies To
 
-When you finish editing a shared course, Squabbit shows a **what changed** summary before saving so you (and other admins) can see exactly what's different. It lists the changes grouped by type: course name, hole count, tees **added / removed / renamed**, per-tee **rating** and **slope** changes, per-hole **par** and **stroke index** changes, and a note for holes whose yardage changed (yardage doesn't affect scoring).
+- **Everyone** is the normal case: the change updates the shared course for all players and tournaments, so fixing it once corrects it everywhere. On an official course it's checked first, as described above. If you edited a golfer-added course by hand, you're asked for a short reason when you save.
+- **Just your tournament**: say in the edit chat that the change is only for your tournament and pick which one. Only that tournament's copy of the course changes. This is how an admin corrects a course mid-event without affecting other groups.
 
-If you administer upcoming or in-progress tournaments that use this course, you're then asked how far the edit should reach:
-
-- **For everyone**: applies the changes to the shared course record for all users and all tournaments (fixing the data once corrects it everywhere). On an official course this goes through the AI check described above.
-- **Just my tournament**: re-snapshots only your tournament's frozen copy of the course, leaving other tournaments on their existing snapshots.
-
-If you don't administer any affected tournaments, only **For everyone** is offered. This is how an admin corrects course data mid-event without disturbing other groups' saved snapshots. (For a casual round you already played on the course, use **Refresh course data** on that scorecard, described earlier.)
+Players' existing scorecards in that tournament can then refresh to the corrected course. For a casual round you already played on the course, use **Refresh course data** on that scorecard, described earlier.
 
 ### Course Prices, Amenities, and Tee-Time Interval
 
 A course page can carry extra facility details that anyone editing the course can fill in. Like all course edits, these save to the shared course record, so everyone sees them.
 
-- **Prices**: the course page has a **Prices** tab listing green fees and other charges. To add them, open **Edit course**, go to the **Details** tab, and tap **Add section** to add a price category: **Green fees**, **Cart**, **Membership**, **Range balls**, or **Other** (which lets you name your own). Within a section, tap **Add fee** to add a row with a **label** (for example "Weekend 18") and an **amount**. You pick the course's currency in the same tab. Drag to reorder sections and fees, and use **Remove section** to delete a category and its fees. The header also shows a simple **$ / $$ / $$$ / $$$$** price-tier tag if one is set.
-- **Amenities**: in the **Details** tab, tap the amenities row to open the amenities picker. Toggle on any of the built-in amenities (driving range, putting green, short-game area, restaurant, bar, lessons, club rental, cart rental, locker room, spa, tennis, pool, lit for night golf), or tap **Add custom amenity** to add your own. Selected amenities show as chips on the course page.
-- **Default tee-time interval**: in the **Details** tab, set **Default tee-time interval** (1 to 400 minutes). When set, this seeds the minutes between tee times for new tournament rounds played at this course, instead of the app default. Organizers can still change the interval per round. A **"X min tee times"** chip shows the value on the course page.
+- **Prices**: the course page has a **Prices** tab listing green fees and other charges. To add them, tap **Edit course**, choose **Photo, amenities or course info** (on an official course, say what should change and the chat takes it from there), and in the course details tap **Add section** to add a price category: **Green fees**, **Cart**, **Membership**, **Range balls**, or **Other** (which lets you name your own). Within a section, tap **Add fee** to add a row with a **label** (for example "Weekend 18") and an **amount**. You pick the course's currency in the same tab. Drag to reorder sections and fees, and use **Remove section** to delete a category and its fees. The header also shows a simple **$ / $$ / $$$ / $$$$** price-tier tag if one is set.
+- **Amenities**: in the course details, tap the amenities row to open the amenities picker. Toggle on any of the built-in amenities (driving range, putting green, short-game area, restaurant, bar, lessons, club rental, cart rental, locker room, spa, tennis, pool, lit for night golf), or tap **Add custom amenity** to add your own. Selected amenities show as chips on the course page.
+- **Default tee-time interval**: in the course details, set **Default tee-time interval** (1 to 400 minutes). When set, this seeds the minutes between tee times for new tournament rounds played at this course, instead of the app default. Organizers can still change the interval per round. A **"X min tee times"** chip shows the value on the course page.
 
 ### Course GPS Data
 
@@ -3626,12 +3665,14 @@ A course's **GPS data** is its set of hole locations: each hole's tee box positi
 
 If a course is missing GPS data, you can fix it:
 
-- **Request an import**: on the course's page, choose **Request course GPS** from the menu (or tap **Request GPS** in the map's notice). Squabbit tries to import the locations automatically; if it can't, the request is logged and the Squabbit team is notified to add the data manually.
-- **Add it yourself**: choose **Edit course** on the course page, then tap **Edit hole locations** and place or drag the tee and green markers on the map for each hole. Like all course edits, the markers save to the shared course record, so every future round on that course benefits. (During a round, admins can also edit markers from the scorecard's map view; see the leaderboards guide.)
+- **During a round**: open the scorecard's map. On a hole that's missing them, tap **Set tee and green** (or **Set tee** / **Set green**), tap the map where it belongs, choose the tee or pin, and tap **Save**.
+- **From the course page**: tap **Edit course** and choose **Move tees or greens on the map**. On an official course, say which hole and what's wrong, and the change is checked before it's saved for everyone.
+
+Nothing changes until you save. Saved markers update the shared course, so every future round there benefits. There's no longer a **Request course GPS** option: place the markers yourself, or describe what's missing in the edit chat.
 
 ### Course Photos
 
-You can add a photo of the course to the top of its page: in edit mode, tap **Add photo** on the banner, or use the edit and delete buttons on an existing photo. The photo appears on the course page for everyone.
+You can add a photo of the course to the top of its page: tap **Edit course**, choose **Photo, amenities or course info**, then tap **Add photo** on the banner, or use the edit and delete buttons on an existing photo. The photo appears on the course page for everyone.
 
 ### Adding a Course (the Add-a-Course Wizard)
 
@@ -3647,10 +3688,10 @@ If the course you want isn't in Squabbit yet, add it with the guided wizard. Ope
 If the photos can't be read, Squabbit asks you to try again with clearer, well-lit photos of the full scorecard.
 
 **Requesting a course instead.** From the duplicate screen, **Request it be added instead** opens a short form. Pick a reason:
-- **The course has missing or incorrect data**: instead of creating a duplicate, this offers to **Fix the existing course**: it opens the matched course in edit mode so you can correct it (or re-scan a scorecard on top of it).
+- **The course has missing or incorrect data**: instead of creating a duplicate, this offers to **Fix the existing course**: it opens the matched course so you can correct it, for example from a scorecard photo.
 - **This course isn't on Squabbit** or **Other**: fill in the course **name**, **location**, and any **details**, then tap **Request**. This sends the request to the Squabbit team to add the course.
 
-You can also re-scan a scorecard onto an **existing** course: open the course page, choose **Edit course**, and pick the scan option from the editor menu to re-read a card on top of it.
+You can also update an **existing** course from its scorecard: open the course page, tap **Edit course**, and choose **Update from a scorecard**.
 
 ### Multi-Nine Courses (27, 36, 45, or 54 Holes)
 
@@ -3855,12 +3896,13 @@ When you play in a league, Squabbit aggregates your stats across every completed
 
 - Score distributions: hole-in-ones, eagles, birdies, pars, bogeys, double bogeys, triple-or-worse, in both gross and net
 - FIR and GIR counts
+- One putts and three putts
 - Lost balls (average per round)
 - Total skins won
 - Leaderboard placement history (wins, top-3 finishes)
 - Total purse winnings
 
-League stats are recalculated each time an event in the league is finalized.
+League stats are recalculated each time an event in the league is finalized. **One putts** is a newer stat, so events finished before it was added don't count until an admin opens the league settings, goes to **Utility**, and taps **Recalculate leaderboards and stats**.
 
 ---
 
@@ -3964,7 +4006,7 @@ Within the Games view a top row of round chips lets you flip between **Overall**
 
 ### Stats chip
 
-If **Show stats** is on for the tournament (the default), a **Stats** chip joins the chip row. The Stats view ranks players across the field on metrics like fairways in regulation, greens in regulation, putts per round, scrambling percentage, etc. Negative stats can be hidden if the admin turns on **Hide negative stats** (so a missed-fairway leaderboard, for example, becomes a fairways-hit leaderboard). Stats need scorecards with the matching tracking enabled (the admin can require putts, GIR, FIR, and lost-ball tracking from **Edit Tournament**) for the columns to be meaningful.
+If **Show stats** is on for the tournament (the default), a **Stats** chip joins the chip row. The Stats view ranks players across the field on metrics like fairways in regulation, greens in regulation, putts per round, most 1-putts, most 3-putts or worse, scrambling percentage, etc. Negative stats can be hidden if the admin turns on **Hide negative stats** (so a missed-fairway leaderboard, for example, becomes a fairways-hit leaderboard). Stats need scorecards with the matching tracking enabled (the admin can require putts, GIR, FIR, and lost-ball tracking from **Edit Tournament**) for the columns to be meaningful.
 
 The detailed stats view (per-hole breakdowns, scoring trends, and the AI recap) is unlocked for everyone when the tournament's organizer has **Tournament Pro** (or **League Pro**, which includes it); otherwise a player can get **Player Pro Single Event** to unlock it for that one event, or the **Player Pro Subscription** for stats on every event they play. See the Tournament Pro, League Pro, Player Pro, and Purchases section in the settings guide.
 
@@ -4377,17 +4419,15 @@ If the round's game template uses **Quota** scoring, the per-hole dot pattern is
 
 If a tournament has ghost players (linked-handicap or sub-for placeholder users), their scorecards print like any other player's. The ghost's linked handicap is shown in the name cell. Ghosts get the standard QR code that opens their scorecard in the app, so they can be score-keyed by whomever is subbing for them.
 
-### Edit Hole Markers (Admin Map View)
+### Edit Hole Markers (Map View)
 
-The scorecard has a map view that shows each hole's tee, fairway, pin, and hazard markers. Admins can edit those markers and save them back to the course definition so they feed both the on-course distance display and the markings on printed cart signs.
-
-To edit markers:
+The scorecard's map view shows each hole's tee and green markers. You can place or move them, and they feed both the on-course distances and the markings on printed cart signs.
 
 1. From the scorecard, switch to **Map view**.
-2. Open the scorecard overflow menu (three dots, top right). With map view active, an **Edit hole markers** option appears.
-3. Drag any tee, fairway, pin, or hazard marker on the map to its correct location. Save when you are done.
+2. Open the scorecard overflow menu (three dots, top right) and tap **Edit hole markers**. If the hole is missing its tee or green, you can tap **Set tee and green** on the map instead.
+3. Tap the map where the marker belongs and choose the tee or pin. Tap **Save** when you're done, or **Cancel** to leave the course as it was.
 
-The updated markers persist on the course record, so every future round on that course benefits. Use this when you notice the printed cart-sign distances are off or the on-course tracker is pinning the wrong spot.
+Saving updates the course for everyone, so every future round there benefits. Use this when the printed cart-sign distances are off or a marker is in the wrong spot.
 
 ### Riding partners reminder
 
@@ -4535,6 +4575,8 @@ The image widget renders a single full-width image. In edit mode, tap the image 
 ### Text widget
 
 The text widget supports a basic rich-text style: bolding, italics, headings, bulleted lists, and inline links. The text shows up identically on the public website and inside the app. There is no character limit, but very long text widgets are scrollable inside their cards.
+
+For long text like rules or a schedule, turn on **Show contents** when editing the widget. A list of the text's headings shows at the top, and tapping one jumps to it. It needs at least two headings.
 
 ### Table widget
 
@@ -5273,7 +5315,7 @@ Tournament Pro is **tournament-only**: it applies to one tournament at a time. I
 
 - **Draft events**: build events privately, then publish them when they're ready (draft-event rounds stay hidden from members until you publish)
 - **Scheduled announcements**: announce new events to members on your own schedule, and schedule a draft to go live automatically at a future time
-- **League stats**: season-long analytics with trends, records, and per-hole history
+- **League stats**: season bests, averages and records for every player, viewed in the app (not a downloadable report; exporting scores to a spreadsheet is free)
 - **League sponsors**: showcase sponsors on your league leaderboard and printed materials
 - **Multiple admins and staff roles**: add extra admins, or create and assign limited staff roles, to help run the league
 - **Custom groups** for the league's roster
@@ -5339,7 +5381,7 @@ A player's **Player Pro Single Event unlock is personal to them and applies only
 
 ### Buying the Upgrades
 
-Opening a locked stats view or AI recap (or tapping a **PRO**-badged feature) opens the matching **Player Pro**, **Tournament Pro**, or **League Pro** screen with the feature list and the purchase options (**Subscribe** for the year, or **Unlock just this event** for the tiers that offer a single-event option). A league's Pro upsell also lives on a dedicated **Pro** tab in the league settings, which shows either the League Pro pitch or "League Pro is active." On some platforms the purchase completes through a secure web checkout, and the feature unlocks once the payment goes through.
+Opening a locked stats view or AI recap (or tapping a **PRO**-badged feature) opens the matching **Player Pro**, **Tournament Pro**, or **League Pro** screen with the feature list and the purchase options (**Subscribe** for the year, or **Unlock just this event** for the tiers that offer a single-event option). A league's Pro upsell also lives on a dedicated **Pro** tab in the league settings, which shows either the League Pro pitch or "League Pro is active." On some platforms the purchase completes through a secure web checkout, and the feature unlocks once the payment goes through. If you already subscribe through the App Store or Google Play, upgrade there so you keep a single subscription.
 
 ### The Purchases Screen
 
@@ -5514,18 +5556,42 @@ The one requirement is that you are **on a tee time**, so a scorecard exists for
 
 Squabbit exports to a CSV spreadsheet at every level:
 
-- **Tournament**: open the tournament, tap the **gear icon** to open the edit page, go to the **Utility** tab's **Tools** chip, and in the **Print** section choose **Export as CSV**. This exports the players, every format's leaderboard, hole competition results (positions, distances, and winnings for closest to the pin, longest drive, and similar), and all scorecards (hole by hole) for the whole event.
-- **League**: from the league settings, choose **Export to CSV**. This is a single combined spreadsheet covering **all of the league's events at once**: every player alongside their results and standings across every tournament in the season. Use this one when you want a single file of all players, the events they played, and their finishing positions.
+- **Tournament**: open the tournament, tap the **gear icon**, go to the **Utility** tab's **Tools** chip, and in the **Print** section choose **Export as CSV**. Tick what to include, then tap **Export CSV**.
+- **League**: open the league, tap the **gear icon**, go to the **Utility** tab's **Tools** chip, and choose **Export to CSV**. Pick **Whole season** or **Custom dates**, tick what to include, then tap **Export CSV**. You get one spreadsheet covering all of the league's events in those dates.
 - **Scorecard**: open a scorecard, tap the menu, and choose **Export as CSV** for that one round.
 - **Club**: from the club settings, choose **Export to CSV** for the member list.
 
+Exporting is free. It doesn't need any Pro plan.
+
+A tournament or league export can include:
+
+- **Players**: contact info, tees, fees and payments
+- **Leaderboards** (tournament) or **Standings** (league): results for every format, or the season standings. Standings always cover the whole season, even with custom dates.
+- **Round scores**: a row for each player with their gross score for every round, their average and how many rounds they played, then the same table for net scores
+- **Player stats**: average, best and worst scores, birdies, pars and bogeys, average putts, fairways hit and greens in regulation
+- **Hole competitions**: closest to the pin, longest drive and similar results
+- **Scorecards**: every scorecard, hole by hole
+- **Winnings**: what each player won in each event (league) or from each pot (tournament)
+
+Round scores and Player stats only count finished rounds where players played their own ball, so scrambles are left out. Rounds of 9 and 18 holes are averaged separately.
+
 If an export fails you will see a toast such as "Failed to create tournament csv." Try again or contact support.
+
+### How do I get a year-end, quarterly or monthly report of every golfer's scores?
+
+Use the league's CSV export:
+
+1. Open the league, tap the **gear icon**, go to **Utility**, and choose **Export to CSV**.
+2. For a year-end report choose **Whole season**. For a quarter or a month choose **Custom dates** and pick the first and last day.
+3. Tick **Round scores** (each golfer's score for every round) and anything else you want, then tap **Export CSV**.
+
+The file opens in Excel, Google Sheets or Numbers. It is one spreadsheet with a row per golfer, not a separate report for each golfer. This is free and doesn't need League Pro. The **League stats** that come with League Pro are viewed in the app under **Leaderboard**, **Stats**, and are not a downloadable report.
 
 ### The course's slope, rating, par, or stroke index is wrong. How do I fix it?
 
-Course data lives on the **course itself**, and you can edit it directly. Open the course (tap the course name on the scorecard, or find it in course search), tap the **three-dot menu**, and choose **Edit course**. In edit mode you can tap any **par**, **stroke index (S.I.)**, or **yardage** cell to change it, and edit a tee's **name, rating, and slope** from the tee selector's menu (**Edit tee**). You can add tees here too, for example a set of ladies' tees.
+Course data lives on the **course itself**. Open the course (tap the course name on the scorecard, or find it in course search), tap the **three-dot menu**, and choose **Edit course**. A chat opens where you say what's wrong, like "Blue's slope is 112", or choose **Update from a scorecard** and add photos. You can add tees here too, for example a set of ladies' tees. Check the before-and-after card and tap **Looks right**.
 
-Because a course is **shared by everyone who plays it**, Squabbit asks who the change is for: **For everyone** (fixing the data once corrects it everywhere) or **Just my tournament**. On an **official course**, **For everyone** opens a **Suggest a correction** chat: describe the fix (attach a scorecard photo for pars or ratings) and Squabbit's AI checks it before updating the course, or sends it for review. See "Courses: Creating and Editing" in the score entry guide.
+A course is **shared by everyone who plays it**, so fixing it once corrects it everywhere. If the change is only for your own tournament, say so in the chat and the course stays the same for everyone else. On an **official course**, Squabbit's AI checks the change before updating it, or sends it for review, and a photo of the scorecard helps. See "Courses: Creating and Editing" in the score entry guide.
 
 ### How do I add a course that isn't in Squabbit, or a 9, 12, or 27-hole course?
 
