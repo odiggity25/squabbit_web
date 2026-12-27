@@ -7,7 +7,7 @@
   {
     "title": "Adding a team tournament format",
     "file": "/help/groups/tournament/articles/addingATeamFormat/addingATeamTournamentFormat.html",
-    "tags": ["create", "tournament", "new", "team", "scramble", "ryder", "cup", "Teams & flights", "flights", "team logo", "team name", "rename team", "customize team", "tied handicaps", "auto generate flights", "delete flight", "article", "balance teams", "course handicap", "randomize teams"]
+    "tags": ["draw teams after the round", "draw partners", "delete teams", "import teams", "flight column", "create", "tournament", "new", "team", "scramble", "ryder", "cup", "Teams & flights", "flights", "team logo", "team name", "rename team", "customize team", "tied handicaps", "auto generate flights", "delete flight", "article", "balance teams", "course handicap", "randomize teams"]
   },
   {
     "title": "Creating a league",
@@ -32,7 +32,7 @@
   {
     "title": "How handicaps work in Squabbit",
     "file": "/help/groups/handicaps/articles/howHandicapsWork/howHandicapsWork.html",
-    "tags": ["handicaps", "index", "SI", "S.I", "playing handicap", "index", "ghin", "whs", "strokes", "pops", "soft cap", "hard cap", "handicap cap", "low handicap", "net double bogey", "course handicap", "shin peoria", "new peoria", "peoria", "secret holes", "japan handicap", "stroke cap", "max strokes per hole", "strokes per hole", "par 3 strokes", "gross scores on par 3", "article", "exceptional round", "handicap ID", "UK", "Australia", "Ireland", "New Zealand"]
+    "tags": ["club handicap", "club events handicap", "club", "handicaps", "index", "SI", "S.I", "playing handicap", "index", "ghin", "whs", "strokes", "pops", "soft cap", "hard cap", "handicap cap", "low handicap", "net double bogey", "course handicap", "shin peoria", "new peoria", "peoria", "secret holes", "japan handicap", "stroke cap", "max strokes per hole", "strokes per hole", "par 3 strokes", "gross scores on par 3", "article", "exceptional round", "handicap ID", "UK", "Australia", "Ireland", "New Zealand"]
   },
   {
     "title": "Inviting players to your tournament",
@@ -167,7 +167,7 @@
   {
     "title": "Quota golf game",
     "file": "/help/groups/gamesAndFormats/articles/quota/quota.html",
-    "tags": ["quota", "team quota", "points", "handicap", "game"]
+    "tags": ["hide quota", "show quotas", "quota", "team quota", "points", "handicap", "game"]
   },
   {
     "title": "Dots golf game",
@@ -312,7 +312,7 @@
   {
     "title": "20-Ball golf format",
     "file": "/help/groups/gamesAndFormats/articles/twentyBall/twentyBall.html",
-    "tags": ["20 ball", "20-ball", "twenty ball", "tractor pull", "net balls", "team", "format", "game"]
+    "tags": ["40 ball", "min scores per hole", "minimum scores", "20 ball", "20-ball", "twenty ball", "tractor pull", "net balls", "team", "format", "game"]
   },
   {
     "title": "FedEx Cup format",
@@ -387,7 +387,7 @@
   {
     "title": "Tournament stats and AI recap",
     "file": "/help/groups/tournament/articles/tournamentStats/tournamentStats.html",
-    "tags": ["stats", "statistics", "per hole", "hole breakdown", "birdies", "pars", "bogeys", "scoring", "putting", "fairways", "greens", "gir", "hardest hole", "easiest hole", "recap", "ai", "summary", "tournament", "article"]
+    "tags": ["1-putts", "3-putts", "stats", "statistics", "per hole", "hole breakdown", "birdies", "pars", "bogeys", "scoring", "putting", "fairways", "greens", "gir", "hardest hole", "easiest hole", "recap", "ai", "summary", "tournament", "article"]
   },
   {
     "title": "Tournament settings",
@@ -452,7 +452,7 @@
   {
     "title": "League Stats",
     "file": "/help/groups/league/articles/leagueStats/leagueStats.html",
-    "tags": ["stats", "statistics", "leaderboard", "standings", "performance", "averages", "history", "season", "league", "article"]
+    "tags": ["one putts", "three putts", "stats", "statistics", "leaderboard", "standings", "performance", "averages", "history", "season", "league", "article"]
   },
   {
     "title": "Scheduled Announcements",
@@ -517,6 +517,11 @@
   {
     "title": "Customizing your group's home page",
     "file": "/help/groups/tournament/articles/groupHomePage/groupHomePage.html",
-    "tags": ["home page", "home tab", "homepage", "about", "customize", "layout", "widget", "widgets", "add widget", "section", "sections", "add section", "custom tab", "edit home", "reorder", "remove widget", "table", "grid", "draft order", "ryder cup draft", "team picks", "spreadsheet", "paste", "text", "rules", "image", "photo", "documents", "pdf", "map", "contact", "announcements", "row", "tournament", "league", "club", "article"]
+    "tags": ["contents", "table of contents", "headings", "home page", "home tab", "homepage", "about", "customize", "layout", "widget", "widgets", "add widget", "section", "sections", "add section", "custom tab", "edit home", "reorder", "remove widget", "table", "grid", "draft order", "ryder cup draft", "team picks", "spreadsheet", "paste", "text", "rules", "image", "photo", "documents", "pdf", "map", "contact", "announcements", "row", "tournament", "league", "club", "article"]
+  },
+  {
+    "title": "Exporting to a Spreadsheet (CSV)",
+    "file": "/help/groups/tournament/articles/exportingToCsv/exportingToCsv.html",
+    "tags": ["export", "csv", "spreadsheet", "excel", "google sheets", "numbers", "download", "share", "backup", "round scores", "player stats", "standings", "leaderboard", "winnings", "scorecards", "members", "contact info", "custom dates", "tournament", "league", "club", "article"]
   }
 ]

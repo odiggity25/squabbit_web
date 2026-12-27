@@ -286,7 +286,7 @@
 
         <h2>Step 3: Configure your Ryder Cup</h2>
 
-        <p>To configure the format, tap <span class="nav-path">Gear icon <span class="sep">&rsaquo;</span> Formats</span> and pick the Ryder Cup chip. This is where you configure everything for your Ryder Cup format, including teams, handicaps and the games played in each round. The settings are split into chips under the format: <strong>Settings</strong>, <strong>Money</strong>, <strong>Teams &amp; flights</strong> and <strong>Participants</strong>. (For Ryder Cup, which doesn&rsquo;t use flights, the chip is simply called <strong>Teams</strong>.) Each part is explained below.</p>
+        <p>To configure the format, tap <span class="nav-path">Gear icon <span class="sep">&rsaquo;</span> Formats</span> and pick the Ryder Cup chip. This is where you configure everything for your Ryder Cup format, including teams, handicaps and the games played in each round. The settings are split into chips under the format: <strong>General</strong>, <strong>Teams &amp; flights</strong>, <strong>Handicap</strong>, <strong>Money</strong> and <strong>Participants</strong>. (For Ryder Cup, which doesn&rsquo;t use flights, the chip is simply called <strong>Teams</strong>.) Each part is explained below.</p>
 
         <h3>Create the teams</h3>
 
@@ -312,9 +312,21 @@
 
         <p><strong>Import teams from another tournament:</strong> This allows you to import teams from a previous tournament.</p>
 
-        <p><strong>Import teams from a spreadsheet:</strong> Upload a spreadsheet of players with a Team column, and Squabbit builds the teams for you.</p>
+        <p><strong>Import teams from a spreadsheet:</strong> Upload a spreadsheet (saved as a CSV file) of players with a Team column, and Squabbit builds the teams for you. If your format uses flights, add a <strong>Flight</strong> column to put each team straight into its flight. You only need to fill it in for one player per team, and flights that don&rsquo;t exist yet are created. Leave the column out for formats without flights, like Ryder Cup.</p>
 
         <p>Once the teams are created, tap any team to edit it. The edit-team page uses the same grouped list style as the rest of your settings: a header card at the top with the team&rsquo;s badge, name and color, followed by the team&rsquo;s handicap and players, with <strong>Delete team</strong> at the bottom. Tap the name to rename the team, tap the color to change it, and tap the badge to add a logo (see <a href="#team-names-and-logos">Team names and logos</a> below).</p>
+
+        <h3 id="draw-teams-after-the-round">Drawing teams after the round</h3>
+
+        <p>In formats where everyone plays their own ball, such as best ball and shamble, you don&rsquo;t need teams before you play. Set your tee times, let everyone play and score, then draw partners afterwards. The team leaderboard fills in once you create the teams.</p>
+
+        <p>Until then, admins see a reminder above the tee times with a <strong>Set up teams</strong> button.</p>
+
+        <img class="article-img" src="images/drawTeamsLater.webp" alt="A reminder above the tee times saying Best Ball has no teams yet and that you can draw them now or after the round, with a Set up teams button" style="max-width: min(360px, 100%);">
+
+        <div class="note-box">
+            <strong>Some formats still need teams first:</strong> scoring can&rsquo;t start without teams when a team shares one score, like a scramble, or when teams play each other in matches. You can still set the tee times early.
+        </div>
 
         <h3>Managing teams and flights together</h3>
 
@@ -329,6 +341,7 @@
             <li>Below it is a row of chips: one per flight, plus <strong>Unassigned</strong> for anyone not in a flight yet. Tap a chip to see that flight. Tap the selected flight&rsquo;s chip again to rename it, and drag it (or long-press it) to reorder your flights.</li>
             <li>Each flight shows its <strong>Flight criteria</strong> (handicap range, gender, and age range) in a card, then its teams or players. Tap <strong>Add team</strong> (or <strong>Add players</strong>) at the end of the list to choose who&rsquo;s in the flight.</li>
             <li><strong>Delete flight</strong> sits at the bottom of each flight and asks you to confirm first.</li>
+            <li>To delete several teams at once, tap the checklist icon above the teams, or long-press a team. Pick the teams (or tap <strong>Select all</strong>), then tap <strong>Delete</strong>. The players stay in the event.</li>
         </ul>
 
         <p>Before you&rsquo;ve created any flights, the screen simply lists all of your teams with an <strong>Add team</strong> row, so a format without flights stays just as simple as before.</p>
