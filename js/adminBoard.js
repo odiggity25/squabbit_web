@@ -6,7 +6,8 @@
 // sysAdmins read them and the public page filters them out.
 //
 // Board-only fields on each doc: boardTitle (Orrie's short title, falls back to the
-// idea's own title), boardPosition (order within a column, lowest first) and
+// idea's own title), boardPosition (order within a column, lowest first; ideas without one
+// yet go on top) and
 // boardArchived (hidden from the board; set by the 2026-12 Trello backfill, no longer
 // set from the board, which resolves cards with a public status instead).
 //
@@ -70,9 +71,12 @@ function cardTitle(card) {
     return card.boardTitle || card.title || 'Untitled';
 }
 
+// A new idea has no boardPosition until it's placed. It counts as minus its post time, far
+// below any saved position, so new ideas sit at the top of the order, newest first, and
+// cards can still be dropped above, between or below them.
 function positionOf(card) {
     if (typeof card.boardPosition === 'number') return card.boardPosition;
-    return Number.MAX_SAFE_INTEGER;
+    return -createdMillis(card);
 }
 
 // The Open column can show the board order or newest first. Remembered per browser.
@@ -371,8 +375,8 @@ function wireColumns() {
 function positionBetween(before, after) {
     const beforePosition = before ? positionOf(before) : null;
     const afterPosition = after ? positionOf(after) : null;
-    const hasBefore = beforePosition !== null && beforePosition !== Number.MAX_SAFE_INTEGER;
-    const hasAfter = afterPosition !== null && afterPosition !== Number.MAX_SAFE_INTEGER;
+    const hasBefore = beforePosition !== null;
+    const hasAfter = afterPosition !== null;
     if (hasBefore && hasAfter) return (beforePosition + afterPosition) / 2;
     if (hasBefore) return beforePosition + 1000;
     if (hasAfter) return afterPosition - 1000;
