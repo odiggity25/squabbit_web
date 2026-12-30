@@ -125,6 +125,9 @@
         }
         .feature-card:target::before { transform: scaleY(1); }
 
+        .feature-card-static { cursor: default; }
+        .feature-card-static:hover { transform: none; box-shadow: none; border-color: #e8ede9; }
+        .feature-card-static:hover::before { transform: scaleY(0); }
         .feature-card .icon-chip {
             width: 44px; height: 44px;
             border-radius: 13px;
@@ -250,6 +253,11 @@
         <p class="card-desc">Players pay in the app and Squabbit records every payment for you, no marking people paid by hand.</p>
         <div class="learn-more">Read the guide &rsaquo;</div>
     </a>
+    <div id="finance" class="feature-card feature-card-static">
+        <div class="icon-chip"><i class="bi bi-bank"></i></div>
+        <div class="card-title">Finance reports</div>
+        <p class="card-desc">See the whole season's income, costs and running balance in one place, event by event, then export it for your accounting software.</p>
+    </div>
     <a id="drafts" href="/help/groups/league/articles/draftEvents/draftEvents.html" class="feature-card">
         <div class="icon-chip"><i class="bi bi-eye-slash"></i></div>
         <div class="card-title">Draft events <i class="bi bi-arrow-right arrow"></i></div>
